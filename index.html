@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=320" />
+  <link rel="manifest" href="./manifest.json?v=330" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=320" />
-  <link rel="stylesheet" href="./css/style.css?v=320" />
+  <link rel="stylesheet" href="./css/themes.css?v=330" />
+  <link rel="stylesheet" href="./css/style.css?v=330" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=320"></script>
+  <script defer src="./js/vendor/three.min.js?v=330"></script>
 </head>
 <body>
 
@@ -151,28 +151,27 @@
         </div>
       </div>
 
+      <section class="glass-panel" id="panelReportSales">
+        <h3 class="panel-title">📊 Sales YKN</h3>
+        <p class="muted-text">Upload dua file laporan merchandise sales (.xls/.xlsx/.csv). <b>File 1</b> periode 10 harian untuk Tabel 1 sales per brand, <b>File 2</b> periode bulan berjalan untuk Tabel 2 best seller per brand. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
+        <div class="rs-slot">
+          <b>File 1 — Periode 10 Harian</b>
+          <p class="rs-slot-sub">Contoh: 21–30 Nov · menghasilkan Tabel 1 (BRAND | RP | QTY) + verifikasi Grand Total.</p>
+          <input type="file" id="rsFile1" accept=".xls,.xlsx,.csv" onchange="LiamReportSales.onFileChange(1, event)" />
+          <div class="rs-status" id="rsStatus1">Belum ada file dipilih.</div>
+        </div>
+        <div class="rs-slot">
+          <b>File 2 — Periode Bulan Berjalan</b>
+          <p class="rs-slot-sub">Contoh: 1–31 Nov · menghasilkan Tabel 2 best seller 3 teratas per brand.</p>
+          <input type="file" id="rsFile2" accept=".xls,.xlsx,.csv" onchange="LiamReportSales.onFileChange(2, event)" />
+          <div class="rs-status" id="rsStatus2">Belum ada file dipilih.</div>
+        </div>
+        <button class="btn btn-accent btn-full" id="rsProcessBtn" onclick="LiamReportSales.process()">⚙️ Proses Laporan</button>
+        <div id="rsResult" hidden></div>
+      </section>
+
       <section class="glass-panel">
-        <h3 class="panel-title">Report Center — Excel Masuk, Excel Hasil Keluar</h3>
-        <div class="flow-steps">
-          <div class="flow-step"><i>1</i>Tempel<br/>Excel</div><span class="flow-arrow">→</span>
-          <div class="flow-step"><i>2</i>Pilih<br/>Logika</div><span class="flow-arrow">→</span>
-          <div class="flow-step"><i>3</i>Export<br/>Hasil</div>
-        </div>
-        <div class="chips" id="reportChips">
-          <button class="chip on" onclick="LiamApp.setReportChip('Sales', this)">Sales</button>
-          <button class="chip" onclick="LiamApp.setReportChip('Qty', this)">Qty</button>
-          <button class="chip" onclick="LiamApp.setReportChip('SM', this)">SM</button>
-          <button class="chip" onclick="LiamApp.setReportChip('Sortir Artikel', this)">Sortir Artikel</button>
-          <button class="chip" onclick="LiamApp.setReportChip('Per Brand', this)">Per Brand</button>
-          <button class="chip" onclick="LiamApp.setReportChip('Per Bulan', this)">Per Bulan</button>
-        </div>
-        <div class="drop-zone">
-          <b>⇪ Tempel / pilih file Excel laporan</b>
-          <p>.xls · .xlsx · .csv — file hanya dibaca untuk pratinjau kolom di perangkat ini, tidak diunggah ke mana pun.</p>
-          <input type="file" id="fileReportPreview" accept=".xls,.xlsx,.csv" onchange="LiamApp.handleReportPreview(event)" />
-        </div>
-        <div id="reportPreviewBox" class="report-preview" hidden></div>
-        <p class="empty-note" id="reportEmptyNote">Logika <b>Sales</b> belum dibangun — menunggu contoh file Excel dan aturan hitung/sortir dari Liam. Pratinjau kolom di atas aman dipakai untuk memeriksa format file.</p>
+        <h3 class="panel-title">Export Audit Stock Opname</h3>
         <button class="btn btn-accent btn-full" onclick="LiamExcel.exportAuditExcel()">⇩ Export Excel Hasil Audit Stok</button>
         <button class="btn btn-glass btn-full" onclick="LiamExcel.exportCsvIcc('ALL')">📄 Export CSV ICC Semua Lokasi</button>
       </section>
@@ -404,7 +403,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti ›</span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.2.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.3.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -495,12 +494,13 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i>⌗</i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/theme.js?v=320"></script>
-  <script defer src="./js/db.js?v=320"></script>
-  <script defer src="./js/excel.js?v=320"></script>
-  <script defer src="./js/scanner.js?v=320"></script>
-  <script defer src="./js/kingdom3d.js?v=320"></script>
-  <script defer src="./js/lokasi.js?v=320"></script>
-  <script defer src="./js/app.js?v=320"></script>
+  <script defer src="./js/theme.js?v=330"></script>
+  <script defer src="./js/db.js?v=330"></script>
+  <script defer src="./js/excel.js?v=330"></script>
+  <script defer src="./js/scanner.js?v=330"></script>
+  <script defer src="./js/kingdom3d.js?v=330"></script>
+  <script defer src="./js/lokasi.js?v=330"></script>
+  <script defer src="./js/report-sales.js?v=330"></script>
+  <script defer src="./js/app.js?v=330"></script>
 </body>
 </html>
