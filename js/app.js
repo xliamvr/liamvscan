@@ -1,6 +1,7 @@
 // ============================================================================
-// LIAMVSCAN v2.2 ENGINE (com.xliamvr.scan)
-// 3D Tilt Physics, Kinetic Number Counter, SVG Donut Analytics & Multi-Lokasi
+// LIAMVSCAN v3.0 ENGINE (com.xliamvr.scan)
+// Home kerajaan 3D, Report, Scan (orb), Profil + multi-lokasi & analytics.
+// Logika data (db/excel/scanner) tidak berubah dari v2.2.
 // ============================================================================
 
 // Data dari file Excel / input pengguna tidak boleh masuk mentah ke innerHTML
@@ -23,6 +24,8 @@ const LiamApp = {
   activeArticleCode: null,
   pendingUnknownBarcode: '',
   currentFilter: 'ALL',
+  currentView: 'home',
+  reportChip: 'Sales',
   scrollObserver: null,
   lastDisplayedPcs: 0,
 
@@ -40,6 +43,7 @@ const LiamApp = {
     if (cfgOperator) cfgOperator.value = LiamDB.config.operator;
 
     this.refreshAllUI();
+    if (window.LiamKingdom3D) LiamKingdom3D.init();
 
     // Otomatis tampilkan form Lokasi jika belum ada sesi aktif
     if (!LiamDB.getActiveLocation()) {
@@ -53,7 +57,7 @@ const LiamApp = {
   initMotionPhysics() {
     // 1. Shockwave Ripple pada setiap sentuhan tombol/tile/nav
     document.addEventListener('pointerdown', (e) => {
-      const target = e.target.closest('.btn, .pill, .nav-btn, .step-btn, .squircle-tile');
+      const target = e.target.closest('.btn, .pill, .chip, .arc-btn, .orb-btn, .step-btn, .quick-tile');
       if (!target) return;
 
       const rect = target.getBoundingClientRect();
@@ -68,23 +72,7 @@ const LiamApp = {
       setTimeout(() => wave.remove(), 560);
     });
 
-    // 2. Interactive 3D Tilt pada Kartu PDT Lokasi
-    const card3d = document.getElementById('pdt3dCard');
-    if (card3d) {
-      card3d.addEventListener('pointermove', (e) => {
-        const rect = card3d.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card3d.style.transform = `rotateY(${x * 24 - 8}deg) rotateX(${-y * 22 + 4}deg) scale(1.03)`;
-      });
-      const resetTilt = () => {
-        card3d.style.transform = 'rotateY(-12deg) rotateX(6deg) rotateZ(-3deg)';
-      };
-      card3d.addEventListener('pointerleave', resetTilt);
-      card3d.addEventListener('pointerup', resetTilt);
-    }
-
-    // 3. 3D Perspective Scroll Reveal untuk daftar kartu
+    // 2. Scroll Reveal Scroll Reveal untuk daftar kartu
     if ('IntersectionObserver' in window) {
       this.scrollObserver = new IntersectionObserver(
         (entries) => {
@@ -122,8 +110,17 @@ const LiamApp = {
   },
 
   switchView(viewName, btn) {
+    // Kamera dimatikan saat meninggalkan tab Scan (hemat baterai & privasi).
+    if (this.currentView === 'scan' && viewName !== 'scan' && LiamScanner.isRunning) {
+      LiamScanner.stop().catch(() => {});
+      const camBtn = document.getElementById('btnToggleCam');
+      const wrapper = document.getElementById('cameraWrapper');
+      if (wrapper) wrapper.classList.remove('scanning');
+      if (camBtn) { camBtn.textContent = '▶ Mulai Scan'; camBtn.className = 'btn btn-accent'; }
+    }
+    this.currentView = viewName;
     document.querySelectorAll('.view-section').forEach((v) => v.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.arc-btn, .orb-btn').forEach((b) => b.classList.remove('active'));
 
     const targetView = document.getElementById('view-' + viewName);
     if (targetView) targetView.classList.add('active');
@@ -135,6 +132,9 @@ const LiamApp = {
       if (autoBtn) autoBtn.classList.add('active');
     }
 
+    // Model 3D hanya dirender saat Home tampil.
+    if (window.LiamKingdom3D) LiamKingdom3D.setActive(viewName === 'home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     this.refreshAllUI();
   },
 
@@ -148,6 +148,7 @@ const LiamApp = {
 
   refreshAllUI() {
     this.updateHeroAnd3DCard();
+    this.updateMetrics();
     this.updateAnalyticsDonut();
     this.renderArticleList();
     this.renderLocationsList();
@@ -170,27 +171,24 @@ const LiamApp = {
     if (opEl) opEl.innerHTML = `${liamEscapeHtml(LiamDB.config.operator || 'Liam')} <span class="hero-star">✦</span>`;
 
     const loc = LiamDB.getActiveLocation();
-    const cardLocEl = document.getElementById('cardLocCode');
-    const cardDocEl = document.getElementById('cardDocNo');
-    const cardDateEl = document.getElementById('cardDate');
-    const cardInspEl = document.getElementById('cardInspector');
-    const topStoreTag = document.getElementById('heroStoreTag');
-
-    if (topStoreTag) {
-      topStoreTag.textContent = `${LiamDB.config.storeCode} • TERMINAL PDT`;
-    }
-
-    if (loc) {
-      if (cardLocEl) cardLocEl.textContent = loc.noLokasi;
-      if (cardDocEl) cardDocEl.textContent = `DOC: ${loc.noDocument}`;
-      if (cardDateEl) cardDateEl.textContent = loc.tanggal;
-      if (cardInspEl) cardInspEl.textContent = loc.pemeriksa.toUpperCase();
-    } else {
-      if (cardLocEl) cardLocEl.textContent = 'TAP ISI LOKASI';
-      if (cardDocEl) cardDocEl.textContent = 'DOC: BELUM SET';
-      if (cardDateEl) cardDateEl.textContent = liamTodayLocal();
-      if (cardInspEl) cardInspEl.textContent = (LiamDB.config.operator || 'LIAM').toUpperCase();
-    }
+    const operator = LiamDB.config.operator || 'Liam';
+    const initial = operator.trim().charAt(0).toUpperCase() || 'L';
+    const setTxt0 = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    setTxt0('homeOperatorInitial', initial);
+    setTxt0('profileInitial', initial);
+    setTxt0('profileOperatorName', operator);
+    setTxt0('statLocHome', loc ? loc.noLokasi : '-');
+    setTxt0('floatLocLabel', loc ? 'LOKASI AKTIF' : 'BELUM ADA LOKASI');
+    setTxt0('floatLocCode', loc ? loc.noLokasi : 'Buat sesi lokasi');
+    setTxt0('floatLocSub', loc
+      ? `Doc ${loc.noDocument} · ${loc.pemeriksa} · ${loc.tanggal}`
+      : 'Ketuk untuk mulai sesi rak / gudang');
+    setTxt0('heroTagLoc', loc ? loc.noLokasi : 'Kerajaan siap');
+    setTxt0('heroTagSub', loc ? `Pemeriksa ${loc.pemeriksa}` : 'Buat lokasi untuk mulai scan');
+    setTxt0('camLocTag', loc ? `${loc.noLokasi} · SIAP MEMINDAI` : 'BUAT LOKASI DULU');
 
     // Hitung total Pcs lokasi aktif & keseluruhan
     const arts = Object.values(LiamDB.articles);
@@ -210,6 +208,10 @@ const LiamApp = {
     if (subEl) subEl.textContent = `Total semua lokasi: ${totalAllScan} / ${totalSystemQty} Sistem`;
 
     // Update Stat Cards di Tab Data
+    setTxt0('statMasterHome', arts.length.toLocaleString('id-ID'));
+    setTxt0('statCountedHome', `${totalAllScan.toLocaleString('id-ID')} / ${totalSystemQty.toLocaleString('id-ID')}`);
+    this.renderHomeWave();
+
     const stArt = document.getElementById('statArticles');
     const stKam = document.getElementById('statKamus');
     const stScn = document.getElementById('statScanned');
@@ -218,8 +220,137 @@ const LiamApp = {
     if (stScn) stScn.textContent = totalAllScan;
   },
 
+  // Gelombang Home dari pcs nyata per sesi lokasi (bukan data contoh).
+  locationPcsSeries() {
+    return Object.values(LiamDB.locations)
+      .sort((a, b) => String(a.updatedAt || a.tanggal).localeCompare(String(b.updatedAt || b.tanggal)))
+      .map((l) => Object.values(l.scans || {}).reduce((a, b) => a + b, 0));
+  },
+
+  sparkPoints(series, width = 140, height = 52) {
+    if (!series.length) return `2,${height - 4} ${width - 2},${height - 4}`;
+    const max = Math.max(...series, 1);
+    const stepX = series.length > 1 ? (width - 4) / (series.length - 1) : 0;
+    return series.map((v, i) => {
+      const x = series.length > 1 ? 2 + i * stepX : width / 2;
+      const y = height - 5 - (v / max) * (height - 14);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  },
+
+  renderHomeWave() {
+    const path = document.getElementById('homeWavePath');
+    const fill = document.getElementById('homeWaveFill');
+    if (!path || !fill) return;
+    const pts = this.sparkPoints(this.locationPcsSeries(), 180, 70)
+      .split(' ').map((pt) => pt.split(',').map(Number));
+    const line = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x},${y}`).join(' ');
+    path.setAttribute('d', line);
+    fill.setAttribute('d', `${line} L180,70 L0,70 Z`);
+  },
+
+  // Kartu metrik Report & Scan (gauge cincin + sparkline) dari data nyata.
+  updateMetrics() {
+    const arts = Object.values(LiamDB.articles);
+    const combined = LiamDB.getCombinedScansMap();
+    const totalAllScan = Object.values(combined).reduce((sum, q) => sum + q, 0);
+    const totalSystemQty = arts.reduce((sum, a) => sum + (a.systemQty || 0), 0);
+    const klop = arts.filter((a) => (combined[a.kodeArtikel] || 0) === a.systemQty && a.systemQty > 0).length;
+    const klopPct = arts.length ? Math.round((klop / arts.length) * 100) : 0;
+    const loc = LiamDB.getActiveLocation();
+    const locPcs = loc ? Object.values(loc.scans || {}).reduce((a, b) => a + b, 0) : 0;
+    const locCount = Object.keys(LiamDB.locations).length;
+    const countedPct = totalSystemQty > 0 ? Math.min(100, Math.round((totalAllScan / totalSystemQty) * 100)) : 0;
+    const series = this.locationPcsSeries();
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    const setGauge = (id, pct) => {
+      const el = document.getElementById(id);
+      if (el) el.style.background =
+        `conic-gradient(var(--accent) 0 ${pct}%, var(--gauge-track) ${pct}% 100%)`;
+    };
+
+    setTxt('reportFloatVal', `${totalAllScan.toLocaleString('id-ID')} / ${totalSystemQty.toLocaleString('id-ID')} pcs`);
+    setTxt('reportFloatSub', arts.length
+      ? `${klop} dari ${arts.length} artikel klop dengan sistem`
+      : 'Import master stok di tab Scan untuk mulai');
+    setGauge('reportGauge', klopPct);
+    setTxt('reportGaugePct', `${klopPct}%`);
+    setTxt('reportGaugeNote', arts.length
+      ? `${klop} SKU klop · ${arts.length - klop} SKU belum klop`
+      : 'Belum ada artikel master');
+    setTxt('reportSparkVal', totalAllScan.toLocaleString('id-ID'));
+    setTxt('reportSparkPill', `${locCount} sesi lokasi`);
+    const rLine = document.getElementById('reportSparkLine');
+    if (rLine) rLine.setAttribute('points', this.sparkPoints(series));
+
+    setGauge('scanGauge', countedPct);
+    setTxt('scanGaugeVal', locPcs.toLocaleString('id-ID'));
+    setTxt('scanGaugeNote', loc
+      ? `${loc.noLokasi} · ${Object.keys(loc.scans || {}).length} SKU terhitung`
+      : 'Belum ada lokasi aktif');
+    setTxt('scanSparkVal', `${totalAllScan.toLocaleString('id-ID')} / ${totalSystemQty.toLocaleString('id-ID')}`);
+    setTxt('scanSparkPill', `${countedPct}% terhitung`);
+    const sLine = document.getElementById('scanSparkLine');
+    if (sLine) sLine.setAttribute('points', this.sparkPoints(series));
+  },
+
   // ==========================================================================
-  // GRAFIK DONAT SVG DINAMIS (TAB ANALYTICS)
+  // REPORT CENTER (kerangka jujur: logika sales menyusul dari Liam)
+  // ==========================================================================
+  setReportChip(name, btn) {
+    this.reportChip = name;
+    document.querySelectorAll('#reportChips .chip').forEach((c) => c.classList.remove('on'));
+    if (btn) btn.classList.add('on');
+    const note = document.getElementById('reportEmptyNote');
+    if (note) {
+      note.innerHTML = `Logika <b>${liamEscapeHtml(name)}</b> belum dibangun — menunggu contoh file Excel dan aturan hitung/sortir dari Liam. Pratinjau kolom di atas aman dipakai untuk memeriksa format file.`;
+    }
+  },
+
+  // Pratinjau generik file Excel laporan: nama sheet, jumlah baris, dan
+  // judul kolom baris pertama yang terisi. Tidak menghitung sales apa pun
+  // dan tidak menyimpan data file.
+  handleReportPreview(e) {
+    const file = e.target.files[0];
+    e.target.value = '';
+    const box = document.getElementById('reportPreviewBox');
+    if (!file || !box) return;
+    box.hidden = false;
+    box.innerHTML = 'Membaca file…';
+    try {
+      LiamExcel.ensureXlsx();
+    } catch (err) {
+      box.innerHTML = liamEscapeHtml(err.message);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => { box.innerHTML = 'File tidak bisa dibaca dari perangkat.'; };
+    reader.onload = (ev) => {
+      try {
+        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+        if (!wb.SheetNames.length) throw new Error('File Excel tidak punya sheet.');
+        const sheetName = wb.SheetNames[0];
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: false, defval: '' });
+        const headerRow = rows.find((r) => r.some((c) => String(c).trim() !== '')) || [];
+        const headers = headerRow.map((c) => String(c).trim()).filter(Boolean);
+        box.innerHTML =
+          `<b>${liamEscapeHtml(file.name)}</b><br/>` +
+          `Sheet: ${liamEscapeHtml(sheetName)} (${wb.SheetNames.length} sheet) · ` +
+          `${rows.length.toLocaleString('id-ID')} baris terbaca<br/>` +
+          `Kolom terdeteksi: ${headers.length ? headers.map(liamEscapeHtml).join(' · ') : '(tidak ada judul kolom)'}<br/>` +
+          `Pratinjau saja — belum ada hitungan ${liamEscapeHtml(this.reportChip)} yang dijalankan.`;
+      } catch (err) {
+        box.innerHTML = 'Gagal membaca file: ' + liamEscapeHtml(err.message);
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  },
+
+  // ==========================================================================
+  // GRAFIK DONAT SVG DINAMIS (REPORT / ANALYTICS)
   // ==========================================================================
   updateAnalyticsDonut() {
     const arts = Object.values(LiamDB.articles);
@@ -341,7 +472,7 @@ const LiamApp = {
     LiamDB.setActiveLocation(locId);
     this.activeArticleCode = null;
     this.resetLastScanCard();
-    this.switchView('scan', document.getElementById('nav-scan'));
+    this.switchView('scan');
   },
 
   deleteLocationSession(locId, e) {
@@ -409,7 +540,7 @@ const LiamApp = {
     const syncStoppedUI = () => {
       if (wrapper) wrapper.classList.remove('scanning');
       btn.textContent = '▶ Mulai Scan';
-      btn.className = 'btn btn-champagne';
+      btn.className = 'btn btn-accent';
     };
 
     if (LiamScanner.isRunning) {
@@ -473,6 +604,7 @@ const LiamApp = {
 
     if (article) {
       const newQty = LiamDB.incrementScan(article.kodeArtikel, 1);
+      if (window.LiamKingdom3D) LiamKingdom3D.pulse();
       LiamScanner.beep(true);
       LiamScanner.triggerGreenFlash();
 
@@ -676,7 +808,7 @@ const LiamApp = {
     });
 
     if (filtered.length === 0) {
-      container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:16px;">Belum ada data artikel. Import file stok di tab Data.</p>`;
+      container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:16px;">Belum ada data artikel. Import file stok di panel Import Master di bawah.</p>`;
       return;
     }
 

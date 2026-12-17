@@ -1,6 +1,6 @@
 {
-  "background_color": "#020806",
-  "description": "Fast Retail Barcode Scanner & Stock Opname Terminal by Ilham Maulana Nur Al Rasyid",
+  "background_color": "#071a21",
+  "description": "Aplikasi all-in-one toko by Ilham Maulana Nur Al Rasyid: Home kerajaan 3D, Report Excel, Scan stok, Profil.",
   "display": "standalone",
   "icons": [
     {
@@ -24,10 +24,10 @@
   ],
   "id": "com.xliamvr.scan",
   "lang": "id",
-  "name": "Liamvscan Retail PDT Terminal",
+  "name": "Liamvscan — xliamvr · Olympus Forge",
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Liamvscan",
   "start_url": "./index.html",
-  "theme_color": "#020806"
+  "theme_color": "#071a21"
 }

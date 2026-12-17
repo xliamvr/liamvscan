@@ -1,6 +1,6 @@
 // Liamvscan Service Worker — network-first untuk file sendiri,
 // fallback cache saat offline. Naikkan versi cache setiap rilis.
-const CACHE_NAME = 'liamvscan-v2.2.0';
+const CACHE_NAME = 'liamvscan-v3.0.0';
 const ASSETS = [
   './',
   './index.html',
@@ -12,12 +12,15 @@ const ASSETS = [
   './js/db.js',
   './js/excel.js',
   './js/scanner.js',
+  './js/kingdom3d.js',
   './js/app.js',
   './js/promo.js',
   './manifest.json',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/icons/icon-maskable-512.png'
+  './assets/icons/icon-maskable-512.png',
+  './assets/kingdoms/olympus.webp',
+  './assets/kingdoms/asgard.webp'
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,0 +1,383 @@
+// ============================================================================
+// LIAMVSCAN KINGDOM 3D — kastil prosedural buatan sendiri (Three.js).
+// Terinspirasi gaya kastil isometrik game strategi (referensi dari Liam,
+// tanpa menyalin asetnya): dinding benteng bersudut dengan crenellation,
+// 5 menara kerucut beda tinggi, keep tengah tertinggi, bendera berkibar,
+// gerbang depan, jendela bercahaya, pohon pinus, dan kristal — semua
+// dibangun dari kode di pulau melayang. Olympus = batu terang, atap
+// teal/emas, bendera emas. Asgard = batu gelap, atap ungu, kristal ungu
+// menyala. Berputar pelan, melayang, bisa digeser untuk memutar.
+// Render dijeda saat tab Home tidak aktif / halaman tersembunyi (hemat
+// baterai). Bila WebGL/Three.js gagal, fallback gambar kerajaan tampil.
+// ============================================================================
+
+const LiamKingdom3D = {
+  started: false,
+  failed: false,
+  active: true,
+  _setKingdom: null,
+  _pulse: null,
+  _kick: null,
+
+  init() {
+    const holder = document.getElementById('kingdom3d');
+    if (!holder || this.started) return;
+    this.started = true;
+
+    const fail = () => {
+      this.failed = true;
+      holder.classList.add('kingdom-fallback');
+      const note = document.getElementById('kingdom3dNote');
+      if (note) note.hidden = false;
+    };
+
+    if (typeof THREE === 'undefined') return fail();
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (e) {
+      return fail();
+    }
+    if (!renderer || !renderer.domElement) return fail();
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x071a21, 17, 36);
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(8.2, 6.0, 11.2);
+    camera.lookAt(0, 1.35, 0);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.domElement.setAttribute('aria-hidden', 'true');
+    holder.appendChild(renderer.domElement);
+
+    const resize = () => {
+      const w = holder.clientWidth || 320;
+      const h = holder.clientHeight || 300;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    scene.add(new THREE.HemisphereLight(0xd8fff6, 0x12333a, 0.85));
+    const sun = new THREE.DirectionalLight(0xffe9b8, 1.55);
+    sun.position.set(6, 11, 5);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    scene.add(sun);
+    const rim = new THREE.PointLight(0x2dd4bf, 1.5, 26);
+    rim.position.set(-7, 3.5, -5);
+    scene.add(rim);
+    const core = new THREE.PointLight(0xffc766, 1.1, 13);
+    core.position.set(0, 4.2, 2.6);
+    scene.add(core);
+
+    const mats = {
+      stone: new THREE.MeshStandardMaterial({ color: 0xe6dcc4, roughness: 0.78, metalness: 0.05 }),
+      stoneDark: new THREE.MeshStandardMaterial({ color: 0xb3a284, roughness: 0.88, metalness: 0.04 }),
+      roof: new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.42, metalness: 0.35 }),
+      gold: new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.28, metalness: 0.85, emissive: 0x442c00 }),
+      flag: new THREE.MeshStandardMaterial({ color: 0xe9c46a, roughness: 0.6, side: THREE.DoubleSide, emissive: 0x332200 }),
+      glow: new THREE.MeshStandardMaterial({ color: 0x99f6e4, emissive: 0x2dd4bf, emissiveIntensity: 1.6, roughness: 0.3 }),
+      rock: new THREE.MeshStandardMaterial({ color: 0x5d6b66, roughness: 0.95, flatShading: true }),
+      grass: new THREE.MeshStandardMaterial({ color: 0x1f8a70, roughness: 0.9 }),
+      cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.82 }),
+      trunk: new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.9 }),
+      leaf: new THREE.MeshStandardMaterial({ color: 0x159e7c, roughness: 0.85, flatShading: true })
+    };
+
+    const kingdom = new THREE.Group();
+    scene.add(kingdom);
+    const mesh = (geo, mat, x, y, z, parent) => {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x || 0, y || 0, z || 0);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      (parent || kingdom).add(m);
+      return m;
+    };
+    const flags = [];
+    const addFlag = (x, y, z, scale = 1) => {
+      mesh(new THREE.CylinderGeometry(0.025, 0.035, 0.85 * scale, 8), mats.gold, x, y + 0.42 * scale, z);
+      const flag = mesh(new THREE.PlaneGeometry(0.62 * scale, 0.34 * scale, 6, 1), mats.flag,
+        x + 0.32 * scale, y + 0.68 * scale, z);
+      flag.castShadow = false;
+      flags.push(flag);
+      return flag;
+    };
+    const addWindow = (x, y, z, ry = 0) => {
+      const win = mesh(new THREE.BoxGeometry(0.16, 0.3, 0.05), mats.glow, x, y, z);
+      win.rotation.y = ry;
+      win.castShadow = false;
+      return win;
+    };
+
+    // ---- Pulau melayang ----
+    mesh(new THREE.CylinderGeometry(4.65, 3.8, 0.62, 10), mats.grass, 0, -0.32, 0);
+    const under = mesh(new THREE.ConeGeometry(3.7, 3.5, 10), mats.rock, 0, -2.35, 0);
+    under.rotation.x = Math.PI;
+    under.rotation.y = 0.3;
+    mesh(new THREE.CylinderGeometry(4.8, 4.8, 0.18, 10), mats.stoneDark, 0, -0.7, 0);
+    // Pelataran batu di dalam benteng
+    mesh(new THREE.CylinderGeometry(3.35, 3.45, 0.16, 10), mats.stoneDark, 0, 0.06, 0);
+
+    // ---- Dinding benteng bersudut + crenellation ----
+    const wallR = 3.05;
+    const segments = 10;
+    for (let i = 0; i < segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      const x = Math.sin(a) * wallR;
+      const z = Math.cos(a) * wallR;
+      const isGate = i === 0; // sisi depan (+Z) jadi gerbang
+      if (isGate) continue;
+      const segLen = 2 * wallR * Math.tan(Math.PI / segments) + 0.12;
+      const wall = mesh(new THREE.BoxGeometry(segLen, 0.92, 0.34), mats.stone, x, 0.56, z);
+      wall.rotation.y = a;
+      // Crenellation: gigi benteng di atas dinding
+      for (let c = -2; c <= 2; c++) {
+        const off = c * (segLen / 5.2);
+        const tooth = mesh(new THREE.BoxGeometry(0.24, 0.26, 0.36), mats.stoneDark,
+          x + Math.cos(a) * off, 1.14, z - Math.sin(a) * off);
+        tooth.rotation.y = a;
+      }
+    }
+
+    // ---- Gerbang depan: dua menara kecil + pintu bercahaya ----
+    [-0.78, 0.78].forEach((x) => {
+      mesh(new THREE.CylinderGeometry(0.34, 0.42, 1.55, 10), mats.stone, x, 0.85, wallR);
+      mesh(new THREE.ConeGeometry(0.52, 0.78, 10), mats.roof, x, 2.0, wallR);
+      addWindow(x, 1.15, wallR + 0.36);
+    });
+    mesh(new THREE.BoxGeometry(1.75, 0.42, 0.4), mats.stoneDark, 0, 1.52, wallR);
+    for (let c = -2; c <= 2; c++) {
+      mesh(new THREE.BoxGeometry(0.24, 0.26, 0.42), mats.stone, c * 0.36, 1.85, wallR);
+    }
+    const gateDoor = mesh(new THREE.BoxGeometry(0.82, 1.18, 0.1), mats.glow, 0, 0.68, wallR + 0.08);
+    gateDoor.castShadow = false;
+    addFlag(0, 1.95, wallR, 0.9);
+    // Jalan setapak dari gerbang
+    const path = mesh(new THREE.BoxGeometry(0.95, 0.07, 1.5), mats.stoneDark, 0, 0.05, wallR + 0.85);
+    path.castShadow = false;
+
+    // ---- Keep tengah (tertinggi) ----
+    mesh(new THREE.BoxGeometry(2.05, 2.75, 2.05), mats.stone, 0, 1.5, -0.55);
+    mesh(new THREE.BoxGeometry(2.3, 0.3, 2.3), mats.stoneDark, 0, 2.98, -0.55);
+    // Turret sudut keep
+    [[-1.02, -1.57], [1.02, -1.57], [-1.02, 0.47], [1.02, 0.47]].forEach(([x, z]) => {
+      mesh(new THREE.CylinderGeometry(0.27, 0.33, 3.15, 10), mats.stone, x, 1.68, z);
+      mesh(new THREE.ConeGeometry(0.42, 0.85, 10), mats.roof, x, 3.68, z);
+    });
+    // Atap utama kerucut besar + orb + cincin
+    mesh(new THREE.ConeGeometry(1.62, 1.55, 4), mats.roof, 0, 3.9, -0.55).rotation.y = Math.PI / 4;
+    const orbTop = mesh(new THREE.SphereGeometry(0.3, 24, 18), mats.glow, 0, 5.02, -0.55);
+    mesh(new THREE.CylinderGeometry(0.05, 0.1, 0.5, 10), mats.gold, 0, 4.62, -0.55);
+    const ring = mesh(new THREE.TorusGeometry(0.54, 0.04, 10, 42), mats.gold, 0, 5.02, -0.55);
+    ring.rotation.x = Math.PI / 2.35;
+    addFlag(0.62, 4.35, -0.55, 1.05);
+    // Jendela keep
+    addWindow(0, 2.35, 0.5);
+    addWindow(-0.55, 1.65, 0.5);
+    addWindow(0.55, 1.65, 0.5);
+    addWindow(0, 1.0, 0.5);
+    addWindow(1.05, 2.1, -0.55, Math.PI / 2);
+    addWindow(-1.05, 2.1, -0.55, -Math.PI / 2);
+
+    // ---- 5 menara kerucut beda tinggi di sudut benteng ----
+    const towers = [
+      { x: -2.55, z: 1.55, h: 2.5, r: 0.5, flag: true },
+      { x: 2.55, z: 1.55, h: 2.15, r: 0.46, flag: false },
+      { x: -2.75, z: -1.35, h: 3.05, r: 0.55, flag: true },
+      { x: 2.75, z: -1.35, h: 2.7, r: 0.52, flag: true },
+      { x: 0, z: -2.95, h: 3.4, r: 0.58, flag: false }
+    ];
+    towers.forEach((t) => {
+      mesh(new THREE.CylinderGeometry(t.r * 0.86, t.r * 1.08, t.h, 12), mats.stone, t.x, t.h / 2 + 0.1, t.z);
+      mesh(new THREE.CylinderGeometry(t.r * 1.18, t.r * 1.18, 0.22, 12), mats.stoneDark, t.x, t.h + 0.18, t.z);
+      mesh(new THREE.ConeGeometry(t.r * 1.42, t.r * 2.5, 12), mats.roof, t.x, t.h + 0.29 + t.r * 1.25, t.z);
+      mesh(new THREE.SphereGeometry(0.11, 14, 10), mats.glow, t.x, t.h + 0.35 + t.r * 2.5, t.z);
+      // Jendela menghadap keluar
+      const ang = Math.atan2(t.x, t.z);
+      addWindow(t.x + Math.sin(ang) * t.r * 0.92, t.h * 0.68, t.z + Math.cos(ang) * t.r * 0.92, ang);
+      addWindow(t.x + Math.sin(ang) * t.r * 0.95, t.h * 0.38, t.z + Math.cos(ang) * t.r * 0.95, ang);
+      if (t.flag) addFlag(t.x, t.h + 0.3 + t.r * 2.5, t.z, 0.85);
+    });
+
+    // ---- Rumah kecil di dalam benteng ----
+    [[-1.85, 0.65, 0.5], [1.85, 0.5, -0.4], [-1.6, -1.9, 0.9], [1.7, -2.0, -0.8]].forEach(([x, z, ry]) => {
+      const house = new THREE.Group();
+      house.position.set(x, 0.12, z);
+      house.rotation.y = ry;
+      kingdom.add(house);
+      mesh(new THREE.BoxGeometry(0.78, 0.62, 0.68), mats.stone, 0, 0.31, 0, house);
+      const roofShape = new THREE.Shape();
+      roofShape.moveTo(-0.52, 0); roofShape.lineTo(0.52, 0); roofShape.lineTo(0, 0.44); roofShape.closePath();
+      mesh(new THREE.ExtrudeGeometry(roofShape, { depth: 0.82, bevelEnabled: false }),
+        mats.roof, 0, 0.62, -0.41, house);
+      const win = mesh(new THREE.BoxGeometry(0.15, 0.2, 0.05), mats.glow, 0, 0.34, 0.36, house);
+      win.castShadow = false;
+    });
+
+    // ---- Pohon pinus ----
+    const pine = (x, z, s = 1) => {
+      mesh(new THREE.CylinderGeometry(0.06 * s, 0.09 * s, 0.5 * s, 8), mats.trunk, x, 0.25 * s, z);
+      mesh(new THREE.ConeGeometry(0.4 * s, 1.0 * s, 8), mats.leaf, x, 0.95 * s, z);
+      mesh(new THREE.ConeGeometry(0.3 * s, 0.8 * s, 8), mats.leaf, x, 1.42 * s, z);
+      mesh(new THREE.ConeGeometry(0.19 * s, 0.55 * s, 8), mats.leaf, x, 1.82 * s, z);
+    };
+    [[-3.95, 1.9, 1.1], [3.95, 1.7, 1], [-3.6, -0.9, 0.9], [3.65, -1.1, 1.15],
+     [-2.2, 3.55, 0.85], [2.3, 3.5, 0.95], [-1.35, -3.9, 1], [1.5, -3.85, 0.9],
+     [-4.15, 0.3, 0.8], [4.2, 0.15, 0.85]].forEach(([x, z, s]) => pine(x, z, s));
+
+    // ---- Kristal bercahaya ----
+    [[-3.85, -2.2, 1.25], [3.9, -2.4, 1.05], [-2.9, 2.9, 0.8], [3.0, 2.85, 0.9], [0.9, 3.95, 0.7]]
+      .forEach(([x, z, s], i) => {
+        const c = mesh(new THREE.OctahedronGeometry(0.26 * s), mats.glow, x, 0.42 * s, z);
+        c.rotation.y = i * 0.8;
+        c.scale.y = 1.9;
+        const c2 = mesh(new THREE.OctahedronGeometry(0.16 * s), mats.glow, x + 0.3 * s, 0.26 * s, z + 0.18);
+        c2.rotation.set(0.4, i, 0.3);
+        c2.scale.y = 1.7;
+      });
+
+    // ---- Awan ----
+    const clouds = [];
+    [[-4.1, -1.25, 1.5], [4.0, -1.45, 0.9], [0, -1.85, 2.9], [-2.6, -2.0, -2.4], [2.9, -1.9, -2.6]]
+      .forEach((p) => {
+        const g = new THREE.Group();
+        g.position.set(p[0], p[1], p[2]);
+        for (let i = 0; i < 5; i++) {
+          const sm = new THREE.Mesh(
+            new THREE.SphereGeometry(0.42 + Math.random() * 0.3, 16, 12), mats.cloud);
+          sm.position.set((i - 2) * 0.42, Math.random() * 0.16, Math.random() * 0.3 - 0.15);
+          sm.scale.y = 0.55;
+          g.add(sm);
+        }
+        kingdom.add(g);
+        clouds.push(g);
+      });
+
+    // ---- Partikel cahaya ----
+    const pGeo = new THREE.BufferGeometry();
+    const pts = [];
+    for (let i = 0; i < 260; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 3.8 + Math.random() * 4.8;
+      pts.push(Math.cos(a) * r, -1.4 + Math.random() * 7.2, Math.sin(a) * r);
+    }
+    pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      color: 0x99f6e4, size: 0.055, transparent: true, opacity: 0.85
+    }));
+    scene.add(particles);
+
+    // ---- Interaksi geser untuk memutar ----
+    let targetRot = 0.62;
+    let rot = 0.62;
+    let dragging = false;
+    let lastX = 0;
+    let vel = 0;
+    holder.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      vel = 0;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      targetRot += dx * 0.012;
+      vel = dx * 0.012;
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+
+    // Denyut orb saat scan berhasil (dipanggil LiamApp).
+    let pulseUntil = 0;
+    this._pulse = () => { pulseUntil = performance.now() + 900; };
+
+    const clock = new THREE.Clock();
+    let rafId = null;
+    const tick = () => {
+      rafId = null;
+      if (!this.active || document.hidden) return; // jeda: hemat baterai
+      rafId = requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      if (!dragging && !reducedMotion) {
+        targetRot += 0.0032 + vel;
+        vel *= 0.94;
+      }
+      rot += (targetRot - rot) * 0.07;
+      kingdom.rotation.y = rot;
+      kingdom.position.y = reducedMotion ? 0 : Math.sin(t * 0.85) * 0.14;
+      ring.rotation.z = reducedMotion ? 0 : t * 0.7;
+      const pulse = performance.now() < pulseUntil ? 0.35 : 0;
+      orbTop.scale.setScalar(1 + (reducedMotion ? 0 : Math.sin(t * 2.4) * 0.08) + pulse);
+      core.intensity = 1.1 + pulse * 2.4;
+      if (!reducedMotion) {
+        // Bendera berkibar: gelombang sederhana pada bidang bendera.
+        flags.forEach((flag, i) => {
+          flag.rotation.y = Math.sin(t * 3.2 + i * 1.4) * 0.38;
+          flag.rotation.z = Math.sin(t * 4.1 + i * 2.1) * 0.08;
+          flag.scale.x = 1 + Math.sin(t * 5 + i * 1.7) * 0.07;
+        });
+        clouds.forEach((c, i) => { c.position.x += Math.sin(t * 0.35 + i * 1.7) * 0.0016; });
+        particles.rotation.y = t * 0.035;
+      }
+      renderer.render(scene, camera);
+    };
+    const kick = () => { if (rafId === null && this.active && !document.hidden) tick(); };
+    this._kick = kick;
+    document.addEventListener('visibilitychange', kick);
+    kick();
+
+    // ---- Palet kerajaan ----
+    const palettes = {
+      olympus: {
+        stone: 0xe6dcc4, stoneDark: 0xb3a284, roof: 0x0f766e, gold: 0xd4af37,
+        flag: 0xe9c46a, glow: 0x99f6e4, emissive: 0x2dd4bf, grass: 0x1f8a70,
+        leaf: 0x159e7c, rim: 0x2dd4bf, fog: 0x071a21
+      },
+      asgard: {
+        stone: 0x4a4468, stoneDark: 0x322c4e, roof: 0x5b21b6, gold: 0xc4b5fd,
+        flag: 0xa78bfa, glow: 0xe9d5ff, emissive: 0xa855f7, grass: 0x2c2a72,
+        leaf: 0x2b3a8f, rim: 0xa78bfa, fog: 0x0d0a26
+      }
+    };
+    this._setKingdom = (k) => {
+      const p = palettes[k] || palettes.olympus;
+      mats.stone.color.setHex(p.stone);
+      mats.stoneDark.color.setHex(p.stoneDark);
+      mats.roof.color.setHex(p.roof);
+      mats.gold.color.setHex(p.gold);
+      mats.flag.color.setHex(p.flag);
+      mats.glow.color.setHex(p.glow);
+      mats.glow.emissive.setHex(p.emissive);
+      mats.grass.color.setHex(p.grass);
+      mats.leaf.color.setHex(p.leaf);
+      rim.color.setHex(p.rim);
+      scene.fog.color.setHex(p.fog);
+      particles.material.color.setHex(p.glow);
+      if (!this.active) renderer.render(scene, camera);
+    };
+    if (window.LiamTheme) this._setKingdom(LiamTheme.kingdom());
+    window.addEventListener('liamthemechange', () => {
+      if (window.LiamTheme) this._setKingdom(LiamTheme.kingdom());
+    });
+  },
+
+  // Dipanggil LiamApp saat pindah tab: render hanya saat Home tampil.
+  setActive(on) {
+    this.active = !!on;
+    if (this.active && this._kick) this._kick();
+  },
+
+  pulse() {
+    if (this._pulse) this._pulse();
+  }
+};
+
+window.LiamKingdom3D = LiamKingdom3D;
