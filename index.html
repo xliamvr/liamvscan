@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=360" />
+  <link rel="manifest" href="./manifest.json?v=370" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=360" />
-  <link rel="stylesheet" href="./css/style.css?v=360" />
+  <link rel="stylesheet" href="./css/themes.css?v=370" />
+  <link rel="stylesheet" href="./css/style.css?v=370" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=360"></script>
+  <script defer src="./js/vendor/three.min.js?v=370"></script>
 </head>
 <body>
 
@@ -123,7 +123,7 @@
         <div class="quick-grid report-menu-grid">
           <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('sales')"><span class="quick-ic" data-icon="chart"></span><b>Sales YKN</b><span>10 harian &amp; best seller per brand</span></button>
           <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('mtdytd')"><span class="quick-ic" data-icon="trend"></span><b>Analisa BPA MTD YTD</b><span>Brand &amp; kategori MTD / YTD</span></button>
-          <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('broken')"><span class="quick-ic" data-icon="shoe"></span><b>Broken Size</b><span>Segera — menunggu logika</span></button>
+          <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('broken')"><span class="quick-ic" data-icon="shoe"></span><b>Broken Size</b><span>SKU &amp; qty broken per kategori</span></button>
           <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('stok')"><span class="quick-ic" data-icon="boxes"></span><b>Ringkasan Stok Opname</b><span>Progres, analytics &amp; export audit</span></button>
         </div>
       </div>
@@ -176,10 +176,17 @@
 
       <div class="report-subpage" id="reportPage-broken" hidden>
       <div class="report-backbar"><button class="circle-btn" aria-label="Kembali ke menu Report" onclick="LiamApp.closeReportMenu()"><i data-icon="back"></i></button><div><small>MENU REPORT</small><h3>Broken Size</h3></div></div>
-      <section class="glass-panel report-placeholder">
-        <span class="quick-ic report-placeholder-ic" data-icon="shoe"></span>
-        <h3 class="panel-title">Broken Size</h3>
-        <p class="muted-text">Menu ini sedang disiapkan dan <b>belum bisa dipakai</b>. Logikanya menunggu kiriman Liam — setelah logika dan contoh filenya masuk, panel upload dan hasilnya akan dibangun di sini.</p>
+      <section class="glass-panel" id="panelReportBroken">
+        <h3 class="panel-title"><i data-icon="shoe"></i> Broken Size</h3>
+        <p class="muted-text">Upload satu file <b>Stock Position Report</b> (.xls/.xlsx/.csv). Hasilnya blok per kategori (FOOTWEAR, APPAREL, ACCESSORIES, BAGS, SPORTS EQUIPMENT) berisi SKU &amp; Qty Broken/Not Broken per brand, persen broken, dan EOH — terverifikasi ke Grand Total laporan. Baris qty 0 tidak dihitung sebagai size. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
+        <div class="rs-slot">
+          <b>File Stock Position Report</b>
+          <p class="rs-slot-sub">Export Crystal Reports · tanggal periode dibaca dari header di dalam file.</p>
+          <input type="file" id="bsFile" accept=".xls,.xlsx,.csv" onchange="LiamReportBroken.onFileChange(event)" />
+          <div class="rs-status" id="bsStatus">Belum ada file dipilih.</div>
+        </div>
+        <button class="btn btn-accent btn-full" id="bsProcessBtn" onclick="LiamReportBroken.process()"><i data-icon="gear"></i> Proses Broken Size</button>
+        <div id="bsResult" hidden></div>
       </section>
       </div>
 
@@ -446,7 +453,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti <i data-icon="chevron" data-icon-class="ic-sm"></i></span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.6.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.7.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -537,15 +544,16 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i data-icon="scan"></i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/icons.js?v=360"></script>
-  <script defer src="./js/theme.js?v=360"></script>
-  <script defer src="./js/db.js?v=360"></script>
-  <script defer src="./js/excel.js?v=360"></script>
-  <script defer src="./js/scanner.js?v=360"></script>
-  <script defer src="./js/kingdom3d.js?v=360"></script>
-  <script defer src="./js/lokasi.js?v=360"></script>
-  <script defer src="./js/report-sales.js?v=360"></script>
-  <script defer src="./js/report-mtd-ytd.js?v=360"></script>
-  <script defer src="./js/app.js?v=360"></script>
+  <script defer src="./js/icons.js?v=370"></script>
+  <script defer src="./js/theme.js?v=370"></script>
+  <script defer src="./js/db.js?v=370"></script>
+  <script defer src="./js/excel.js?v=370"></script>
+  <script defer src="./js/scanner.js?v=370"></script>
+  <script defer src="./js/kingdom3d.js?v=370"></script>
+  <script defer src="./js/lokasi.js?v=370"></script>
+  <script defer src="./js/report-sales.js?v=370"></script>
+  <script defer src="./js/report-mtd-ytd.js?v=370"></script>
+  <script defer src="./js/report-broken.js?v=370"></script>
+  <script defer src="./js/app.js?v=370"></script>
 </body>
 </html>

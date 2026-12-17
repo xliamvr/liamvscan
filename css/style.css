@@ -997,3 +997,7 @@ html[data-theme="tartarus"] .theme-toggle { color: var(--accent-bright); }
 .report-placeholder-ic .ic { width: 30px; height: 30px; }
 .report-placeholder .panel-title { justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .report-subpage { animation: none; } }
+
+/* Broken Size: tabel 11 kolom scroll-x di dalam kartu, IL kuning kosong */
+.bs-table { min-width: 760px; }
+.bs-table td.bs-il { background: #fff3a6; }
