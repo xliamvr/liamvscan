@@ -976,3 +976,7 @@ input[type="file"] { padding: 10px; font-size: 12px; }
 .theme-toggle:active { transform: scale(0.9) rotate(-14deg); }
 .theme-toggle .ic { width: 24px; height: 24px; vertical-align: 0; }
 html[data-theme="tartarus"] .theme-toggle { color: var(--accent-bright); }
+
+/* Analisa MTD YTD: panel peringatan baris tidak cocok */
+.my-warn { border: 1px solid var(--danger-strong); border-radius: 14px; padding: 10px 12px 4px; margin: 10px 0 14px; background: var(--accent-soft-bg); }
+.my-warn .rs-h { color: var(--danger-strong); margin-top: 2px; }

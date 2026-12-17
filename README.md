@@ -19,7 +19,8 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   orb-nya berdenyut saat scan berhasil), sapaan, progres hitung, dan
   jalan pintas menu.
 - **Report** — hero kastil, kartu metrik gauge artikel klop + grafik pcs
-  per lokasi (data scan nyata), panel **Sales YKN** (laporan merchandise sales),
+  per lokasi (data scan nyata), panel **Sales YKN** (laporan merchandise sales) dan panel
+  **Analisa MTD YTD**,
   analytics donat klop/selisih/belum scan, dan ringkasan per-lokasi.
   Panel merchandise menerima dua file laporan (.xls/.xlsx/.csv):
   File 1 periode 10 harian menghasilkan Tabel 1 sales per brand
@@ -32,6 +33,18 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   (sheet Tabel1/BestSeller/Catatan) atau disalin sebagai teks siap
   tempel. File laporan hanya diproses lokal di perangkat pengguna —
   tidak disimpan, tidak diunggah, dan tidak masuk repository.
+  Panel **Analisa MTD YTD** (logika sementara/test awal, logika lebih
+  dalam menyusul) menerima File MTD (merchandise bulan ini) dan File TY
+  (merchandise Jan–bulan berjalan), lalu menghasilkan tabel Brand
+  (QTY + Sales, urutan template BPA) dan Kategori dari Division
+  (Apparel/Footwear/Accessories/Sports Equipment/Bags) untuk sheet
+  BPA MTD/YTD SS Non LC, dengan verifikasi terhadap Grand Total laporan.
+  Brand kosong/"0" dihitung masuk brand dari awalan kode artikel
+  (SKE/REE/AIW/DIA/PMA/ASC/LOT) dan dicatat transparan di panel
+  peringatan; division kosong/"0" tidak masuk tabel kategori dan
+  selisih kategori vs Grand Total dijelaskan (keputusan Liam).
+  Export Excel bernama `Analisa Mtd Ytd.xlsx` (2 sheet BPA MTD/YTD
+  SS Non LC) plus salin teks ringkasan.
 - **Scan** (orb menyala di tengah menu lengkung) — scanner barcode kamera
   (html5-qrcode, mode Auto/Single, senter, bunyi + getar), input manual,
   kartu hasil scan, kartu metrik lokasi, cari/filter artikel, sesi
@@ -127,6 +140,7 @@ js/
   kingdom3d.js        Kastil 3D prosedural melayang + peleton penjaga
   lokasi.js           Denah lokasi + cari artikel (titik merah) + lokasi asal
   report-sales.js     Parser + logika Laporan Merchandise Sales (Tabel 1 & best seller)
+  report-mtd-ytd.js   Parser + logika Analisa MTD YTD (Brand + Kategori BPA)
   app.js              UI & logika aplikasi utama
   promo.js            Audio & motion halaman promo
 assets/logo.webp      Logo resmi Liam / Olympus Forge (mata-kompas emas-ungu)
@@ -149,10 +163,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=340`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=350`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.4.0
+Project ID: `com.xliamvr.scan` · Versi 3.5.0

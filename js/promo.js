@@ -1,5 +1,5 @@
 // ============================================================================
-// LIAMVSCAN PROMO v3.4.0 — interaksi ringan halaman promo:
+// LIAMVSCAN PROMO v3.5.0 — interaksi ringan halaman promo:
 // reveal saat scroll + simulasi scan. Tema ditangani js/theme.js
 // (Olympus/Tartarus, gambar kerajaan mengikuti tema aktif).
 // ============================================================================

@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=340" />
+  <link rel="manifest" href="./manifest.json?v=350" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=340" />
-  <link rel="stylesheet" href="./css/style.css?v=340" />
+  <link rel="stylesheet" href="./css/themes.css?v=350" />
+  <link rel="stylesheet" href="./css/style.css?v=350" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=340"></script>
+  <script defer src="./js/vendor/three.min.js?v=350"></script>
 </head>
 <body>
 
@@ -167,6 +167,25 @@
         </div>
         <button class="btn btn-accent btn-full" id="rsProcessBtn" onclick="LiamReportSales.process()"><i data-icon="gear"></i> Proses Laporan</button>
         <div id="rsResult" hidden></div>
+      </section>
+
+      <section class="glass-panel" id="panelReportMtdYtd">
+        <h3 class="panel-title"><i data-icon="trend"></i> Analisa MTD YTD</h3>
+        <p class="muted-text">Upload dua file laporan merchandise sales (.xls/.xlsx/.csv). <b>File MTD</b> merchandise bulan ini, <b>File TY</b> merchandise Januari–bulan berjalan. Hasilnya tabel Brand + Kategori (Division) untuk sheet BPA MTD/YTD SS Non LC. Brand kosong/"0" dikenali dari awalan kode artikel dan dicatat transparan; division kosong/"0" tidak masuk tabel kategori dan selisihnya dijelaskan. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
+        <div class="rs-slot">
+          <b>File MTD — Merchandise Bulan Ini</b>
+          <p class="rs-slot-sub">Contoh: November 2026 · menghasilkan tabel Brand + Kategori MTD.</p>
+          <input type="file" id="myFileMtd" accept=".xls,.xlsx,.csv" onchange="LiamReportMtdYtd.onFileChange('mtd', event)" />
+          <div class="rs-status" id="myStatusMtd">Belum ada file dipilih.</div>
+        </div>
+        <div class="rs-slot">
+          <b>File TY — Merchandise Jan–Bulan Berjalan</b>
+          <p class="rs-slot-sub">Contoh: Jan–Nov 2026 · menghasilkan tabel Brand + Kategori YTD.</p>
+          <input type="file" id="myFileYtd" accept=".xls,.xlsx,.csv" onchange="LiamReportMtdYtd.onFileChange('ytd', event)" />
+          <div class="rs-status" id="myStatusYtd">Belum ada file dipilih.</div>
+        </div>
+        <button class="btn btn-accent btn-full" id="myProcessBtn" onclick="LiamReportMtdYtd.process()"><i data-icon="gear"></i> Proses Analisa</button>
+        <div id="myResult" hidden></div>
       </section>
 
       <section class="glass-panel">
@@ -397,7 +416,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti <i data-icon="chevron" data-icon-class="ic-sm"></i></span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.4.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.5.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -488,14 +507,15 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i data-icon="scan"></i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/icons.js?v=340"></script>
-  <script defer src="./js/theme.js?v=340"></script>
-  <script defer src="./js/db.js?v=340"></script>
-  <script defer src="./js/excel.js?v=340"></script>
-  <script defer src="./js/scanner.js?v=340"></script>
-  <script defer src="./js/kingdom3d.js?v=340"></script>
-  <script defer src="./js/lokasi.js?v=340"></script>
-  <script defer src="./js/report-sales.js?v=340"></script>
-  <script defer src="./js/app.js?v=340"></script>
+  <script defer src="./js/icons.js?v=350"></script>
+  <script defer src="./js/theme.js?v=350"></script>
+  <script defer src="./js/db.js?v=350"></script>
+  <script defer src="./js/excel.js?v=350"></script>
+  <script defer src="./js/scanner.js?v=350"></script>
+  <script defer src="./js/kingdom3d.js?v=350"></script>
+  <script defer src="./js/lokasi.js?v=350"></script>
+  <script defer src="./js/report-sales.js?v=350"></script>
+  <script defer src="./js/report-mtd-ytd.js?v=350"></script>
+  <script defer src="./js/app.js?v=350"></script>
 </body>
 </html>
