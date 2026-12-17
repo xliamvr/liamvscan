@@ -118,6 +118,7 @@ const LiamApp = {
       if (wrapper) wrapper.classList.remove('scanning');
       if (camBtn) { camBtn.innerHTML = LiamIcons.icon('play') + ' Mulai Scan'; camBtn.className = 'btn btn-accent'; }
     }
+    if (viewName === 'report') this.closeReportMenu(true);
     this.currentView = viewName;
     document.querySelectorAll('.view-section').forEach((v) => v.classList.remove('active'));
     document.querySelectorAll('.arc-btn, .orb-btn').forEach((b) => b.classList.remove('active'));
@@ -136,6 +137,21 @@ const LiamApp = {
     if (window.LiamKingdom3D) LiamKingdom3D.setActive(viewName === 'home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     this.refreshAllUI();
+  },
+
+  openReportMenu(name) {
+    const hub = document.getElementById('reportHub');
+    if (hub) hub.hidden = true;
+    document.querySelectorAll('.report-subpage').forEach((pg) => { pg.hidden = pg.id !== 'reportPage-' + name; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.refreshAllUI();
+  },
+
+  closeReportMenu(silent) {
+    document.querySelectorAll('.report-subpage').forEach((pg) => { pg.hidden = true; });
+    const hub = document.getElementById('reportHub');
+    if (hub) hub.hidden = false;
+    if (!silent) window.scrollTo({ top: 0, behavior: 'smooth' });
   },
 
   jumpToSection(viewName, elementId) {

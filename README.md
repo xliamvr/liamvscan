@@ -18,9 +18,11 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   berkibar, peleton prajurit patroli + penjaga gerbang; bisa digeser,
   orb-nya berdenyut saat scan berhasil), sapaan, progres hitung, dan
   jalan pintas menu.
-- **Report** — hero kastil, kartu metrik gauge artikel klop + grafik pcs
-  per lokasi (data scan nyata), panel **Sales YKN** (laporan merchandise sales) dan panel
-  **Analisa MTD YTD**,
+- **Report** — hub kartu menu tertata: **Sales YKN**, **Analisa BPA MTD YTD**,
+  **Broken Size** (placeholder, menunggu logika Liam), dan **Ringkasan Stok
+  Opname** (hero kastil, kartu metrik gauge artikel klop + grafik pcs per
+  lokasi dari data scan nyata). Ketuk kartu untuk membuka sub-halamannya,
+  tombol kembali untuk balik ke hub; hasil upload tetap bertahan di DOM.
   analytics donat klop/selisih/belum scan, dan ringkasan per-lokasi.
   Panel merchandise menerima dua file laporan (.xls/.xlsx/.csv):
   File 1 periode 10 harian menghasilkan Tabel 1 sales per brand
@@ -163,10 +165,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=350`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=360`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.5.0
+Project ID: `com.xliamvr.scan` · Versi 3.6.0

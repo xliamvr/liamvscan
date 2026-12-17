@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=350" />
+  <link rel="manifest" href="./manifest.json?v=360" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=350" />
-  <link rel="stylesheet" href="./css/style.css?v=350" />
+  <link rel="stylesheet" href="./css/themes.css?v=360" />
+  <link rel="stylesheet" href="./css/style.css?v=360" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=350"></script>
+  <script defer src="./js/vendor/three.min.js?v=360"></script>
 </head>
 <body>
 
@@ -118,6 +118,73 @@
         <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><i data-icon="profile"></i></button>
       </div>
 
+      <div id="reportHub" class="report-hub">
+        <p class="muted-text report-hub-intro">Pilih laporan yang mau dibuka.</p>
+        <div class="quick-grid report-menu-grid">
+          <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('sales')"><span class="quick-ic" data-icon="chart"></span><b>Sales YKN</b><span>10 harian &amp; best seller per brand</span></button>
+          <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('mtdytd')"><span class="quick-ic" data-icon="trend"></span><b>Analisa BPA MTD YTD</b><span>Brand &amp; kategori MTD / YTD</span></button>
+          <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('broken')"><span class="quick-ic" data-icon="shoe"></span><b>Broken Size</b><span>Segera — menunggu logika</span></button>
+          <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('stok')"><span class="quick-ic" data-icon="boxes"></span><b>Ringkasan Stok Opname</b><span>Progres, analytics &amp; export audit</span></button>
+        </div>
+      </div>
+
+      <div class="report-subpage" id="reportPage-sales" hidden>
+      <div class="report-backbar"><button class="circle-btn" aria-label="Kembali ke menu Report" onclick="LiamApp.closeReportMenu()"><i data-icon="back"></i></button><div><small>MENU REPORT</small><h3>Sales YKN</h3></div></div>
+      <section class="glass-panel" id="panelReportSales">
+        <h3 class="panel-title"><i data-icon="chart"></i> Sales YKN</h3>
+        <p class="muted-text">Upload dua file laporan merchandise sales (.xls/.xlsx/.csv). <b>File 1</b> periode 10 harian untuk Tabel 1 sales per brand, <b>File 2</b> periode bulan berjalan untuk Tabel 2 best seller per brand. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
+        <div class="rs-slot">
+          <b>File 1 — Periode 10 Harian</b>
+          <p class="rs-slot-sub">Contoh: 21–30 Nov · menghasilkan Tabel 1 (BRAND | RP | QTY) + verifikasi Grand Total.</p>
+          <input type="file" id="rsFile1" accept=".xls,.xlsx,.csv" onchange="LiamReportSales.onFileChange(1, event)" />
+          <div class="rs-status" id="rsStatus1">Belum ada file dipilih.</div>
+        </div>
+        <div class="rs-slot">
+          <b>File 2 — Periode Bulan Berjalan</b>
+          <p class="rs-slot-sub">Contoh: 1–31 Nov · menghasilkan Tabel 2 best seller 3 teratas per brand.</p>
+          <input type="file" id="rsFile2" accept=".xls,.xlsx,.csv" onchange="LiamReportSales.onFileChange(2, event)" />
+          <div class="rs-status" id="rsStatus2">Belum ada file dipilih.</div>
+        </div>
+        <button class="btn btn-accent btn-full" id="rsProcessBtn" onclick="LiamReportSales.process()"><i data-icon="gear"></i> Proses Laporan</button>
+        <div id="rsResult" hidden></div>
+      </section>
+
+      </div>
+
+      <div class="report-subpage" id="reportPage-mtdytd" hidden>
+      <div class="report-backbar"><button class="circle-btn" aria-label="Kembali ke menu Report" onclick="LiamApp.closeReportMenu()"><i data-icon="back"></i></button><div><small>MENU REPORT</small><h3>Analisa BPA MTD YTD</h3></div></div>
+      <section class="glass-panel" id="panelReportMtdYtd">
+        <h3 class="panel-title"><i data-icon="trend"></i> Analisa BPA MTD YTD</h3>
+        <p class="muted-text">Upload dua file laporan merchandise sales (.xls/.xlsx/.csv). <b>File MTD</b> merchandise bulan ini, <b>File TY</b> merchandise Januari–bulan berjalan. Hasilnya tabel Brand + Kategori (Division) untuk sheet BPA MTD/YTD SS Non LC. Brand kosong/"0" dikenali dari awalan kode artikel dan dicatat transparan; division kosong/"0" tidak masuk tabel kategori dan selisihnya dijelaskan. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
+        <div class="rs-slot">
+          <b>File MTD — Merchandise Bulan Ini</b>
+          <p class="rs-slot-sub">Contoh: November 2026 · menghasilkan tabel Brand + Kategori MTD.</p>
+          <input type="file" id="myFileMtd" accept=".xls,.xlsx,.csv" onchange="LiamReportMtdYtd.onFileChange('mtd', event)" />
+          <div class="rs-status" id="myStatusMtd">Belum ada file dipilih.</div>
+        </div>
+        <div class="rs-slot">
+          <b>File TY — Merchandise Jan–Bulan Berjalan</b>
+          <p class="rs-slot-sub">Contoh: Jan–Nov 2026 · menghasilkan tabel Brand + Kategori YTD.</p>
+          <input type="file" id="myFileYtd" accept=".xls,.xlsx,.csv" onchange="LiamReportMtdYtd.onFileChange('ytd', event)" />
+          <div class="rs-status" id="myStatusYtd">Belum ada file dipilih.</div>
+        </div>
+        <button class="btn btn-accent btn-full" id="myProcessBtn" onclick="LiamReportMtdYtd.process()"><i data-icon="gear"></i> Proses Analisa</button>
+        <div id="myResult" hidden></div>
+      </section>
+
+      </div>
+
+      <div class="report-subpage" id="reportPage-broken" hidden>
+      <div class="report-backbar"><button class="circle-btn" aria-label="Kembali ke menu Report" onclick="LiamApp.closeReportMenu()"><i data-icon="back"></i></button><div><small>MENU REPORT</small><h3>Broken Size</h3></div></div>
+      <section class="glass-panel report-placeholder">
+        <span class="quick-ic report-placeholder-ic" data-icon="shoe"></span>
+        <h3 class="panel-title">Broken Size</h3>
+        <p class="muted-text">Menu ini sedang disiapkan dan <b>belum bisa dipakai</b>. Logikanya menunggu kiriman Liam — setelah logika dan contoh filenya masuk, panel upload dan hasilnya akan dibangun di sini.</p>
+      </section>
+      </div>
+
+      <div class="report-subpage" id="reportPage-stok" hidden>
+      <div class="report-backbar"><button class="circle-btn" aria-label="Kembali ke menu Report" onclick="LiamApp.closeReportMenu()"><i data-icon="back"></i></button><div><small>MENU REPORT</small><h3>Ringkasan Stok Opname</h3></div></div>
       <section class="kingdom-hero short">
         <img class="imgOlympus kingdom-hero-img" src="./assets/kingdoms/olympus.webp" alt="" />
         <img class="imgTartarus kingdom-hero-img" src="./assets/kingdoms/tartarus.webp" alt="" />
@@ -149,44 +216,6 @@
           <p class="metric-note">Pcs per sesi lokasi</p>
         </div>
       </div>
-
-      <section class="glass-panel" id="panelReportSales">
-        <h3 class="panel-title"><i data-icon="chart"></i> Sales YKN</h3>
-        <p class="muted-text">Upload dua file laporan merchandise sales (.xls/.xlsx/.csv). <b>File 1</b> periode 10 harian untuk Tabel 1 sales per brand, <b>File 2</b> periode bulan berjalan untuk Tabel 2 best seller per brand. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
-        <div class="rs-slot">
-          <b>File 1 — Periode 10 Harian</b>
-          <p class="rs-slot-sub">Contoh: 21–30 Nov · menghasilkan Tabel 1 (BRAND | RP | QTY) + verifikasi Grand Total.</p>
-          <input type="file" id="rsFile1" accept=".xls,.xlsx,.csv" onchange="LiamReportSales.onFileChange(1, event)" />
-          <div class="rs-status" id="rsStatus1">Belum ada file dipilih.</div>
-        </div>
-        <div class="rs-slot">
-          <b>File 2 — Periode Bulan Berjalan</b>
-          <p class="rs-slot-sub">Contoh: 1–31 Nov · menghasilkan Tabel 2 best seller 3 teratas per brand.</p>
-          <input type="file" id="rsFile2" accept=".xls,.xlsx,.csv" onchange="LiamReportSales.onFileChange(2, event)" />
-          <div class="rs-status" id="rsStatus2">Belum ada file dipilih.</div>
-        </div>
-        <button class="btn btn-accent btn-full" id="rsProcessBtn" onclick="LiamReportSales.process()"><i data-icon="gear"></i> Proses Laporan</button>
-        <div id="rsResult" hidden></div>
-      </section>
-
-      <section class="glass-panel" id="panelReportMtdYtd">
-        <h3 class="panel-title"><i data-icon="trend"></i> Analisa MTD YTD</h3>
-        <p class="muted-text">Upload dua file laporan merchandise sales (.xls/.xlsx/.csv). <b>File MTD</b> merchandise bulan ini, <b>File TY</b> merchandise Januari–bulan berjalan. Hasilnya tabel Brand + Kategori (Division) untuk sheet BPA MTD/YTD SS Non LC. Brand kosong/"0" dikenali dari awalan kode artikel dan dicatat transparan; division kosong/"0" tidak masuk tabel kategori dan selisihnya dijelaskan. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
-        <div class="rs-slot">
-          <b>File MTD — Merchandise Bulan Ini</b>
-          <p class="rs-slot-sub">Contoh: November 2026 · menghasilkan tabel Brand + Kategori MTD.</p>
-          <input type="file" id="myFileMtd" accept=".xls,.xlsx,.csv" onchange="LiamReportMtdYtd.onFileChange('mtd', event)" />
-          <div class="rs-status" id="myStatusMtd">Belum ada file dipilih.</div>
-        </div>
-        <div class="rs-slot">
-          <b>File TY — Merchandise Jan–Bulan Berjalan</b>
-          <p class="rs-slot-sub">Contoh: Jan–Nov 2026 · menghasilkan tabel Brand + Kategori YTD.</p>
-          <input type="file" id="myFileYtd" accept=".xls,.xlsx,.csv" onchange="LiamReportMtdYtd.onFileChange('ytd', event)" />
-          <div class="rs-status" id="myStatusYtd">Belum ada file dipilih.</div>
-        </div>
-        <button class="btn btn-accent btn-full" id="myProcessBtn" onclick="LiamReportMtdYtd.process()"><i data-icon="gear"></i> Proses Analisa</button>
-        <div id="myResult" hidden></div>
-      </section>
 
       <section class="glass-panel">
         <h3 class="panel-title">Export Audit Stock Opname</h3>
@@ -351,6 +380,7 @@
         <button class="btn btn-warning btn-full" onclick="LiamApp.resetScans()"><i data-icon="refresh"></i> Reset Scan Lokasi Aktif Saja</button>
         <button class="btn btn-danger btn-full" onclick="LiamApp.resetAll()"><i data-icon="trash"></i> Hapus Semua Database</button>
       </section>
+      </div>
     </section>
 
     <!-- ================= VIEW: LOKASI (DENAH + CARI ARTIKEL) ================= -->
@@ -416,7 +446,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti <i data-icon="chevron" data-icon-class="ic-sm"></i></span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.5.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.6.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -507,15 +537,15 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i data-icon="scan"></i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/icons.js?v=350"></script>
-  <script defer src="./js/theme.js?v=350"></script>
-  <script defer src="./js/db.js?v=350"></script>
-  <script defer src="./js/excel.js?v=350"></script>
-  <script defer src="./js/scanner.js?v=350"></script>
-  <script defer src="./js/kingdom3d.js?v=350"></script>
-  <script defer src="./js/lokasi.js?v=350"></script>
-  <script defer src="./js/report-sales.js?v=350"></script>
-  <script defer src="./js/report-mtd-ytd.js?v=350"></script>
-  <script defer src="./js/app.js?v=350"></script>
+  <script defer src="./js/icons.js?v=360"></script>
+  <script defer src="./js/theme.js?v=360"></script>
+  <script defer src="./js/db.js?v=360"></script>
+  <script defer src="./js/excel.js?v=360"></script>
+  <script defer src="./js/scanner.js?v=360"></script>
+  <script defer src="./js/kingdom3d.js?v=360"></script>
+  <script defer src="./js/lokasi.js?v=360"></script>
+  <script defer src="./js/report-sales.js?v=360"></script>
+  <script defer src="./js/report-mtd-ytd.js?v=360"></script>
+  <script defer src="./js/app.js?v=360"></script>
 </body>
 </html>

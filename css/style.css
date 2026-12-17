@@ -980,3 +980,20 @@ html[data-theme="tartarus"] .theme-toggle { color: var(--accent-bright); }
 /* Analisa MTD YTD: panel peringatan baris tidak cocok */
 .my-warn { border: 1px solid var(--danger-strong); border-radius: 14px; padding: 10px 12px 4px; margin: 10px 0 14px; background: var(--accent-soft-bg); }
 .my-warn .rs-h { color: var(--danger-strong); margin-top: 2px; }
+
+/* ---------- Report hub menu + sub-halaman (v3.6) ---------- */
+.report-hub-intro { margin: 4px 2px 2px; }
+.report-menu-grid { margin-top: 10px; }
+.report-menu-tile { min-height: 132px; }
+.report-menu-tile b { font-size: 15px; line-height: 1.3; }
+.report-subpage { animation: reportPageIn 0.35s ease both; }
+.report-subpage[hidden], .report-hub[hidden] { display: none; }
+@keyframes reportPageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.report-backbar { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; }
+.report-backbar small { display: block; font-size: 10px; letter-spacing: 1.6px; color: var(--text-muted); font-weight: 700; }
+.report-backbar h3 { margin: 1px 0 0; font-family: "Sora", sans-serif; font-size: 17px; }
+.report-placeholder { text-align: center; padding: 30px 20px; }
+.report-placeholder-ic { margin: 0 auto 12px; width: 54px; height: 54px; border-radius: 17px; }
+.report-placeholder-ic .ic { width: 30px; height: 30px; }
+.report-placeholder .panel-title { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .report-subpage { animation: none; } }

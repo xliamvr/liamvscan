@@ -57,6 +57,8 @@
     door: '<path d="M6 20.5v-17h9v17"/><path d="M3.5 20.5h17"/><circle cx="12.4" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M15 3.5l4 1.6v15.4"/>',
     castle: '<path d="M5 20.5v-9M19 20.5v-9M5 11.5h14"/><path d="M5 11.5V8h2.5v2h2V8h5v2h2V8H19v3.5"/><path d="M9.8 20.5v-4a2.2 2.2 0 0 1 4.4 0v4"/><path d="M12 8V4.5M12 4.5l3.2 1.1L12 6.8"/>',
     star: '<path d="m12 4 1.9 5.1L19 11l-5.1 1.9L12 18l-1.9-5.1L5 11l5.1-1.9L12 4Z"/>',
+    // Sepatu + garis ukuran — Broken Size
+    shoe: '<path d="M3 15.5V9.8c2.6.4 4.4 1.6 5.9 3.4l1.7-3.2 2.5 2.4c1.9 1.3 4.4 2 7.9 2.1v3.4a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 15.5Z"/><path d="M3 19.5h18M6 19.5v-1.6M10 19.5v-1.6M14 19.5v-1.6M18 19.5v-1.6"/>',
     trend: '<path d="M4 17.5 9.5 11l3.5 3L19.5 6.5"/><path d="M15 6.5h4.5V11"/>',
     film: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4"/>',
     gem: '<path d="M7 4h10l3.5 5L12 20 3.5 9 7 4Z"/><path d="M3.5 9h17M12 20 8.5 9 12 4l3.5 5L12 20"/>',
