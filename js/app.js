@@ -1,7 +1,23 @@
 // ============================================================================
-// LIAMVSCAN v2.0 ENGINE (com.xliamvr.scan)
+// LIAMVSCAN v2.2 ENGINE (com.xliamvr.scan)
 // 3D Tilt Physics, Kinetic Number Counter, SVG Donut Analytics & Multi-Lokasi
 // ============================================================================
+
+// Data dari file Excel / input pengguna tidak boleh masuk mentah ke innerHTML
+// atau atribut onclick: nama artikel berisi <, >, atau ' bisa merusak tampilan
+// dan handler. Semua interpolasi dinamis wajib lewat dua helper ini.
+function liamEscapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function liamJsArg(value) {
+  return liamEscapeHtml(JSON.stringify(String(value ?? '')));
+}
 
 const LiamApp = {
   activeArticleCode: null,
@@ -151,7 +167,7 @@ const LiamApp = {
     const greetEl = document.getElementById('heroGreetingTime');
     const opEl = document.getElementById('heroOperatorName');
     if (greetEl) greetEl.textContent = greet;
-    if (opEl) opEl.innerHTML = `${LiamDB.config.operator || 'Liam'} <span class="hero-star">✦</span>`;
+    if (opEl) opEl.innerHTML = `${liamEscapeHtml(LiamDB.config.operator || 'Liam')} <span class="hero-star">✦</span>`;
 
     const loc = LiamDB.getActiveLocation();
     const cardLocEl = document.getElementById('cardLocCode');
@@ -172,7 +188,7 @@ const LiamApp = {
     } else {
       if (cardLocEl) cardLocEl.textContent = 'TAP ISI LOKASI';
       if (cardDocEl) cardDocEl.textContent = 'DOC: BELUM SET';
-      if (cardDateEl) cardDateEl.textContent = new Date().toISOString().slice(0, 10);
+      if (cardDateEl) cardDateEl.textContent = liamTodayLocal();
       if (cardInspEl) cardInspEl.textContent = (LiamDB.config.operator || 'LIAM').toUpperCase();
     }
 
@@ -225,7 +241,7 @@ const LiamApp = {
 
     const pctKlop = Math.round((klopCount / total) * 100);
     const pctSelisih = Math.round((selisihCount / total) * 100);
-    const pctKosong = Math.max(0, 100 - pctKlop - pctSelisih);
+    const pctKosong = Math.round((kosongCount / total) * 100);
 
     const lenKlop = (klopCount / total) * circumference;
     const lenSelisih = (selisihCount / total) * circumference;
@@ -273,12 +289,12 @@ const LiamApp = {
             const pcs = Object.values(l.scans || {}).reduce((a, b) => a + b, 0);
             const sku = Object.keys(l.scans || {}).length;
             return `
-              <div class="legend-row" style="border-bottom:1px solid rgba(52,211,153,0.1); padding:7px 0;">
+              <div class="legend-row" style="border-bottom:1px solid var(--glass-border); padding:7px 0;">
                 <div class="legend-left">
                   <span class="legend-dot" style="background:var(--emerald-bright);"></span>
                   <div>
-                    <div style="font-weight:700; color:#fff;">${l.noLokasi}</div>
-                    <div style="font-size:10px; color:var(--text-muted);">Doc: ${l.noDocument} • ${l.pemeriksa} (${l.tanggal})</div>
+                    <div style="font-weight:700; color:var(--text-strong);">${liamEscapeHtml(l.noLokasi)}</div>
+                    <div style="font-size:10px; color:var(--text-muted);">Doc: ${liamEscapeHtml(l.noDocument)} • ${liamEscapeHtml(l.pemeriksa)} (${liamEscapeHtml(l.tanggal)})</div>
                   </div>
                 </div>
                 <div class="legend-right" style="color:var(--champagne);">${pcs} Pcs (${sku} SKU)</div>
@@ -296,12 +312,10 @@ const LiamApp = {
     document.getElementById('locInputNomor').value = '';
     document.getElementById('locInputPemeriksa').value = LiamDB.config.operator || 'Liam';
     document.getElementById('locInputDoc').value = '';
-    document.getElementById('locInputTanggal').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('locInputTanggal').value = liamTodayLocal();
 
     const cancelBtn = document.getElementById('btnCancelLocModal');
-    if (cancelBtn) {
-      cancelBtn.style.display = isInitial && !LiamDB.getActiveLocation() ? 'none' : 'inline-flex';
-    }
+    if (cancelBtn) cancelBtn.style.display = 'inline-flex';
     document.getElementById('locationModal').classList.add('open');
   },
 
@@ -360,20 +374,20 @@ const LiamApp = {
         const totalPcs = Object.values(loc.scans || {}).reduce((a, b) => a + b, 0);
 
         return `
-          <div class="loc-card ${isActive ? 'active-loc' : ''}" onclick="LiamApp.selectLocation('${loc.id}')">
+          <div class="loc-card ${isActive ? 'active-loc' : ''}" onclick="LiamApp.selectLocation(${liamJsArg(loc.id)})">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
                 <div style="font-size:14px; font-weight:800; color:var(--champagne);">
-                  📍 ${loc.noLokasi} ${isActive ? '<span class="badge badge-ada" style="margin-left:6px;">AKTIF</span>' : ''}
+                  📍 ${liamEscapeHtml(loc.noLokasi)} ${isActive ? '<span class="badge badge-ada" style="margin-left:6px;">AKTIF</span>' : ''}
                 </div>
-                <div style="font-size:11.5px; color:#d1fae5; margin-top:3px;">
-                  No Doc: <strong>${loc.noDocument}</strong> • Tgl: ${loc.tanggal}
+                <div style="font-size:11.5px; color:var(--text-soft); margin-top:3px;">
+                  No Doc: <strong>${liamEscapeHtml(loc.noDocument)}</strong> • Tgl: ${liamEscapeHtml(loc.tanggal)}
                 </div>
                 <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
-                  Pemeriksa: ${loc.pemeriksa} • ${skuCount} Artikel (${totalPcs} Pcs)
+                  Pemeriksa: ${liamEscapeHtml(loc.pemeriksa)} • ${skuCount} Artikel (${totalPcs} Pcs)
                 </div>
               </div>
-              <button class="btn btn-danger" style="padding:5px 9px; font-size:11px;" onclick="LiamApp.deleteLocationSession('${loc.id}', event)">🗑️</button>
+              <button class="btn btn-danger" style="padding:5px 9px; font-size:11px;" onclick="LiamApp.deleteLocationSession(${liamJsArg(loc.id)}, event)">🗑️</button>
             </div>
           </div>`;
       })
@@ -392,19 +406,30 @@ const LiamApp = {
     const btn = document.getElementById('btnToggleCam');
     const wrapper = document.getElementById('cameraWrapper');
 
-    if (LiamScanner.isRunning) {
-      await LiamScanner.stop();
+    const syncStoppedUI = () => {
       if (wrapper) wrapper.classList.remove('scanning');
       btn.textContent = '▶ Mulai Scan';
       btn.className = 'btn btn-champagne';
+    };
+
+    if (LiamScanner.isRunning) {
+      try {
+        await LiamScanner.stop();
+      } catch (e) {
+        console.warn('Scanner gagal berhenti bersih:', e);
+      }
+      syncStoppedUI();
     } else {
       try {
-        await LiamScanner.start((code) => this.processBarcode(code));
+        await LiamScanner.start((code) => this.processBarcode(code), syncStoppedUI);
         if (wrapper) wrapper.classList.add('scanning');
         btn.textContent = '⏹ Stop';
         btn.className = 'btn btn-danger';
       } catch (e) {
-        alert('Kamera gagal dibuka. Pastikan izin kamera diizinkan & dibuka via HTTPS.');
+        syncStoppedUI();
+        alert(e && e.message && e.message.includes('Library scanner')
+          ? e.message
+          : 'Kamera gagal dibuka. Pastikan izin kamera diizinkan & dibuka via HTTPS.');
       }
     }
   },
@@ -547,9 +572,9 @@ const LiamApp = {
     box.innerHTML = matches
       .map(
         (a) => `
-        <div class="pair-option" onclick="LiamApp.confirmPairToExisting('${a.kodeArtikel}')">
-          <div style="font-size:12px; font-weight:800; color:var(--emerald-bright);">${a.kodeArtikel}</div>
-          <div style="font-size:11px; color:#d1fae5;">${a.namaArtikel} (Stok Sistem: ${a.systemQty})</div>
+        <div class="pair-option" onclick="LiamApp.confirmPairToExisting(${liamJsArg(a.kodeArtikel)})">
+          <div style="font-size:12px; font-weight:800; color:var(--emerald-bright);">${liamEscapeHtml(a.kodeArtikel)}</div>
+          <div style="font-size:11px; color:var(--text-soft);">${liamEscapeHtml(a.namaArtikel)} (Stok Sistem: ${a.systemQty})</div>
         </div>`
       )
       .join('');
@@ -592,8 +617,8 @@ const LiamApp = {
     document.getElementById('detailMatrix').innerHTML = siblings
       .map(
         (s) => `
-        <div style="display:flex; justify-content:space-between; padding:6px 9px; background:rgba(4,15,11,0.85); border:1px solid var(--glass-border); border-radius:8px; margin-bottom:4px; font-size:11.5px;">
-          <span><strong style="color:var(--champagne);">${s.kodeArtikel.slice(-3)}</strong> — ${s.kodeArtikel}</span>
+        <div style="display:flex; justify-content:space-between; padding:6px 9px; background:var(--surface-2); border:1px solid var(--glass-border); border-radius:8px; margin-bottom:4px; font-size:11.5px;">
+          <span><strong style="color:var(--champagne);">${liamEscapeHtml(s.kodeArtikel.slice(-3))}</strong> — ${liamEscapeHtml(s.kodeArtikel)}</span>
           <span>Sis: <strong>${s.systemQty}</strong> | Lok: <strong style="color:var(--emerald-bright);">${s.activeScanQty}</strong></span>
         </div>`
       )
@@ -667,11 +692,11 @@ const LiamApp = {
         else if (totalAll > 0) badge = `<span class="badge badge-selisih">ADA (${totalAll})</span>`;
 
         return `
-          <div class="item-card scroll-hidden" onclick="LiamApp.openArticleDetail('${a.kodeArtikel}')">
-            <div class="item-avatar">${sizeTag}</div>
+          <div class="item-card scroll-hidden" onclick="LiamApp.openArticleDetail(${liamJsArg(a.kodeArtikel)})">
+            <div class="item-avatar">${liamEscapeHtml(sizeTag)}</div>
             <div class="item-main">
-              <div class="item-code">${a.kodeArtikel}</div>
-              <div class="item-desc">${a.namaArtikel}</div>
+              <div class="item-code">${liamEscapeHtml(a.kodeArtikel)}</div>
+              <div class="item-desc">${liamEscapeHtml(a.namaArtikel)}</div>
               <div class="item-sub">Sistem: ${a.systemQty} • Rp ${a.harga.toLocaleString('id-ID')}</div>
             </div>
             <div class="item-right">
@@ -680,7 +705,10 @@ const LiamApp = {
             </div>
           </div>`;
       })
-      .join('');
+      .join('') +
+      (filtered.length > 100
+        ? `<p style="text-align:center; color:var(--text-muted); font-size:11px; margin:8px 0;">Menampilkan 100 dari ${filtered.length} artikel. Persempit dengan pencarian.</p>`
+        : '');
 
     if (this.scrollObserver) {
       container.querySelectorAll('.item-card').forEach((el) => this.scrollObserver.observe(el));
@@ -710,12 +738,12 @@ const LiamApp = {
     container.innerHTML = entries
       .map(
         (k) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 9px; background:rgba(4,15,11,0.85); border:1px solid var(--glass-border); border-radius:9px; margin-bottom:5px; font-size:11.5px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 9px; background:var(--surface-2); border:1px solid var(--glass-border); border-radius:9px; margin-bottom:5px; font-size:11.5px;">
           <div>
-            <strong style="color:var(--champagne);">${k.barcode}</strong> → <span style="color:var(--emerald-bright);">${k.kodeArtikel}</span>
-            <div style="font-size:10px; color:var(--text-muted);">${k.tipe}</div>
+            <strong style="color:var(--champagne);">${liamEscapeHtml(k.barcode)}</strong> → <span style="color:var(--emerald-bright);">${liamEscapeHtml(k.kodeArtikel)}</span>
+            <div style="font-size:10px; color:var(--text-muted);">${liamEscapeHtml(k.tipe)}</div>
           </div>
-          <button class="btn btn-danger" style="padding:4px 8px; font-size:10px;" onclick="LiamApp.deleteKamusEntry('${k.barcode}')">✕</button>
+          <button class="btn btn-danger" style="padding:4px 8px; font-size:10px;" onclick="LiamApp.deleteKamusEntry(${liamJsArg(k.barcode)})">✕</button>
         </div>`
       )
       .join('');
@@ -731,6 +759,7 @@ const LiamApp = {
 
   handleImportMaster(e) {
     const file = e.target.files[0];
+    e.target.value = '';
     if (!file) return;
     LiamExcel.importMasterFile(file, (err, res) => {
       if (err) return alert('Gagal baca file: ' + err.message);
@@ -741,6 +770,7 @@ const LiamApp = {
 
   handleImportKamus(e) {
     const file = e.target.files[0];
+    e.target.value = '';
     if (!file) return;
     LiamExcel.importKamusFile(file, (err, count) => {
       if (err) return alert('Gagal baca kamus: ' + err.message);

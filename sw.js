@@ -1,13 +1,23 @@
-const CACHE_NAME = 'liamvscan-v2.0.0-emerald';
+// Liamvscan Service Worker — network-first untuk file sendiri,
+// fallback cache saat offline. Naikkan versi cache setiap rilis.
+const CACHE_NAME = 'liamvscan-v2.2.0';
 const ASSETS = [
   './',
   './index.html',
+  './promo.html',
+  './css/themes.css',
   './css/style.css',
+  './css/promo.css',
+  './js/theme.js',
   './js/db.js',
   './js/excel.js',
   './js/scanner.js',
   './js/app.js',
-  './manifest.json'
+  './js/promo.js',
+  './manifest.json',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -19,22 +29,40 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-// Network-First: Selalu ambil versi terbaru dari GitHub, fallback ke cache jika offline
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  // Library CDN dibiarkan ke cache HTTP browser; jangan simpan respons
+  // opaque/error ke cache aplikasi.
+  if (url.origin !== self.location.origin) return;
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(event.request, clone))
+            .catch(() => {});
+        }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => {
+        const cached = await caches.match(event.request, { ignoreSearch: true });
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html', { ignoreSearch: true });
+        }
+        return Response.error();
+      })
   );
 });

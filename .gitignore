@@ -1,0 +1,9 @@
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# File hasil export lokal (jangan ikut ter-commit)
+ICC_*.csv
+Liamvscan_*.xlsx

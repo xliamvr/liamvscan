@@ -6,6 +6,24 @@ const DB_KEYS = {
   CONFIG: 'liamvscan_config_v11'
 };
 
+// Tanggal lokal (bukan UTC) agar sesi dini hari WIB tidak tercatat kemarin.
+function liamTodayLocal() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function liamSafeParse(raw, fallback) {
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : fallback;
+  } catch (e) {
+    console.warn('Data tersimpan rusak dan diabaikan:', e);
+    return fallback;
+  }
+}
+
 const LiamDB = {
   config: {
     storeCode: 'SSFE',
@@ -19,30 +37,83 @@ const LiamDB = {
   activeLocationId: null,
 
   init() {
-    const savedConfig = localStorage.getItem(DB_KEYS.CONFIG);
-    const savedMaster = localStorage.getItem(DB_KEYS.MASTER);
-    const savedKamus = localStorage.getItem(DB_KEYS.KAMUS);
-    const savedLocs = localStorage.getItem(DB_KEYS.LOCATIONS);
-    const savedActiveLoc = localStorage.getItem(DB_KEYS.ACTIVE_LOC);
+    let saved = {};
+    try {
+      saved = {
+        config: localStorage.getItem(DB_KEYS.CONFIG),
+        master: localStorage.getItem(DB_KEYS.MASTER),
+        kamus: localStorage.getItem(DB_KEYS.KAMUS),
+        locations: localStorage.getItem(DB_KEYS.LOCATIONS),
+        activeLoc: localStorage.getItem(DB_KEYS.ACTIVE_LOC)
+      };
+    } catch (e) {
+      console.warn('localStorage tidak bisa dibaca:', e);
+    }
 
-    if (savedConfig) this.config = { ...this.config, ...JSON.parse(savedConfig) };
-    if (savedMaster) this.articles = JSON.parse(savedMaster);
-    if (savedKamus) this.kamus = JSON.parse(savedKamus);
-    if (savedLocs) this.locations = JSON.parse(savedLocs);
-    if (savedActiveLoc && this.locations[savedActiveLoc]) {
-      this.activeLocationId = savedActiveLoc;
+    this.config = { ...this.config, ...liamSafeParse(saved.config, {}) };
+    this.articles = liamSafeParse(saved.master, {});
+    this.kamus = liamSafeParse(saved.kamus, {});
+    this.locations = liamSafeParse(saved.locations, {});
+    this.normalize();
+    if (saved.activeLoc && this.locations[saved.activeLoc]) {
+      this.activeLocationId = saved.activeLoc;
     }
   },
 
+  // Rapikan data lama/impor agar field yang hilang tidak membuat UI crash.
+  normalize() {
+    Object.entries(this.articles).forEach(([code, a]) => {
+      if (!a || typeof a !== 'object') { delete this.articles[code]; return; }
+      a.kodeArtikel = String(a.kodeArtikel || code).toUpperCase();
+      a.namaArtikel = String(a.namaArtikel || a.kodeArtikel);
+      a.brand = String(a.brand || '');
+      a.subCategory = String(a.subCategory || '');
+      a.harga = Number(a.harga) || 0;
+      a.systemQty = Number(a.systemQty) || 0;
+    });
+    Object.entries(this.kamus).forEach(([bc, k]) => {
+      if (!k || typeof k !== 'object' || !k.kodeArtikel) { delete this.kamus[bc]; return; }
+      k.barcode = String(k.barcode || bc);
+      k.kodeArtikel = String(k.kodeArtikel).toUpperCase();
+      k.tipe = String(k.tipe || 'Barcode');
+    });
+    Object.entries(this.locations).forEach(([id, loc]) => {
+      if (!loc || typeof loc !== 'object') { delete this.locations[id]; return; }
+      loc.id = String(loc.id || id);
+      loc.noLokasi = String(loc.noLokasi || 'RAK-01');
+      loc.pemeriksa = String(loc.pemeriksa || this.config.operator || 'Liam');
+      loc.noDocument = String(loc.noDocument || '-');
+      loc.tanggal = String(loc.tanggal || liamTodayLocal());
+      if (!loc.scans || typeof loc.scans !== 'object') loc.scans = {};
+      Object.entries(loc.scans).forEach(([code, qty]) => {
+        const clean = Math.max(0, parseInt(qty, 10) || 0);
+        if (clean === 0) delete loc.scans[code]; else loc.scans[code] = clean;
+      });
+    });
+    this.config.storeCode = String(this.config.storeCode || 'SSFE');
+    this.config.operator = String(this.config.operator || 'Liam');
+    this.config.cooldownMs = Number(this.config.cooldownMs) || 1400;
+  },
+
   saveAll() {
-    localStorage.setItem(DB_KEYS.CONFIG, JSON.stringify(this.config));
-    localStorage.setItem(DB_KEYS.MASTER, JSON.stringify(this.articles));
-    localStorage.setItem(DB_KEYS.KAMUS, JSON.stringify(this.kamus));
-    localStorage.setItem(DB_KEYS.LOCATIONS, JSON.stringify(this.locations));
-    if (this.activeLocationId) {
-      localStorage.setItem(DB_KEYS.ACTIVE_LOC, this.activeLocationId);
-    } else {
-      localStorage.removeItem(DB_KEYS.ACTIVE_LOC);
+    try {
+      localStorage.setItem(DB_KEYS.CONFIG, JSON.stringify(this.config));
+      localStorage.setItem(DB_KEYS.MASTER, JSON.stringify(this.articles));
+      localStorage.setItem(DB_KEYS.KAMUS, JSON.stringify(this.kamus));
+      localStorage.setItem(DB_KEYS.LOCATIONS, JSON.stringify(this.locations));
+      if (this.activeLocationId) {
+        localStorage.setItem(DB_KEYS.ACTIVE_LOC, this.activeLocationId);
+      } else {
+        localStorage.removeItem(DB_KEYS.ACTIVE_LOC);
+      }
+      return true;
+    } catch (e) {
+      console.error('Gagal menyimpan ke localStorage:', e);
+      if (!this._saveWarned) {
+        this._saveWarned = true;
+        alert('Penyimpanan HP penuh/diblokir, data terbaru mungkin tidak tersimpan. Export CSV/Excel sekarang sebagai cadangan.');
+      }
+      return false;
     }
   },
 
@@ -53,7 +124,7 @@ const LiamDB = {
       noLokasi: String(noLokasi || 'RAK-01').trim().toUpperCase(),
       pemeriksa: String(pemeriksa || this.config.operator || 'Liam').trim(),
       noDocument: String(noDocument || '-').trim().toUpperCase(),
-      tanggal: tanggal || new Date().toISOString().slice(0, 10),
+      tanggal: tanggal || liamTodayLocal(),
       scans: {},
       updatedAt: new Date().toISOString()
     };
@@ -127,6 +198,10 @@ const LiamDB = {
       return this.articles[mapping.kodeArtikel];
     }
     const upper = bc.toUpperCase();
+    const ciMapping = this.kamus[upper] || this.kamus[bc.toLowerCase()];
+    if (ciMapping && this.articles[ciMapping.kodeArtikel]) {
+      return this.articles[ciMapping.kodeArtikel];
+    }
     if (this.articles[upper]) {
       return this.articles[upper];
     }
@@ -141,7 +216,7 @@ const LiamDB = {
     if (!this.articles[code]) {
       this.articles[code] = {
         kodeArtikel: code,
-        namaArtikel: namaArtikel.trim() || code,
+        namaArtikel: String(namaArtikel || '').trim() || code,
         brand: code.slice(0, 3),
         subCategory: 'BARU',
         harga: 0,

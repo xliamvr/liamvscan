@@ -1,0 +1,174 @@
+/* ==========================================================================
+   LIAMVSCAN THEME ENGINE — preset netral, tema final belum dikunci.
+   Ganti tema: ubah atribut data-theme di <html> menjadi "dark", "light",
+   atau "accent" (atau pakai pemilih Tema di aplikasi). Semua warna UI
+   mengalir dari variabel di file ini; jangan hardcode warna di file lain.
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-deep: #020806;
+  --bg-glow-1: rgba(16, 185, 129, 0.28);
+  --bg-glow-2: rgba(235, 217, 180, 0.1);
+  --bg-glow-3: rgba(6, 95, 70, 0.24);
+  --glass-bg: rgba(9, 26, 20, 0.72);
+  --glass-card: linear-gradient(145deg, rgba(16, 44, 34, 0.78), rgba(5, 16, 12, 0.88));
+  --glass-border: rgba(52, 211, 153, 0.25);
+  --glass-border-glow: rgba(110, 231, 183, 0.55);
+  --surface-2: rgba(4, 15, 11, 0.85);
+  --input-bg: rgba(4, 15, 11, 0.88);
+  --nav-bg: rgba(3, 12, 9, 0.92);
+  --modal-bg: #071913;
+  --backdrop: rgba(1, 6, 4, 0.86);
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --accent-glow: rgba(16, 185, 129, 0.35);
+  --accent-soft-bg: rgba(16, 185, 129, 0.14);
+  --accent-2: #ebd9b4;
+  --accent-2-strong: #d6be92;
+  --on-accent: #022c22;
+  --on-accent-2: #0f1a16;
+  --text-main: #f3faf7;
+  --text-strong: #ffffff;
+  --text-soft: #a7f3d0;
+  --text-muted: rgba(110, 231, 183, 0.6);
+  --warning: #fbbf24;
+  --warning-strong: #d97706;
+  --warning-ink: #1c1917;
+  --danger: #f87171;
+  --danger-strong: #dc2626;
+  --danger-ink: #ffffff;
+  --orb-1: rgba(16, 185, 129, 0.18);
+  --orb-2: rgba(235, 217, 180, 0.09);
+  --card-3d-bg: radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.35), transparent 55%),
+    linear-gradient(135deg, #0d2b22 0%, #04100c 65%, #0b241c 100%);
+  --card-3d-border: rgba(235, 217, 180, 0.45);
+  --card-3d-text: #ffffff;
+  --chip-bg: linear-gradient(135deg, #f3e5c2, #b89d68);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --badge-ada-bg: rgba(16, 185, 129, 0.22);
+  --badge-ada-text: #34d399;
+  --badge-kosong-bg: rgba(248, 113, 113, 0.16);
+  --badge-kosong-text: #fca5a5;
+  --badge-selisih-bg: rgba(251, 191, 36, 0.2);
+  --badge-selisih-text: #fde047;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-deep: #edf3f0;
+  --bg-glow-1: rgba(16, 185, 129, 0.18);
+  --bg-glow-2: rgba(214, 190, 146, 0.22);
+  --bg-glow-3: rgba(52, 211, 153, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-card: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(232, 242, 237, 0.82));
+  --glass-border: rgba(5, 120, 85, 0.22);
+  --glass-border-glow: rgba(5, 150, 105, 0.45);
+  --surface-2: rgba(255, 255, 255, 0.78);
+  --input-bg: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(248, 251, 249, 0.94);
+  --modal-bg: #fbfdfc;
+  --backdrop: rgba(16, 32, 26, 0.45);
+  --accent: #059669;
+  --accent-bright: #047857;
+  --accent-glow: rgba(5, 150, 105, 0.3);
+  --accent-soft-bg: rgba(5, 150, 105, 0.12);
+  --accent-2: #8a6d3b;
+  --accent-2-strong: #a07d45;
+  --on-accent: #ffffff;
+  --on-accent-2: #ffffff;
+  --text-main: #14261f;
+  --text-strong: #0a1a14;
+  --text-soft: #2f5546;
+  --text-muted: rgba(47, 85, 70, 0.72);
+  --warning: #d97706;
+  --warning-strong: #b45309;
+  --warning-ink: #ffffff;
+  --danger: #dc2626;
+  --danger-strong: #b91c1c;
+  --danger-ink: #ffffff;
+  --orb-1: rgba(16, 185, 129, 0.16);
+  --orb-2: rgba(214, 190, 146, 0.2);
+  --card-3d-bg: radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.35), transparent 55%),
+    linear-gradient(135deg, #0d2b22 0%, #04100c 65%, #0b241c 100%);
+  --card-3d-border: rgba(138, 109, 59, 0.5);
+  --card-3d-text: #ffffff;
+  --chip-bg: linear-gradient(135deg, #f3e5c2, #b89d68);
+  --shadow: 0 10px 30px rgba(20, 50, 40, 0.14);
+  --badge-ada-bg: rgba(5, 150, 105, 0.14);
+  --badge-ada-text: #047857;
+  --badge-kosong-bg: rgba(220, 38, 38, 0.1);
+  --badge-kosong-text: #b91c1c;
+  --badge-selisih-bg: rgba(217, 119, 6, 0.14);
+  --badge-selisih-text: #92400e;
+}
+
+:root[data-theme="accent"] {
+  color-scheme: dark;
+  --bg-deep: #0a0918;
+  --bg-glow-1: rgba(139, 124, 246, 0.28);
+  --bg-glow-2: rgba(56, 189, 248, 0.14);
+  --bg-glow-3: rgba(76, 29, 149, 0.3);
+  --glass-bg: rgba(24, 20, 52, 0.72);
+  --glass-card: linear-gradient(145deg, rgba(38, 32, 78, 0.78), rgba(12, 10, 32, 0.9));
+  --glass-border: rgba(167, 139, 250, 0.3);
+  --glass-border-glow: rgba(196, 181, 253, 0.6);
+  --surface-2: rgba(14, 12, 36, 0.85);
+  --input-bg: rgba(14, 12, 36, 0.88);
+  --nav-bg: rgba(10, 8, 28, 0.92);
+  --modal-bg: #141130;
+  --backdrop: rgba(4, 3, 14, 0.86);
+  --accent: #8b7cf6;
+  --accent-bright: #a78bfa;
+  --accent-glow: rgba(139, 124, 246, 0.4);
+  --accent-soft-bg: rgba(139, 124, 246, 0.16);
+  --accent-2: #7dd3fc;
+  --accent-2-strong: #38bdf8;
+  --on-accent: #171233;
+  --on-accent-2: #082f49;
+  --text-main: #f2f0ff;
+  --text-strong: #ffffff;
+  --text-soft: #c4b5fd;
+  --text-muted: rgba(196, 181, 253, 0.65);
+  --warning: #fbbf24;
+  --warning-strong: #d97706;
+  --warning-ink: #1c1917;
+  --danger: #fb7185;
+  --danger-strong: #e11d48;
+  --danger-ink: #ffffff;
+  --orb-1: rgba(139, 124, 246, 0.2);
+  --orb-2: rgba(56, 189, 248, 0.12);
+  --card-3d-bg: radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.4), transparent 55%),
+    linear-gradient(135deg, #241d52 0%, #0c0a24 65%, #1a1542 100%);
+  --card-3d-border: rgba(125, 211, 252, 0.45);
+  --card-3d-text: #ffffff;
+  --chip-bg: linear-gradient(135deg, #e0e7ff, #a5b4fc);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --badge-ada-bg: rgba(139, 124, 246, 0.24);
+  --badge-ada-text: #c4b5fd;
+  --badge-kosong-bg: rgba(251, 113, 133, 0.16);
+  --badge-kosong-text: #fda4af;
+  --badge-selisih-bg: rgba(251, 191, 36, 0.2);
+  --badge-selisih-text: #fde047;
+}
+
+/* Alias kompatibilitas: nama variabel lama tetap bekerja di semua preset. */
+:root {
+  --bg-emerald: var(--surface-2);
+  --emerald: var(--accent);
+  --emerald-bright: var(--accent-bright);
+  --emerald-glow: var(--accent-glow);
+  --champagne: var(--accent-2);
+  --champagne-gold: var(--accent-2-strong);
+  --champagne-ink: var(--on-accent-2);
+  /* Alias halaman promo */
+  --bg: var(--bg-deep);
+  --glass: var(--glass-card);
+  --border: var(--glass-border);
+  --border-glow: var(--glass-border-glow);
+  --ink: var(--on-accent-2);
+  --text: var(--text-main);
+  --soft: var(--text-soft);
+  --muted: var(--text-muted);
+}
