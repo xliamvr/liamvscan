@@ -1,6 +1,6 @@
 // Liamvscan Service Worker — network-first untuk file sendiri,
 // fallback cache saat offline. Naikkan versi cache setiap rilis.
-const CACHE_NAME = 'liamvscan-v3.1.2';
+const CACHE_NAME = 'liamvscan-v3.2.0';
 const ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   './js/scanner.js',
   './js/vendor/three.min.js',
   './js/kingdom3d.js',
+  './js/lokasi.js',
   './js/app.js',
   './js/promo.js',
   './manifest.json',
@@ -23,6 +24,9 @@ const ASSETS = [
   './assets/icons/apple-touch-icon.png',
   './assets/icons/favicon-64.png',
   './assets/logo.webp',
+  './assets/fonts/cinzel-decorative-700.woff2',
+  './assets/fonts/cinzel-decorative-900.woff2',
+  './assets/fonts/cinzel-var.woff2',
   './assets/kingdoms/olympus.webp',
   './assets/kingdoms/tartarus.webp'
 ];

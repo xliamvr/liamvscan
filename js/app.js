@@ -1,6 +1,6 @@
 // ============================================================================
-// LIAMVSCAN v3.1 ENGINE (com.xliamvr.scan)
-// Home kastil 3D melayang, Report, Scan (orb), Coming Soon, Profil.
+// LIAMVSCAN v3.2 ENGINE (com.xliamvr.scan)
+// Home kastil 3D melayang, Report, Lokasi (denah), Scan (orb), Profil.
 // Logika data (db/excel/scanner) tidak berubah dari v2.2.
 // ============================================================================
 
@@ -153,6 +153,7 @@ const LiamApp = {
     this.renderArticleList();
     this.renderLocationsList();
     this.renderKamusList();
+    if (window.LiamLokasi) LiamLokasi.render();
   },
 
   // ==========================================================================

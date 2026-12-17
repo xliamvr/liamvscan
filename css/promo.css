@@ -1,3 +1,13 @@
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("../assets/fonts/cinzel-decorative-900.woff2") format("woff2");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel-var.woff2") format("woff2");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
 /* Variabel tema: lihat css/themes.css (olympus gold-putih / tartarus ungu). */
 
 * {
@@ -174,11 +184,12 @@ body {
 }
 
 .hero-title {
-  font-size: 32px;
+  font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  font-size: 32px; letter-spacing: 1.5px;
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.6px;
-  background: linear-gradient(125deg, var(--text-strong) 25%, var(--emerald-bright) 65%, var(--champagne) 100%);
+  background: var(--title-grad, linear-gradient(125deg, var(--text-strong) 25%, var(--emerald-bright) 65%, var(--champagne) 100%));
+  filter: var(--title-glow, none);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 10px;

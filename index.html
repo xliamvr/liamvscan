@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f7f0dd" />
-  <meta name="description" content="Liamvscan — aplikasi all-in-one toko by xliamvr · Olympus Forge: Home kastil 3D melayang, Report Excel, Scan stok, Coming Soon, dan Profil." />
+  <meta name="description" content="Liamvscan — aplikasi all-in-one toko by xliamvr · Olympus Forge: Home kastil 3D melayang, Report Excel, denah Lokasi + cari artikel, Scan stok, dan Profil." />
   <title>Liamvscan — xliamvr · Olympus Forge</title>
   <script>
     // Terapkan tema tersimpan sebelum CSS dimuat agar tidak berkedip.
@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=312" />
+  <link rel="manifest" href="./manifest.json?v=320" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=312" />
-  <link rel="stylesheet" href="./css/style.css?v=312" />
+  <link rel="stylesheet" href="./css/themes.css?v=320" />
+  <link rel="stylesheet" href="./css/style.css?v=320" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=312"></script>
+  <script defer src="./js/vendor/three.min.js?v=320"></script>
 </head>
 <body>
 
@@ -105,7 +105,7 @@
         <div class="quick-grid">
           <button class="quick-tile" onclick="LiamApp.switchView('report')"><span class="quick-ic">▦</span><b>Report</b><span>Laporan &amp; Excel hasil</span></button>
           <button class="quick-tile" onclick="LiamApp.switchView('scan')"><span class="quick-ic">⌗</span><b>Scan Stok</b><span>Stock opname per lokasi</span></button>
-          <button class="quick-tile" onclick="LiamApp.openNewLocationModal(false)"><span class="quick-ic">◎</span><b>Lokasi Baru</b><span>Sesi rak / gudang</span></button>
+          <button class="quick-tile" onclick="LiamApp.switchView('lokasi')"><span class="quick-ic">📍</span><b>Denah Lokasi</b><span>Cari artikel di rak mana</span></button>
           <button class="quick-tile" onclick="LiamApp.jumpToSection('scan', 'panelImportMaster')"><span class="quick-ic">⇪</span><b>Import Master</b><span>Excel stok &amp; kamus</span></button>
         </div>
       </section>
@@ -336,18 +336,43 @@
       </section>
     </section>
 
-    <!-- ================= VIEW: COMING SOON ================= -->
-    <section id="view-coming" class="view-section">
+    <!-- ================= VIEW: LOKASI (DENAH + CARI ARTIKEL) ================= -->
+    <section id="view-lokasi" class="view-section">
       <div class="detail-head">
         <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')">‹</button>
-        <div class="detail-mid"><small>Olympus Forge</small><h2>Coming Soon</h2></div>
+        <div class="detail-mid"><small>Denah Toko</small><h2>Lokasi Artikel</h2></div>
         <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')">◎</button>
       </div>
-      <section class="glass-panel coming-soon">
-        <div class="coming-orb" aria-hidden="true"><span class="coming-ring"></span><img class="coming-logo" src="./assets/logo.webp" alt="" /></div>
-        <div class="eyebrow">LIAMVSCAN · XLIAMVR</div>
-        <h2 class="coming-title">Coming Soon</h2>
-        <p class="muted-text">Fitur berikutnya sedang disiapkan di Olympus Forge.<br/>Nantikan kabar selanjutnya dari Liam.</p>
+
+      <section class="glass-panel loc-search-panel">
+        <h3 class="panel-title">🔍 Cari Artikel, Lihat Posisinya</h3>
+        <p class="muted-text">Ketik nama artikel, kode artikel, atau nomor barcode. Ketuk hasilnya — posisi artikel ditandai <b>titik merah</b> di denah bawah.</p>
+        <input type="search" id="locSearchInput" placeholder="Cari nama / kode / barcode artikel..." autocomplete="off"
+               oninput="LiamLokasi.onSearchInput()" />
+        <div id="locSearchResults" class="loc-results"></div>
+        <div id="locExplain" class="loc-explain" hidden></div>
+      </section>
+
+      <section class="glass-panel" id="locDenahPanel">
+        <div class="row-between">
+          <h3 class="panel-title" style="margin-bottom:0;">🗺️ Denah Lokasi</h3>
+          <button class="btn btn-glass loc-add-btn" onclick="LiamApp.openNewLocationModal(false)">➕ Lokasi</button>
+        </div>
+        <p class="muted-text">Blok-blok rak dari daftar lokasimu, dilihat dari atas. Ketuk blok untuk melihat isi dan menjadikannya lokasi aktif scan.</p>
+        <div class="denah-frame">
+          <div class="denah-entrance">🚪 PINTU MASUK</div>
+          <div id="locDenahGrid" class="denah-grid"></div>
+          <div id="locDenahEmpty" class="denah-empty" hidden>
+            <p><b>Belum ada lokasi.</b></p>
+            <p class="muted-text">Buat lokasi pertama (mis. RAK-SKE-01) agar denah terbentuk dan hasil scan punya tempat.</p>
+            <button class="btn btn-accent" onclick="LiamApp.openNewLocationModal(false)">➕ Buat Lokasi Pertama</button>
+          </div>
+          <div class="denah-legend">
+            <span><i class="legend-dot-red"></i> posisi artikel terpilih</span>
+            <span>● lokasi aktif scan</span>
+          </div>
+        </div>
+        <div id="locDetail" class="loc-detail" hidden></div>
       </section>
     </section>
 
@@ -379,7 +404,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti ›</span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.1.2</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.2.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -465,16 +490,17 @@
     <div class="arc-panel"></div>
     <button id="nav-home" class="arc-btn pos-home active" onclick="LiamApp.switchView('home', this)"><i>⌂</i><span>Home</span></button>
     <button id="nav-report" class="arc-btn pos-report" onclick="LiamApp.switchView('report', this)"><i>▦</i><span>Report</span></button>
-    <button id="nav-coming" class="arc-btn pos-coming" onclick="LiamApp.switchView('coming', this)" aria-label="Buka Coming Soon"><i>✦</i><span>Coming<br/>Soon</span></button>
+    <button id="nav-lokasi" class="arc-btn pos-lokasi" onclick="LiamApp.switchView('lokasi', this)" aria-label="Buka Lokasi dan denah"><i>📍</i><span>Lokasi</span></button>
     <button id="nav-profile" class="arc-btn pos-profile" onclick="LiamApp.switchView('profile', this)"><i>◎</i><span>Profil</span></button>
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i>⌗</i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/theme.js?v=312"></script>
-  <script defer src="./js/db.js?v=312"></script>
-  <script defer src="./js/excel.js?v=312"></script>
-  <script defer src="./js/scanner.js?v=312"></script>
-  <script defer src="./js/kingdom3d.js?v=312"></script>
-  <script defer src="./js/app.js?v=312"></script>
+  <script defer src="./js/theme.js?v=320"></script>
+  <script defer src="./js/db.js?v=320"></script>
+  <script defer src="./js/excel.js?v=320"></script>
+  <script defer src="./js/scanner.js?v=320"></script>
+  <script defer src="./js/kingdom3d.js?v=320"></script>
+  <script defer src="./js/lokasi.js?v=320"></script>
+  <script defer src="./js/app.js?v=320"></script>
 </body>
 </html>

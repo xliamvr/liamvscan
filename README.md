@@ -2,16 +2,16 @@
 
 Aplikasi all-in-one toko berbasis web oleh **Ilham Maulana Nur Al Rasyid**
 (@xliamvr): Home dengan kastil 3D melayang buatan sendiri (dijaga peleton
-prajurit patroli), Report untuk laporan Excel, Scan stok per lokasi,
-Coming Soon, dan Profil + credit.
+prajurit patroli), Report untuk laporan Excel, denah Lokasi + cari artikel,
+Scan stok per lokasi, dan Profil + credit.
 
 Live: https://xliamvr.github.io/liamvscan/ ·
 Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
 
 ## Navigasi 5 tab
 
-- **Home** — judul LIAMVSCAN (OLYMPUS FORGE · XLIAMVR), placeholder logo
-  kosong siap diisi logo Liam, chip statistik nyata (artikel master,
+- **Home** — judul LIAMVSCAN berfont fantasi emas (OLYMPUS FORGE · XLIAMVR), logo
+  resmi mata-kompas emas-ungu, chip statistik nyata (artikel master,
   terhitung/sistem, kamus barcode), saklar tema Olympus/Tartarus, dan
   kastil 3D prosedural mengambang di tengah area yang polos (bob
   naik-turun, bayangan lembut, batu melayang, awan lewat, bendera
@@ -33,16 +33,25 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   per-lokasi (nomor lokasi, pemeriksa, no document, tanggal), import
   master stok & kamus barcode, export CSV ICC + audit Excel + backup
   kamus, kelola kamus, dan reset data.
-- **Coming Soon** — halaman penanda fitur berikutnya yang sedang
-  disiapkan, tanpa janji fitur/tanggal.
-- **Profil** — banner kastil, placeholder logo kosong, Ilham Maulana Nur
+- **Lokasi** — denah toko skematik dari atas: blok-blok rak dari daftar
+  lokasi yang ada (nama + jumlah artikel/pcs terhitung), ketuk blok untuk
+  detail isi dan menjadikannya lokasi aktif scan. Kolom pencarian artikel
+  (nama, kode, atau barcode lewat kamus) menandai posisi artikel dengan
+  titik merah berdenyut di denah + kartu penjelasan (stok sistem, total
+  terhitung, qty per lokasi). Artikel yang belum terhitung bisa
+  ditetapkan "lokasi asal"-nya (tersimpan di key localStorage terpisah
+  `liamvscan_home_loc_v1`); pencarian berikutnya menandai lokasi asal itu.
+  Denah bersifat skematik mengikuti daftar lokasi, bukan denah fisik toko.
+- **Profil** — banner kastil, logo resmi, Ilham Maulana Nur
   Al Rasyid, Owner & CEO Olympus Forge · @xliamvr, pilihan tema, kode
   toko, nama operator, menu saran & permintaan fitur (nanti), versi, dan
   blok credit.
 
 Menu bawah berbentuk lengkung kaca melayang: empat tombol mengikuti
-lengkungan atas (Home, Report, Coming Soon, Profil) dan orb **SCAN**
-menyala di bawah tengah. Font Plus Jakarta Sans (isi) + Sora (judul/angka), transisi halus,
+lengkungan atas (Home, Report, Lokasi, Profil) dan orb **SCAN**
+menyala di bawah tengah. Font judul fantasi Cinzel Decorative + Cinzel (ditanam lokal di
+`assets/fonts/`, lisensi OFL, tampil offline) dengan gradasi emas +
+glow mengikuti tema; teks isi Plus Jakarta Sans, angka Sora. Transisi halus,
 dan menghormati `prefers-reduced-motion`.
 
 ## Model 3D buatan sendiri
@@ -89,13 +98,14 @@ file lain.
 
 Data scan tersimpan lokal di perangkat (`localStorage`, key
 `liamvscan_*_v11` — format tidak berubah dari v2.2, data lama tetap
-terbaca). Tidak ada server dan tidak ada data toko yang masuk ke
+terbaca; penetapan lokasi asal artikel di key baru
+`liamvscan_home_loc_v1`). Tidak ada server dan tidak ada data toko yang masuk ke
 repository publik ini; repo hanya berisi kode.
 
 ## Struktur folder
 
 ```
-index.html            Aplikasi utama (Home / Report / Scan / Coming Soon / Profil)
+index.html            Aplikasi utama (Home / Report / Lokasi / Scan / Profil)
 promo.html            Halaman promo/showcase
 manifest.json         Manifest PWA
 sw.js                 Service worker (network-first + fallback offline)
@@ -109,11 +119,13 @@ js/
   excel.js            Import/export Excel & CSV ICC
   scanner.js          Kamera barcode + bunyi/getar
   kingdom3d.js        Kastil 3D prosedural melayang + peleton penjaga
+  lokasi.js           Denah lokasi + cari artikel (titik merah) + lokasi asal
   app.js              UI & logika aplikasi utama
   promo.js            Audio & motion halaman promo
 assets/logo.webp      Logo resmi Liam / Olympus Forge (mata-kompas emas-ungu)
 assets/icons/         Ikon PWA dari logo resmi (192, 512, maskable, apple-touch, favicon)
 assets/kingdoms/      Gambar kastil OLF (fallback 3D & banner Profil)
+assets/fonts/         Font fantasi Cinzel Decorative + Cinzel (woff2, OFL)
 ```
 
 ## Menjalankan lokal
@@ -130,10 +142,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=312`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=320`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.1.2
+Project ID: `com.xliamvr.scan` · Versi 3.2.0

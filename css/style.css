@@ -1,8 +1,28 @@
 /* ==========================================================================
-   LIAMVSCAN v3.1 — Olympus gold-putih / Tartarus ungu, kastil 3D melayang, menu lengkung
-   dengan orb Scan menyala. Font Plus Jakarta Sans + Sora.
+   LIAMVSCAN v3.2 — Olympus gold-putih / Tartarus ungu, kastil 3D melayang, menu lengkung
+   dengan orb Scan menyala. Font judul fantasi Cinzel Decorative + Cinzel (lokal), isi Plus Jakarta Sans + Sora.
    Variabel warna: css/themes.css (olympus / tartarus).
    ========================================================================== */
+
+/* ---------- Font display fantasi OLF (lokal, OFL) ----------
+   Cinzel Decorative + Cinzel ditanam di repo (assets/fonts/) agar judul
+   tampil offline tanpa CDN. Hanya untuk judul/heading; teks isi, angka,
+   dan tombol tetap Plus Jakarta Sans / Sora demi keterbacaan kerja. */
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("../assets/fonts/cinzel-decorative-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("../assets/fonts/cinzel-decorative-900.woff2") format("woff2");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel-var.woff2") format("woff2");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
 
 * {
   box-sizing: border-box;
@@ -114,8 +134,13 @@ button.brand-logo { cursor: pointer; }
 .brand-logo-lg { width: 80px; height: 80px; }
 .brand-logo img { width: 118%; height: 118%; max-width: none; object-fit: contain; filter: drop-shadow(0 2px 7px var(--accent-glow)); }
 .detail-mid { text-align: center; }
-.detail-mid small { color: var(--text-muted); font-size: 11px; font-weight: 700; }
-.detail-mid h2 { font-size: 20px; margin-top: 2px; letter-spacing: -0.3px; }
+.detail-mid small { font-family: "Cinzel", Georgia, serif; color: var(--text-muted); font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; }
+.detail-mid h2 {
+  font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; font-weight: 700;
+  font-size: 19px; margin-top: 2px; letter-spacing: 0.6px;
+  background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: var(--title-glow);
+}
 
 /* ---------- Chip statistik & judul Home ---------- */
 .stat-strip {
@@ -128,9 +153,15 @@ button.brand-logo { cursor: pointer; }
 .stat-chip > span { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
 
 .home-title { text-align: center; margin-top: 16px; }
-.home-title h1 { font-size: 34px; letter-spacing: 3.5px; }
-.brand-title { background: linear-gradient(100deg, var(--text-strong), var(--accent-bright)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.home-title p { font-size: 10.5px; color: var(--text-muted); margin-top: 4px; letter-spacing: 1.8px; font-weight: 700; }
+.home-title h1 { font-size: 36px; letter-spacing: 2.5px; line-height: 1.15; }
+.brand-title {
+  font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  font-weight: 900;
+  background: var(--title-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: var(--title-glow);
+}
+.home-title p { font-family: "Cinzel", Georgia, serif; font-size: 11px; color: var(--text-muted); margin-top: 4px; letter-spacing: 1.8px; font-weight: 700; }
 
 .kingdom-switch { display: flex; justify-content: center; gap: 7px; margin-top: 13px; }
 .sw-btn {
@@ -219,7 +250,7 @@ button.brand-logo { cursor: pointer; }
 .float-card b { font-size: 16px; display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .float-card span { display: block; font-size: 10.5px; color: var(--float-card-sub); margin-top: 2px; }
 .hero-tag { position: absolute; left: 15px; bottom: 15px; z-index: 3; color: var(--float-card-text); pointer-events: none; }
-.hero-tag b { font-family: "Sora", sans-serif; font-size: 15px; display: block; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+.hero-tag b { font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; letter-spacing: 1.5px; font-size: 15px; display: block; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
 .hero-tag span { font-size: 11px; color: var(--float-card-sub); }
 .kingdom-note { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 8px; }
 
@@ -234,7 +265,7 @@ button.brand-logo { cursor: pointer; }
   box-shadow: var(--shadow);
   margin-top: 13px;
 }
-.panel-title { font-size: 14.5px; color: var(--accent-2); margin-bottom: 8px; font-family: "Sora", sans-serif; }
+.panel-title { font-size: 15px; color: var(--accent-2); margin-bottom: 8px; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.4px; }
 .muted-text { font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 .muted-text.small { font-size: 11px; margin-top: 6px; }
 .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -493,7 +524,7 @@ button.brand-logo { cursor: pointer; }
 .manual-bar input { flex: 1; min-width: 0; }
 
 /* ---------- Input & daftar ---------- */
-input[type="text"], input[type="number"], input[type="date"], input[type="file"], select {
+input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="file"], select {
   width: 100%;
   background: var(--input-bg);
   border: 1px solid var(--glass-border);
@@ -603,27 +634,129 @@ input[type="file"] { padding: 10px; font-size: 12px; }
 .menu-val { color: var(--text-muted); font-size: 11.5px; font-weight: 600; }
 .menu-input { width: 128px !important; text-align: right; padding: 8px 11px !important; }
 .theme-switcher select { width: auto; padding: 8px 11px; font-weight: 700; cursor: pointer; }
-.credit-name { display: block; margin-top: 9px; font-size: 16.5px; }
+.credit-name { display: block; margin-top: 9px; font-size: 17px; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.4px; }
 
-/* ---------- Coming Soon ---------- */
-.coming-soon { text-align: center; padding: 34px 20px 38px; margin-top: 16px; }
-.coming-orb {
-  position: relative; width: 118px; height: 118px; margin: 4px auto 20px;
-  display: flex; align-items: center; justify-content: center;
+/* ---------- Lokasi: cari artikel + denah ---------- */
+.loc-search-panel input[type="search"] { width: 100%; }
+.denah-empty[hidden], .loc-explain[hidden], .loc-detail[hidden], .denah-grid[hidden] { display: none !important; }
+.loc-results { display: grid; gap: 8px; margin-top: 10px; }
+.loc-result {
+  display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  width: 100%; padding: 11px 13px; border-radius: 16px;
+  background: var(--surface-2); border: 1px solid var(--glass-border); color: var(--text-main);
+  font-family: inherit; transition: transform 0.2s ease, border-color 0.2s ease;
 }
-.coming-ring {
-  position: absolute; inset: 0; border-radius: 50%;
-  border: 1.5px dashed var(--glass-border-glow);
-  animation: comingSpin 14s linear infinite;
+.loc-result:active { transform: scale(0.985); }
+.loc-result.on { border-color: #dc2626; box-shadow: 0 0 0 1.5px rgba(220, 38, 38, 0.55); }
+.loc-result-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.loc-result-main b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loc-result-main small { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loc-result-where { color: var(--accent-2-strong) !important; font-weight: 700; }
+.loc-result-pin { font-size: 18px; }
+.loc-empty-note { font-size: 12px; color: var(--text-muted); line-height: 1.55; padding: 8px 2px; }
+
+.loc-explain {
+  margin-top: 12px; padding: 14px; border-radius: 18px;
+  background: var(--glass-card); border: 1.5px solid rgba(220, 38, 38, 0.5);
+  box-shadow: 0 10px 28px rgba(220, 38, 38, 0.14);
 }
-.coming-core {
-  width: 72px; height: 72px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,0.9), var(--accent) 46%, var(--accent-deep) 90%);
-  box-shadow: 0 0 0 10px var(--accent-soft-bg), 0 0 42px var(--accent-glow);
-  animation: bobFloat 4.2s ease-in-out infinite alternate;
+.loc-explain-head, .loc-detail-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.loc-explain-head small, .loc-detail-head small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; word-break: break-word; }
+.loc-explain-name { font-size: 16px; color: var(--text-strong); }
+.loc-explain-close { flex: none; width: 34px; height: 34px; font-size: 13px; }
+.loc-explain-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.loc-explain-stats > div { text-align: center; padding: 9px 4px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--glass-border); }
+.loc-explain-stats small { display: block; font-size: 10px; color: var(--text-muted); font-weight: 700; }
+.loc-explain-stats b { font-family: "Sora", sans-serif; font-size: 16px; }
+.loc-explain-where { font-size: 13px; line-height: 1.6; }
+.loc-explain-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.loc-explain-rows { display: grid; gap: 6px; margin-top: 9px; }
+.loc-explain-row {
+  display: flex; justify-content: space-between; gap: 10px; align-items: center;
+  padding: 9px 12px; border-radius: 12px; font-size: 12.5px;
+  background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.35);
 }
-@keyframes comingSpin { to { transform: rotate(360deg); } }
-.coming-title { font-size: 27px; margin: 8px 0 10px; letter-spacing: -0.3px; }
+.loc-explain-row small { color: var(--text-muted); }
+.loc-home-form { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--glass-border); }
+.loc-home-form label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 6px; }
+.loc-home-row { display: flex; gap: 8px; }
+.loc-home-row select { flex: 1; min-width: 0; }
+.loc-add-btn { padding: 8px 13px; font-size: 12px; }
+
+.denah-frame {
+  margin-top: 12px; padding: 12px; border-radius: 20px;
+  background: var(--denah-floor); border: 1.5px solid var(--glass-border-glow);
+  box-shadow: inset 0 0 0 4px rgba(127, 127, 127, 0.06), var(--shadow);
+}
+.denah-entrance {
+  text-align: center; font-family: "Cinzel", Georgia, serif; font-weight: 700;
+  font-size: 11px; letter-spacing: 3px; color: var(--text-muted);
+  padding: 7px; margin-bottom: 12px; border: 1.5px dashed var(--glass-border-glow); border-radius: 12px;
+}
+.denah-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.denah-block {
+  position: relative; cursor: pointer; text-align: center; font-family: inherit;
+  padding: 16px 8px 13px; border-radius: 14px; min-height: 96px;
+  background: var(--denah-block); border: 1.5px solid var(--denah-block-border);
+  color: var(--text-main); display: grid; gap: 3px; align-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.denah-block::before, .denah-block::after {
+  content: ""; position: absolute; left: 10px; right: 10px; height: 5px; border-radius: 99px;
+  background: repeating-linear-gradient(90deg, var(--glass-border-glow) 0 14px, transparent 14px 22px);
+  opacity: 0.55;
+}
+.denah-block::before { top: 6px; }
+.denah-block::after { bottom: 6px; }
+.denah-block:active { transform: scale(0.97); }
+.denah-block.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+.denah-block.marked {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.65), 0 10px 26px rgba(220, 38, 38, 0.3);
+}
+.denah-name { font-family: "Cinzel", Georgia, serif; font-weight: 800; font-size: 14.5px; letter-spacing: 0.4px; word-break: break-word; }
+.denah-meta { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.denah-active { font-size: 10.5px; color: var(--accent-2-strong); font-weight: 800; }
+.denah-mark-label { font-size: 11px; color: #dc2626; font-weight: 800; }
+.denah-dot {
+  position: absolute; top: -11px; right: -7px; width: 24px; height: 24px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 55%, #991b1b);
+  border: 2.5px solid #fff; z-index: 2;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.65);
+  animation: denahPulse 1.15s ease-in-out infinite;
+}
+@keyframes denahPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(220, 38, 38, 0.65), 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  50% { transform: scale(1.22); box-shadow: 0 4px 14px rgba(220, 38, 38, 0.65), 0 0 0 13px rgba(220, 38, 38, 0); }
+}
+.denah-empty { text-align: center; padding: 22px 12px; display: grid; gap: 8px; justify-items: center; }
+.denah-legend {
+  display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+  margin-top: 13px; font-size: 11px; color: var(--text-muted); font-weight: 600;
+}
+.legend-dot-red {
+  display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px;
+  background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 60%, #991b1b);
+  border: 1.5px solid #fff; box-shadow: 0 2px 7px rgba(220, 38, 38, 0.6); vertical-align: -1px;
+}
+.loc-detail {
+  margin-top: 14px; padding: 14px; border-radius: 18px;
+  background: var(--glass-card); border: 1px solid var(--glass-border-glow);
+}
+.loc-detail-head b { font-size: 15px; }
+.loc-detail-rows { display: grid; gap: 7px; margin: 12px 0; max-height: 340px; overflow-y: auto; }
+.loc-detail-row {
+  display: flex; justify-content: space-between; gap: 10px; align-items: center; text-align: left;
+  width: 100%; padding: 10px 12px; border-radius: 13px; cursor: pointer; font-family: inherit;
+  background: var(--surface-2); border: 1px solid var(--glass-border); color: var(--text-main);
+}
+.loc-detail-row.on { border-color: #dc2626; box-shadow: 0 0 0 1.5px rgba(220, 38, 38, 0.5); }
+.loc-detail-row span { min-width: 0; display: grid; gap: 1px; }
+.loc-detail-row b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loc-detail-row small { font-size: 10.5px; color: var(--text-muted); }
+.loc-detail-qty { flex: none; color: var(--accent-2-strong); }
+.loc-detail .btn { margin-top: 4px; }
 
 /* ---------- Modal ---------- */
 .modal-backdrop {
@@ -650,7 +783,7 @@ input[type="file"] { padding: 10px; font-size: 12px; }
   from { opacity: 0; transform: translateY(34px) scale(0.985); }
   to { opacity: 1; transform: none; }
 }
-.modal-title { font-family: "Sora", sans-serif; font-size: 16px; color: var(--accent-2); margin-bottom: 5px; }
+.modal-title { font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 16px; color: var(--accent-2); margin-bottom: 5px; }
 .modal-title.accent { color: var(--accent-bright); word-break: break-all; }
 .modal-sub { font-size: 11.5px; color: var(--text-muted); margin-bottom: 13px; line-height: 1.55; }
 .form-group { margin-bottom: 11px; }
@@ -710,8 +843,8 @@ input[type="file"] { padding: 10px; font-size: 12px; }
 }
 .pos-home { left: max(8px, calc(50% - 218px)); bottom: calc(58px + env(safe-area-inset-bottom)); }
 .pos-report { left: max(76px, calc(50% - 140px)); bottom: calc(102px + env(safe-area-inset-bottom)); }
-.pos-coming { right: max(76px, calc(50% - 140px)); bottom: calc(102px + env(safe-area-inset-bottom)); }
-.pos-coming span { font-size: 7.5px; line-height: 1.15; letter-spacing: 0.2px; text-align: center; }
+.pos-lokasi { right: max(76px, calc(50% - 140px)); bottom: calc(102px + env(safe-area-inset-bottom)); }
+
 .pos-profile { right: max(8px, calc(50% - 218px)); bottom: calc(58px + env(safe-area-inset-bottom)); }
 .orb-btn {
   position: absolute; pointer-events: auto; cursor: pointer;
@@ -743,7 +876,7 @@ input[type="file"] { padding: 10px; font-size: 12px; }
 }
 .lab-home { left: max(4px, calc(50% - 222px)); transform: rotate(-24deg); }
 .lab-report { left: max(80px, calc(50% - 136px)); transform: rotate(-9deg); }
-.lab-coming { right: max(58px, calc(50% - 158px)); transform: rotate(9deg); }
+.lab-lokasi { right: max(58px, calc(50% - 158px)); transform: rotate(9deg); }
 .lab-profile { right: max(4px, calc(50% - 222px)); transform: rotate(24deg); }
 
 /* ---------- Responsif & gerak ---------- */
@@ -751,7 +884,7 @@ input[type="file"] { padding: 10px; font-size: 12px; }
   .app-shell { padding: 12px 12px 6px; }
   .kingdom-hero { height: 300px; }
   .kingdom-hero.short { height: 226px; }
-  .home-title h1 { font-size: 25px; }
+  .home-title h1 { font-size: 27px; letter-spacing: 1.6px; }
   .home-progress { grid-template-columns: 1fr; }
   .analytics-body { grid-template-columns: 100px 1fr; gap: 10px; }
   .cam-controls { grid-template-columns: 1.2fr 1fr 1fr; }
@@ -769,8 +902,3 @@ input[type="file"] { padding: 10px; font-size: 12px; }
   }
 }
 
-.coming-logo {
-  position: relative; z-index: 1;
-  width: 76%; height: 76%; object-fit: contain;
-  filter: drop-shadow(0 4px 14px var(--accent-glow));
-}
