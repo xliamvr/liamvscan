@@ -1,6 +1,6 @@
 // ============================================================================
-// LIAMVSCAN v3.0 ENGINE (com.xliamvr.scan)
-// Home kerajaan 3D, Report, Scan (orb), Profil + multi-lokasi & analytics.
+// LIAMVSCAN v3.1 ENGINE (com.xliamvr.scan)
+// Home kastil 3D melayang, Report, Scan (orb), Coming Soon, Profil.
 // Logika data (db/excel/scanner) tidak berubah dari v2.2.
 // ============================================================================
 
@@ -172,22 +172,11 @@ const LiamApp = {
 
     const loc = LiamDB.getActiveLocation();
     const operator = LiamDB.config.operator || 'Liam';
-    const initial = operator.trim().charAt(0).toUpperCase() || 'L';
     const setTxt0 = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
-    setTxt0('homeOperatorInitial', initial);
-    setTxt0('profileInitial', initial);
     setTxt0('profileOperatorName', operator);
-    setTxt0('statLocHome', loc ? loc.noLokasi : '-');
-    setTxt0('floatLocLabel', loc ? 'LOKASI AKTIF' : 'BELUM ADA LOKASI');
-    setTxt0('floatLocCode', loc ? loc.noLokasi : 'Buat sesi lokasi');
-    setTxt0('floatLocSub', loc
-      ? `Doc ${loc.noDocument} · ${loc.pemeriksa} · ${loc.tanggal}`
-      : 'Ketuk untuk mulai sesi rak / gudang');
-    setTxt0('heroTagLoc', loc ? loc.noLokasi : 'Kerajaan siap');
-    setTxt0('heroTagSub', loc ? `Pemeriksa ${loc.pemeriksa}` : 'Buat lokasi untuk mulai scan');
     setTxt0('camLocTag', loc ? `${loc.noLokasi} · SIAP MEMINDAI` : 'BUAT LOKASI DULU');
 
     // Hitung total Pcs lokasi aktif & keseluruhan
@@ -209,6 +198,7 @@ const LiamApp = {
 
     // Update Stat Cards di Tab Data
     setTxt0('statMasterHome', arts.length.toLocaleString('id-ID'));
+    setTxt0('statKamusHome', Object.keys(LiamDB.kamus).length.toLocaleString('id-ID'));
     setTxt0('statCountedHome', `${totalAllScan.toLocaleString('id-ID')} / ${totalSystemQty.toLocaleString('id-ID')}`);
     this.renderHomeWave();
 
@@ -457,7 +447,7 @@ const LiamApp = {
     const tanggal = document.getElementById('locInputTanggal').value;
 
     if (!noLokasi) {
-      alert('Nomor Lokasi wajib diisi (contoh: RAK-SKE-01 / GUDANG-1).');
+      alert('Nomor Lokasi wajib diisi (contoh: LOC-01 / GUDANG-1).');
       return;
     }
 

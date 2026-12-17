@@ -1,32 +1,33 @@
 // ============================================================================
-// LIAMVSCAN THEME SWITCHER v3 — olympus | asgard | light
-// Pilihan tersimpan di localStorage (key lama tetap dipakai) dan dipakai
-// index.html + promo.html. Nilai lama dark/accent dimigrasikan aman:
-// dark -> olympus, accent -> asgard, light tetap light.
+// LIAMVSCAN THEME SWITCHER v3.1 — dua tema saja: olympus | tartarus
+// Olympus = gold + putih, Tartarus = ungu gelap. Pilihan tersimpan di
+// localStorage (key lama tetap dipakai) dan dipakai index.html + promo.html.
+// Nilai lama dimigrasikan aman: dark/light/olympus -> olympus,
+// accent/asgard/tartarus -> tartarus.
 // ============================================================================
 
 const LiamTheme = {
   STORAGE_KEY: 'liamvscan_theme',
   PRESETS: {
-    olympus: { label: 'Olympus', kingdom: 'Kerajaan Olympus', themeColor: '#071a21' },
-    asgard: { label: 'Asgard', kingdom: 'Kerajaan Asgard', themeColor: '#0d0a26' },
-    light: { label: 'Terang', kingdom: 'Kerajaan Olympus', themeColor: '#e8f2ef' }
+    olympus: { label: 'Olympus', themeColor: '#f7f0dd' },
+    tartarus: { label: 'Tartarus', themeColor: '#0d0a26' }
   },
-  LEGACY: { dark: 'olympus', accent: 'asgard' },
+  LEGACY: {
+    dark: 'olympus', light: 'olympus', olympus: 'olympus',
+    accent: 'tartarus', asgard: 'tartarus', tartarus: 'tartarus'
+  },
 
   normalize(name) {
-    if (this.PRESETS[name]) return name;
-    if (this.LEGACY[name]) return this.LEGACY[name];
-    return 'olympus';
+    return this.LEGACY[name] || 'olympus';
   },
 
   current() {
     return this.normalize(document.documentElement.dataset.theme);
   },
 
-  // Kerajaan yang ditampilkan model 3D/gambar: tema terang memakai Olympus.
+  // Palet model 3D/gambar mengikuti tema aktif.
   kingdom() {
-    return this.current() === 'asgard' ? 'asgard' : 'olympus';
+    return this.current();
   },
 
   apply(name, persist = true) {
@@ -44,18 +45,15 @@ const LiamTheme = {
       btn.classList.toggle('on', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    document.querySelectorAll('.kingdomTitle').forEach((el) => {
-      el.textContent = this.PRESETS[theme].kingdom;
-    });
     document.querySelectorAll('.kingdomName').forEach((el) => {
       el.textContent = this.PRESETS[theme].label + ' ›';
     });
-    // Gambar kerajaan (banner Profil / fallback 3D) mengikuti kerajaan aktif.
+    // Gambar fallback/banner mengikuti tema aktif.
     document.querySelectorAll('.imgOlympus').forEach((im) => {
-      im.classList.toggle('on', this.kingdom() === 'olympus');
+      im.classList.toggle('on', theme === 'olympus');
     });
-    document.querySelectorAll('.imgAsgard').forEach((im) => {
-      im.classList.toggle('on', this.kingdom() === 'asgard');
+    document.querySelectorAll('.imgTartarus').forEach((im) => {
+      im.classList.toggle('on', theme === 'tartarus');
     });
 
     if (persist) {

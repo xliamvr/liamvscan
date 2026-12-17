@@ -5,8 +5,11 @@
 // 5 menara kerucut beda tinggi, keep tengah tertinggi, bendera berkibar,
 // gerbang depan, jendela bercahaya, pohon pinus, dan kristal — semua
 // dibangun dari kode di pulau melayang. Olympus = batu terang, atap
-// teal/emas, bendera emas. Asgard = batu gelap, atap ungu, kristal ungu
-// menyala. Berputar pelan, melayang, bisa digeser untuk memutar.
+// emas. Olympus = gold + putih (batu putih, atap/bendera emas).
+// Tartarus = batu gelap, atap ungu, kristal ungu menyala. Kastil jelas
+// MENGAMBANG (bob naik-turun, bayangan lembut di bawah, batu kecil
+// melayang, awan lewat) dan dijaga PELETON prajurit kecil yang patroli
+// mengelilingi benteng + dua penjaga gerbang. Bisa digeser untuk memutar.
 // Render dijeda saat tab Home tidak aktif / halaman tersembunyi (hemat
 // baterai). Bila WebGL/Three.js gagal, fallback gambar kerajaan tampil.
 // ============================================================================
@@ -43,7 +46,7 @@ const LiamKingdom3D = {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x071a21, 17, 36);
+    scene.fog = new THREE.Fog(0xf7f0dd, 17, 38);
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(8.2, 6.0, 11.2);
     camera.lookAt(0, 1.35, 0);
@@ -64,13 +67,14 @@ const LiamKingdom3D = {
     resize();
     window.addEventListener('resize', resize);
 
-    scene.add(new THREE.HemisphereLight(0xd8fff6, 0x12333a, 0.85));
+    const hemi = new THREE.HemisphereLight(0xfff6dd, 0xd9c49a, 0.95);
+    scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xffe9b8, 1.55);
     sun.position.set(6, 11, 5);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     scene.add(sun);
-    const rim = new THREE.PointLight(0x2dd4bf, 1.5, 26);
+    const rim = new THREE.PointLight(0xd4af37, 1.5, 26);
     rim.position.set(-7, 3.5, -5);
     scene.add(rim);
     const core = new THREE.PointLight(0xffc766, 1.1, 13);
@@ -78,17 +82,19 @@ const LiamKingdom3D = {
     scene.add(core);
 
     const mats = {
-      stone: new THREE.MeshStandardMaterial({ color: 0xe6dcc4, roughness: 0.78, metalness: 0.05 }),
-      stoneDark: new THREE.MeshStandardMaterial({ color: 0xb3a284, roughness: 0.88, metalness: 0.04 }),
-      roof: new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.42, metalness: 0.35 }),
+      stone: new THREE.MeshStandardMaterial({ color: 0xfff7e8, roughness: 0.78, metalness: 0.05 }),
+      stoneDark: new THREE.MeshStandardMaterial({ color: 0xd9c49a, roughness: 0.88, metalness: 0.04 }),
+      roof: new THREE.MeshStandardMaterial({ color: 0xc99700, roughness: 0.42, metalness: 0.35 }),
       gold: new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.28, metalness: 0.85, emissive: 0x442c00 }),
       flag: new THREE.MeshStandardMaterial({ color: 0xe9c46a, roughness: 0.6, side: THREE.DoubleSide, emissive: 0x332200 }),
-      glow: new THREE.MeshStandardMaterial({ color: 0x99f6e4, emissive: 0x2dd4bf, emissiveIntensity: 1.6, roughness: 0.3 }),
-      rock: new THREE.MeshStandardMaterial({ color: 0x5d6b66, roughness: 0.95, flatShading: true }),
-      grass: new THREE.MeshStandardMaterial({ color: 0x1f8a70, roughness: 0.9 }),
+      glow: new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xd4af37, emissiveIntensity: 1.6, roughness: 0.3 }),
+      rock: new THREE.MeshStandardMaterial({ color: 0xb8a888, roughness: 0.95, flatShading: true }),
+      grass: new THREE.MeshStandardMaterial({ color: 0xe8dcbc, roughness: 0.9 }),
       cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.82 }),
       trunk: new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.9 }),
-      leaf: new THREE.MeshStandardMaterial({ color: 0x159e7c, roughness: 0.85, flatShading: true })
+      leaf: new THREE.MeshStandardMaterial({ color: 0x8a9a5b, roughness: 0.85, flatShading: true }),
+      armor: new THREE.MeshStandardMaterial({ color: 0xf3e5c2, roughness: 0.35, metalness: 0.65 }),
+      skin: new THREE.MeshStandardMaterial({ color: 0xe8b98a, roughness: 0.8 })
     };
 
     const kingdom = new THREE.Group();
@@ -244,6 +250,95 @@ const LiamKingdom3D = {
         c2.scale.y = 1.7;
       });
 
+
+    // ---- Bayangan lembut di bawah pulau (menegaskan kesan mengambang) ----
+    const shadowBlob = new THREE.Mesh(
+      new THREE.CircleGeometry(3.9, 36),
+      new THREE.MeshBasicMaterial({ color: 0x3a2d10, transparent: true, opacity: 0.2, depthWrite: false })
+    );
+    shadowBlob.rotation.x = -Math.PI / 2;
+    shadowBlob.position.y = -4.85;
+    scene.add(shadowBlob);
+
+    // ---- Batu-batu kecil melayang di sekitar kastil ----
+    const floatRocks = [];
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * Math.PI * 2 + 0.35;
+      const r = 5.4 + (i % 3) * 0.75;
+      const rock = mesh(new THREE.OctahedronGeometry(0.17 + (i % 4) * 0.06), mats.rock,
+        Math.cos(a) * r, -1.7 + (i % 5) * 0.72, Math.sin(a) * r, scene);
+      rock.scale.y = 1.55;
+      rock.userData = { baseY: rock.position.y, phase: i * 1.37, spin: 0.25 + (i % 3) * 0.16 };
+      floatRocks.push(rock);
+    }
+
+    // ---- Peleton penjaga: prajurit kecil prosedural ----
+    // Badan berzirah, helm kerucut berplume, tombak, dan perisai.
+    const makeGuard = () => {
+      const g = new THREE.Group();
+      const body = mesh(new THREE.CylinderGeometry(0.13, 0.18, 0.46, 10), mats.armor, 0, 0.42, 0, g);
+      body.castShadow = true;
+      mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.12, 10), mats.gold, 0, 0.2, 0, g); // sabuk/skirt zirah
+      mesh(new THREE.SphereGeometry(0.135, 14, 10), mats.skin, 0, 0.78, 0, g); // kepala
+      mesh(new THREE.ConeGeometry(0.17, 0.3, 10), mats.gold, 0, 0.98, 0, g); // helm
+      const plume = mesh(new THREE.BoxGeometry(0.05, 0.2, 0.3), mats.flag, 0, 1.08, -0.03, g);
+      plume.castShadow = false;
+      // Kaki kecil
+      [-0.08, 0.08].forEach((x) => {
+        mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.22, 8), mats.stoneDark, x, 0.1, 0, g);
+      });
+      // Tombak di tangan kanan (grup agar bisa berayun)
+      const spear = new THREE.Group();
+      spear.position.set(0.24, 0.55, 0.05);
+      g.add(spear);
+      mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.25, 8), mats.trunk, 0, 0.42, 0, spear);
+      mesh(new THREE.ConeGeometry(0.06, 0.24, 8), mats.glow, 0, 1.16, 0, spear);
+      // Perisai di tangan kiri
+      const shield = new THREE.Group();
+      shield.position.set(-0.25, 0.48, 0.1);
+      g.add(shield);
+      const shieldPlate = mesh(new THREE.CylinderGeometry(0.21, 0.16, 0.06, 6), mats.gold, 0, 0, 0, shield);
+      shieldPlate.rotation.x = Math.PI / 2;
+      mesh(new THREE.SphereGeometry(0.07, 12, 8), mats.glow, 0, 0, 0.06, shield);
+      g.userData = { spear, shield, plume };
+      return g;
+    };
+    // Patroli berbaris mengelilingi benteng di tepi pulau.
+    const patrol = [];
+    const PATROL_COUNT = 8;
+    for (let i = 0; i < PATROL_COUNT; i++) {
+      const guard = makeGuard();
+      guard.scale.setScalar(1.18);
+      kingdom.add(guard);
+      patrol.push({ guard, offset: (i / PATROL_COUNT) * Math.PI * 2 });
+    }
+    // Dua penjaga gerbang, berdiri menghadap keluar.
+    const gateGuards = [-1.35, 1.35].map((x) => {
+      const guard = makeGuard();
+      guard.scale.setScalar(1.3);
+      guard.position.set(x, 0.12, wallR + 0.55);
+      kingdom.add(guard);
+      return guard;
+    });
+    const placePatrol = (t) => {
+      patrol.forEach(({ guard, offset }, i) => {
+        const a = offset + t * 0.14;
+        const r = 3.95;
+        guard.position.set(Math.sin(a) * r, 0.12 + Math.abs(Math.sin(t * 5.2 + i * 1.1)) * 0.055, Math.cos(a) * r);
+        guard.rotation.y = a + Math.PI / 2; // menghadap arah jalan (tangen)
+        guard.rotation.z = Math.sin(t * 5.2 + i * 1.1) * 0.045;
+        guard.userData.spear.rotation.x = Math.sin(t * 5.2 + i * 1.1) * 0.16;
+        guard.userData.shield.rotation.x = Math.sin(t * 5.2 + i * 1.1 + Math.PI) * 0.1;
+        guard.userData.plume.rotation.x = Math.sin(t * 6 + i) * 0.14;
+      });
+      gateGuards.forEach((guard, i) => {
+        guard.position.y = 0.12 + Math.abs(Math.sin(t * 2.1 + i * 2.4)) * 0.03;
+        guard.userData.spear.rotation.x = Math.sin(t * 2.1 + i * 2.4) * 0.07;
+        guard.userData.plume.rotation.x = Math.sin(t * 3 + i * 2) * 0.1;
+      });
+    };
+    placePatrol(0);
+
     // ---- Awan ----
     const clouds = [];
     [[-4.1, -1.25, 1.5], [4.0, -1.45, 0.9], [0, -1.85, 2.9], [-2.6, -2.0, -2.4], [2.9, -1.9, -2.6]]
@@ -257,6 +352,7 @@ const LiamKingdom3D = {
           sm.scale.y = 0.55;
           g.add(sm);
         }
+        g.userData.baseX = p[0];
         kingdom.add(g);
         clouds.push(g);
       });
@@ -271,7 +367,7 @@ const LiamKingdom3D = {
     }
     pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-      color: 0x99f6e4, size: 0.055, transparent: true, opacity: 0.85
+      color: 0xffe9a8, size: 0.055, transparent: true, opacity: 0.85
     }));
     scene.add(particles);
 
@@ -312,7 +408,22 @@ const LiamKingdom3D = {
       }
       rot += (targetRot - rot) * 0.07;
       kingdom.rotation.y = rot;
-      kingdom.position.y = reducedMotion ? 0 : Math.sin(t * 0.85) * 0.14;
+      const bob = reducedMotion ? 0 : Math.sin(t * 0.85);
+      kingdom.position.y = bob * 0.3;
+      kingdom.rotation.z = reducedMotion ? 0 : Math.sin(t * 0.55) * 0.018;
+      kingdom.rotation.x = reducedMotion ? 0 : Math.cos(t * 0.48) * 0.012;
+      // Bayangan mengecil/memudar saat kastil naik, membesar saat turun.
+      const shScale = 1 - bob * 0.09;
+      shadowBlob.scale.set(shScale, shScale, 1);
+      shadowBlob.material.opacity = 0.2 - bob * 0.045;
+      if (!reducedMotion) {
+        floatRocks.forEach((rock) => {
+          rock.position.y = rock.userData.baseY + Math.sin(t * 0.9 + rock.userData.phase) * 0.22;
+          rock.rotation.y = t * rock.userData.spin + rock.userData.phase;
+          rock.rotation.x = Math.sin(t * 0.6 + rock.userData.phase) * 0.35;
+        });
+        placePatrol(t);
+      }
       ring.rotation.z = reducedMotion ? 0 : t * 0.7;
       const pulse = performance.now() < pulseUntil ? 0.35 : 0;
       orbTop.scale.setScalar(1 + (reducedMotion ? 0 : Math.sin(t * 2.4) * 0.08) + pulse);
@@ -324,7 +435,7 @@ const LiamKingdom3D = {
           flag.rotation.z = Math.sin(t * 4.1 + i * 2.1) * 0.08;
           flag.scale.x = 1 + Math.sin(t * 5 + i * 1.7) * 0.07;
         });
-        clouds.forEach((c, i) => { c.position.x += Math.sin(t * 0.35 + i * 1.7) * 0.0016; });
+        clouds.forEach((c, i) => { c.position.x = c.userData.baseX + Math.sin(t * 0.22 + i * 1.7) * 0.85; });
         particles.rotation.y = t * 0.035;
       }
       renderer.render(scene, camera);
@@ -337,14 +448,18 @@ const LiamKingdom3D = {
     // ---- Palet kerajaan ----
     const palettes = {
       olympus: {
-        stone: 0xe6dcc4, stoneDark: 0xb3a284, roof: 0x0f766e, gold: 0xd4af37,
-        flag: 0xe9c46a, glow: 0x99f6e4, emissive: 0x2dd4bf, grass: 0x1f8a70,
-        leaf: 0x159e7c, rim: 0x2dd4bf, fog: 0x071a21
+        stone: 0xfff7e8, stoneDark: 0xd9c49a, roof: 0xc99700, gold: 0xd4af37,
+        flag: 0xe9c46a, glow: 0xffe9a8, emissive: 0xd4af37, grass: 0xe8dcbc,
+        leaf: 0x8a9a5b, rock: 0xb8a888, armor: 0xf3e5c2,
+        rim: 0xd4af37, fog: 0xf7f0dd, hemiSky: 0xfff6dd, hemiGround: 0xd9c49a,
+        shadow: 0x3a2d10
       },
-      asgard: {
+      tartarus: {
         stone: 0x4a4468, stoneDark: 0x322c4e, roof: 0x5b21b6, gold: 0xc4b5fd,
         flag: 0xa78bfa, glow: 0xe9d5ff, emissive: 0xa855f7, grass: 0x2c2a72,
-        leaf: 0x2b3a8f, rim: 0xa78bfa, fog: 0x0d0a26
+        leaf: 0x2b3a8f, rock: 0x3b3560, armor: 0x6d639e,
+        rim: 0xa78bfa, fog: 0x0d0a26, hemiSky: 0xd6cff5, hemiGround: 0x1a1542,
+        shadow: 0x05030f
       }
     };
     this._setKingdom = (k) => {
@@ -358,6 +473,11 @@ const LiamKingdom3D = {
       mats.glow.emissive.setHex(p.emissive);
       mats.grass.color.setHex(p.grass);
       mats.leaf.color.setHex(p.leaf);
+      mats.rock.color.setHex(p.rock);
+      mats.armor.color.setHex(p.armor);
+      hemi.color.setHex(p.hemiSky);
+      hemi.groundColor.setHex(p.hemiGround);
+      shadowBlob.material.color.setHex(p.shadow);
       rim.color.setHex(p.rim);
       scene.fog.color.setHex(p.fog);
       particles.material.color.setHex(p.glow);

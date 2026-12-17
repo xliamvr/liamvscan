@@ -1,177 +1,129 @@
 /* ==========================================================================
-   LIAMVSCAN THEME ENGINE v3 — Kerajaan Olympus (teal-emas, bawaan),
-   Asgard (ungu-biru), dan Terang. Ganti lewat atribut data-theme di <html>
-   atau saklar kerajaan di aplikasi; pilihan tersimpan di perangkat.
+   LIAMVSCAN THEME ENGINE v3.1 — dua tema saja sesuai arahan Liam:
+   OLYMPUS = gold + putih (terang elegan, bawaan) dan
+   TARTARUS = ungu gelap. Ganti lewat atribut data-theme di <html> atau
+   saklar tema di aplikasi; pilihan tersimpan di perangkat.
    Semua warna UI mengalir dari variabel di file ini.
    ========================================================================== */
 
 :root,
 :root[data-theme="olympus"] {
-  color-scheme: dark;
-  --bg-deep: #071a21;
-  --bg-grad-1: #0d3038;
-  --bg-grad-2: #04141a;
-  --bg-glow-1: rgba(45, 212, 191, 0.3);
-  --bg-glow-2: rgba(233, 196, 106, 0.12);
-  --bg-glow-3: rgba(15, 118, 110, 0.3);
-  --glass-bg: rgba(10, 38, 44, 0.62);
-  --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
-  --glass-border: rgba(153, 246, 228, 0.26);
-  --glass-border-glow: rgba(94, 234, 212, 0.55);
-  --surface-2: rgba(6, 28, 34, 0.85);
-  --input-bg: rgba(3, 20, 25, 0.72);
-  --nav-bg: rgba(8, 34, 40, 0.78);
-  --modal-bg: #0a272e;
-  --backdrop: rgba(2, 12, 15, 0.86);
-  --accent: #2dd4bf;
-  --accent-bright: #5eead4;
-  --accent-soft: #99f6e4;
-  --accent-deep: #0f766e;
-  --accent-glow: rgba(45, 212, 191, 0.42);
-  --accent-soft-bg: rgba(45, 212, 191, 0.15);
-  --accent-2: #e9c46a;
-  --accent-2-strong: #d4af37;
-  --on-accent: #06231f;
-  --on-accent-2: #241a05;
-  --text-main: #f2fbf9;
-  --text-strong: #ffffff;
-  --text-soft: #c4e3de;
-  --text-muted: rgba(169, 200, 196, 0.82);
-  --warning: #fbbf24;
-  --warning-strong: #d97706;
-  --warning-ink: #1c1917;
-  --danger: #fb7185;
-  --danger-strong: #e11d48;
-  --danger-ink: #ffffff;
-  --orb-1: rgba(45, 212, 191, 0.2);
-  --orb-2: rgba(233, 196, 106, 0.1);
-  --card-3d-bg: radial-gradient(circle at 82% 16%, rgba(233, 196, 106, 0.42), transparent 55%),
-    linear-gradient(135deg, #134e4a 0%, #071a21 62%, #0b2e35 100%);
-  --card-3d-border: rgba(233, 196, 106, 0.5);
-  --card-3d-text: #ffffff;
-  --chip-bg: linear-gradient(135deg, #f3e5c2, #b89d68);
-  --shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
-  --badge-ada-bg: rgba(45, 212, 191, 0.2);
-  --badge-ada-text: #5eead4;
-  --badge-kosong-bg: rgba(251, 113, 133, 0.16);
-  --badge-kosong-text: #fda4af;
-  --badge-selisih-bg: rgba(251, 191, 36, 0.2);
-  --badge-selisih-text: #fde047;
-  --gauge-track: rgba(255, 255, 255, 0.13);
-  --gauge-hole: #0a272e;
-}
-
-:root[data-theme="asgard"] {
-  color-scheme: dark;
-  --bg-deep: #0d0a26;
-  --bg-grad-1: #1b1740;
-  --bg-grad-2: #07061a;
-  --bg-glow-1: rgba(139, 92, 246, 0.32);
-  --bg-glow-2: rgba(96, 165, 250, 0.16);
-  --bg-glow-3: rgba(76, 29, 149, 0.34);
-  --glass-bg: rgba(24, 20, 56, 0.64);
-  --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
-  --glass-border: rgba(196, 181, 253, 0.3);
-  --glass-border-glow: rgba(196, 181, 253, 0.6);
-  --surface-2: rgba(16, 13, 40, 0.86);
-  --input-bg: rgba(10, 8, 32, 0.74);
-  --nav-bg: rgba(18, 15, 46, 0.8);
-  --modal-bg: #171238;
-  --backdrop: rgba(4, 3, 16, 0.87);
-  --accent: #a78bfa;
-  --accent-bright: #c4b5fd;
-  --accent-soft: #ddd6fe;
-  --accent-deep: #6d28d9;
-  --accent-glow: rgba(167, 139, 250, 0.45);
-  --accent-soft-bg: rgba(167, 139, 250, 0.16);
-  --accent-2: #7dd3fc;
-  --accent-2-strong: #38bdf8;
-  --on-accent: #1e1548;
-  --on-accent-2: #082f49;
-  --text-main: #f2f0ff;
-  --text-strong: #ffffff;
-  --text-soft: #d6cff5;
-  --text-muted: rgba(188, 179, 221, 0.85);
-  --warning: #fbbf24;
-  --warning-strong: #d97706;
-  --warning-ink: #1c1917;
-  --danger: #fb7185;
-  --danger-strong: #e11d48;
-  --danger-ink: #ffffff;
-  --orb-1: rgba(139, 92, 246, 0.22);
-  --orb-2: rgba(96, 165, 250, 0.13);
-  --card-3d-bg: radial-gradient(circle at 82% 16%, rgba(167, 139, 250, 0.45), transparent 55%),
-    linear-gradient(135deg, #2a2160 0%, #0d0a26 62%, #1a1542 100%);
-  --card-3d-border: rgba(125, 211, 252, 0.5);
-  --card-3d-text: #ffffff;
-  --chip-bg: linear-gradient(135deg, #e0e7ff, #a5b4fc);
-  --shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
-  --badge-ada-bg: rgba(167, 139, 250, 0.24);
-  --badge-ada-text: #c4b5fd;
-  --badge-kosong-bg: rgba(251, 113, 133, 0.16);
-  --badge-kosong-text: #fda4af;
-  --badge-selisih-bg: rgba(251, 191, 36, 0.2);
-  --badge-selisih-text: #fde047;
-  --gauge-track: rgba(255, 255, 255, 0.13);
-  --gauge-hole: #171238;
-}
-
-:root[data-theme="light"] {
   color-scheme: light;
-  --bg-deep: #e8f2ef;
-  --bg-grad-1: #f4faf7;
-  --bg-grad-2: #dcebe5;
-  --bg-glow-1: rgba(45, 212, 191, 0.22);
-  --bg-glow-2: rgba(233, 196, 106, 0.24);
-  --bg-glow-3: rgba(94, 234, 212, 0.16);
-  --glass-bg: rgba(255, 255, 255, 0.68);
-  --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(233, 245, 240, 0.82));
-  --glass-border: rgba(13, 110, 95, 0.24);
-  --glass-border-glow: rgba(13, 140, 120, 0.48);
-  --surface-2: rgba(255, 255, 255, 0.8);
-  --input-bg: rgba(255, 255, 255, 0.94);
-  --nav-bg: rgba(246, 251, 249, 0.88);
-  --modal-bg: #fbfdfc;
-  --backdrop: rgba(10, 32, 28, 0.46);
-  --accent: #0d9488;
-  --accent-bright: #0f766e;
-  --accent-soft: #115e59;
-  --accent-deep: #115e59;
-  --accent-glow: rgba(13, 148, 136, 0.34);
-  --accent-soft-bg: rgba(13, 148, 136, 0.13);
-  --accent-2: #8a6d3b;
-  --accent-2-strong: #a07d45;
-  --on-accent: #ffffff;
-  --on-accent-2: #ffffff;
-  --text-main: #122b26;
-  --text-strong: #081b17;
-  --text-soft: #2c554c;
-  --text-muted: rgba(44, 85, 76, 0.76);
+  --bg-deep: #f7f0dd;
+  --bg-grad-1: #fffdf6;
+  --bg-grad-2: #efe3c8;
+  --bg-glow-1: rgba(212, 175, 55, 0.28);
+  --bg-glow-2: rgba(233, 196, 106, 0.22);
+  --bg-glow-3: rgba(255, 244, 214, 0.5);
+  --glass-bg: rgba(255, 252, 244, 0.72);
+  --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(250, 241, 220, 0.82));
+  --glass-border: rgba(160, 125, 45, 0.3);
+  --glass-border-glow: rgba(185, 145, 45, 0.62);
+  --surface-2: rgba(255, 250, 238, 0.92);
+  --input-bg: rgba(255, 255, 255, 0.96);
+  --nav-bg: rgba(255, 251, 240, 0.88);
+  --modal-bg: #fffaf0;
+  --backdrop: rgba(74, 56, 18, 0.44);
+  --accent: #c99700;
+  --accent-bright: #a87e00;
+  --accent-soft: #8a6d1f;
+  --accent-deep: #8a6d1f;
+  --accent-glow: rgba(201, 151, 0, 0.38);
+  --accent-soft-bg: rgba(212, 175, 55, 0.16);
+  --accent-2: #b8860b;
+  --accent-2-strong: #966f08;
+  --on-accent: #fffaf0;
+  --on-accent-2: #fffaf0;
+  --text-main: #3a2d10;
+  --text-strong: #241a05;
+  --text-soft: #5d4a22;
+  --text-muted: rgba(93, 74, 34, 0.78);
   --warning: #d97706;
   --warning-strong: #b45309;
   --warning-ink: #ffffff;
   --danger: #dc2626;
   --danger-strong: #b91c1c;
   --danger-ink: #ffffff;
-  --orb-1: rgba(45, 212, 191, 0.18);
-  --orb-2: rgba(233, 196, 106, 0.22);
-  --card-3d-bg: radial-gradient(circle at 82% 16%, rgba(233, 196, 106, 0.42), transparent 55%),
-    linear-gradient(135deg, #134e4a 0%, #071a21 62%, #0b2e35 100%);
-  --card-3d-border: rgba(138, 109, 59, 0.5);
-  --card-3d-text: #ffffff;
+  --orb-1: rgba(212, 175, 55, 0.24);
+  --orb-2: rgba(233, 196, 106, 0.2);
+  --card-3d-bg: radial-gradient(circle at 82% 16%, rgba(233, 196, 106, 0.5), transparent 55%),
+    linear-gradient(135deg, #fff8e6 0%, #f3e5c2 62%, #e9d9ae 100%);
+  --card-3d-border: rgba(160, 125, 45, 0.55);
+  --card-3d-text: #3a2d10;
   --chip-bg: linear-gradient(135deg, #f3e5c2, #b89d68);
-  --shadow: 0 16px 38px rgba(16, 48, 42, 0.16);
-  --badge-ada-bg: rgba(13, 148, 136, 0.15);
-  --badge-ada-text: #0f766e;
+  --shadow: 0 16px 38px rgba(120, 92, 30, 0.18);
+  --badge-ada-bg: rgba(201, 151, 0, 0.16);
+  --badge-ada-text: #8a6d1f;
   --badge-kosong-bg: rgba(220, 38, 38, 0.1);
   --badge-kosong-text: #b91c1c;
   --badge-selisih-bg: rgba(217, 119, 6, 0.15);
   --badge-selisih-text: #92400e;
-  --gauge-track: rgba(13, 80, 70, 0.16);
-  --gauge-hole: #f2f8f5;
+  --gauge-track: rgba(138, 109, 31, 0.18);
+  --gauge-hole: #fffaf0;
+  --hero-overlay: linear-gradient(180deg, transparent 52%, rgba(247, 240, 221, 0.55));
+  --float-card-text: #3a2d10;
+  --float-card-sub: rgba(93, 74, 34, 0.88);
 }
 
-/* Alias kompatibilitas: nama variabel lama tetap bekerja di semua preset. */
+:root[data-theme="tartarus"] {
+  color-scheme: dark;
+  --bg-deep: #0d0a26;
+  --bg-grad-1: #1e1748;
+  --bg-grad-2: #060418;
+  --bg-glow-1: rgba(139, 92, 246, 0.34);
+  --bg-glow-2: rgba(168, 85, 247, 0.18);
+  --bg-glow-3: rgba(76, 29, 149, 0.36);
+  --glass-bg: rgba(26, 20, 60, 0.64);
+  --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  --glass-border: rgba(196, 181, 253, 0.3);
+  --glass-border-glow: rgba(196, 181, 253, 0.62);
+  --surface-2: rgba(17, 13, 44, 0.88);
+  --input-bg: rgba(10, 8, 32, 0.74);
+  --nav-bg: rgba(19, 15, 50, 0.82);
+  --modal-bg: #171238;
+  --backdrop: rgba(4, 3, 16, 0.87);
+  --accent: #a78bfa;
+  --accent-bright: #c4b5fd;
+  --accent-soft: #ddd6fe;
+  --accent-deep: #6d28d9;
+  --accent-glow: rgba(167, 139, 250, 0.46);
+  --accent-soft-bg: rgba(167, 139, 250, 0.16);
+  --accent-2: #e9d5ff;
+  --accent-2-strong: #c084fc;
+  --on-accent: #1e1548;
+  --on-accent-2: #2a1060;
+  --text-main: #f2f0ff;
+  --text-strong: #ffffff;
+  --text-soft: #d6cff5;
+  --text-muted: rgba(188, 179, 221, 0.86);
+  --warning: #fbbf24;
+  --warning-strong: #d97706;
+  --warning-ink: #1c1917;
+  --danger: #fb7185;
+  --danger-strong: #e11d48;
+  --danger-ink: #ffffff;
+  --orb-1: rgba(139, 92, 246, 0.24);
+  --orb-2: rgba(168, 85, 247, 0.14);
+  --card-3d-bg: radial-gradient(circle at 82% 16%, rgba(167, 139, 250, 0.48), transparent 55%),
+    linear-gradient(135deg, #2a2160 0%, #0d0a26 62%, #1a1542 100%);
+  --card-3d-border: rgba(196, 181, 253, 0.55);
+  --card-3d-text: #ffffff;
+  --chip-bg: linear-gradient(135deg, #e9d5ff, #a78bfa);
+  --shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+  --badge-ada-bg: rgba(167, 139, 250, 0.24);
+  --badge-ada-text: #ddd6fe;
+  --badge-kosong-bg: rgba(251, 113, 133, 0.16);
+  --badge-kosong-text: #fda4af;
+  --badge-selisih-bg: rgba(251, 191, 36, 0.2);
+  --badge-selisih-text: #fde047;
+  --gauge-track: rgba(255, 255, 255, 0.13);
+  --gauge-hole: #171238;
+  --hero-overlay: linear-gradient(180deg, transparent 46%, rgba(6, 4, 24, 0.68));
+  --float-card-text: #ffffff;
+  --float-card-sub: rgba(237, 233, 255, 0.9);
+}
+
+/* Alias kompatibilitas: nama variabel lama tetap bekerja di kedua preset. */
 :root {
   --bg-emerald: var(--surface-2);
   --emerald: var(--accent);

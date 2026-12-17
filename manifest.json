@@ -1,6 +1,6 @@
 {
-  "background_color": "#071a21",
-  "description": "Aplikasi all-in-one toko by Ilham Maulana Nur Al Rasyid: Home kerajaan 3D, Report Excel, Scan stok, Profil.",
+  "background_color": "#f7f0dd",
+  "description": "Aplikasi all-in-one toko by Ilham Maulana Nur Al Rasyid: Home kastil 3D melayang, Report Excel, Scan stok, Coming Soon, Profil.",
   "display": "standalone",
   "icons": [
     {
@@ -29,5 +29,5 @@
   "scope": "./",
   "short_name": "Liamvscan",
   "start_url": "./index.html",
-  "theme_color": "#071a21"
+  "theme_color": "#f7f0dd"
 }

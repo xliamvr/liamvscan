@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#071a21" />
-  <meta name="description" content="Liamvscan — aplikasi all-in-one toko by xliamvr · Olympus Forge: Home kerajaan 3D, Report Excel, Scan stok, dan Profil." />
+  <meta name="theme-color" content="#f7f0dd" />
+  <meta name="description" content="Liamvscan — aplikasi all-in-one toko by xliamvr · Olympus Forge: Home kastil 3D melayang, Report Excel, Scan stok, Coming Soon, dan Profil." />
   <title>Liamvscan — xliamvr · Olympus Forge</title>
   <script>
     // Terapkan tema tersimpan sebelum CSS dimuat agar tidak berkedip.
-    // Nilai lama dimigrasikan: dark -> olympus, accent -> asgard.
+    // Dua tema: olympus (gold + putih) & tartarus (ungu gelap).
+    // Nilai lama dimigrasikan: dark/light -> olympus, accent/asgard -> tartarus.
     (function () {
       try {
         var saved = localStorage.getItem('liamvscan_theme');
-        var map = { dark: 'olympus', accent: 'asgard', olympus: 'olympus', asgard: 'asgard', light: 'light' };
+        var map = { dark: 'olympus', light: 'olympus', olympus: 'olympus', accent: 'tartarus', asgard: 'tartarus', tartarus: 'tartarus' };
         if (map[saved]) document.documentElement.dataset.theme = map[saved];
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=30" />
+  <link rel="manifest" href="./manifest.json?v=31" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=30" />
-  <link rel="stylesheet" href="./css/style.css?v=30" />
+  <link rel="stylesheet" href="./css/themes.css?v=31" />
+  <link rel="stylesheet" href="./css/style.css?v=31" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -40,44 +41,35 @@
     <main id="view-home" class="view-section active">
       <div class="topbar">
         <button class="circle-btn" aria-label="Menu lokasi" onclick="LiamApp.jumpToSection('scan', 'panelLocations')">≡</button>
-        <div class="brand-mark" aria-hidden="true">L</div>
-        <button class="avatar-btn" id="homeOperatorInitial" aria-label="Buka profil" onclick="LiamApp.switchView('profile')">L</button>
+        <!-- Placeholder logo: kosong, siap diisi logo kiriman Liam.
+             Ganti isi .brand-logo dengan <img> logo saat sudah dikirim. -->
+        <div class="brand-logo" aria-hidden="true"><span class="brand-logo-ring"></span></div>
+        <button class="brand-logo brand-logo-sm" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><span class="brand-logo-ring"></span></button>
       </div>
 
       <div class="stat-strip">
         <div class="stat-chip"><b><i>▦</i><span id="statMasterHome">0</span></b><span>Artikel master</span></div>
         <div class="stat-chip"><b><i>◉</i><span id="statCountedHome">0 / 0</span></b><span>Terhitung / sistem</span></div>
-        <div class="stat-chip"><b><i>⌗</i><span id="statLocHome">-</span></b><span>Lokasi aktif</span></div>
+        <div class="stat-chip"><b><i>⌗</i><span id="statKamusHome">0</span></b><span>Kamus barcode</span></div>
       </div>
 
       <div class="home-title">
-        <h1 class="kingdomTitle">Kerajaan Olympus</h1>
-        <p>LIAMVSCAN · XLIAMVR · OLYMPUS FORGE</p>
+        <h1 class="brand-title">LIAMVSCAN</h1>
+        <p>OLYMPUS FORGE · XLIAMVR</p>
       </div>
 
-      <div class="kingdom-switch" role="group" aria-label="Pilih kerajaan tampilan">
+      <div class="kingdom-switch" role="group" aria-label="Pilih tema tampilan">
         <button class="sw-btn" data-kingdom-btn="olympus" onclick="LiamTheme.set('olympus')">Olympus</button>
-        <button class="sw-btn" data-kingdom-btn="asgard" onclick="LiamTheme.set('asgard')">Asgard</button>
+        <button class="sw-btn" data-kingdom-btn="tartarus" onclick="LiamTheme.set('tartarus')">Tartarus</button>
       </div>
 
       <section class="kingdom-hero" aria-label="Model 3D kerajaan, geser untuk memutar">
         <div id="kingdom3d" class="kingdom-3d">
-          <img class="imgOlympus kingdom-fallback-img" src="./assets/kingdoms/olympus.webp" alt="Kerajaan Olympus" />
-          <img class="imgAsgard kingdom-fallback-img" src="./assets/kingdoms/asgard.webp" alt="Kerajaan Asgard" />
-        </div>
-        <div class="pin" style="left:46%; top:24%;"></div>
-        <div class="pin" style="left:66%; top:46%; animation-delay:-1s;"></div>
-        <button class="float-card" onclick="LiamApp.jumpToSection('scan', 'panelLocations')">
-          <small id="floatLocLabel">LOKASI AKTIF</small>
-          <b id="floatLocCode">Belum ada lokasi</b>
-          <span id="floatLocSub">Ketuk untuk buat sesi lokasi</span>
-        </button>
-        <div class="hero-tag">
-          <b id="heroTagLoc">RAK —</b>
-          <span id="heroTagSub">Pemeriksa —</span>
+          <img class="imgOlympus kingdom-fallback-img" src="./assets/kingdoms/olympus.webp" alt="" />
+          <img class="imgTartarus kingdom-fallback-img" src="./assets/kingdoms/tartarus.webp" alt="" />
         </div>
       </section>
-      <p id="kingdom3dNote" class="kingdom-note" hidden>Model 3D tidak bisa dimuat di perangkat ini — menampilkan gambar kerajaan.</p>
+      <p id="kingdom3dNote" class="kingdom-note" hidden>Model 3D tidak bisa dimuat di perangkat ini — menampilkan gambar kastil.</p>
 
       <section class="glass-panel greeting-card">
         <div class="row-between">
@@ -90,7 +82,7 @@
         <p class="muted-text">Orb menyala di tengah untuk mulai scan, Report untuk laporan toko. Semua angka di sini dari data scan aslimu.</p>
         <div class="home-progress">
           <div>
-            <div class="metric-label">Terhitung di lokasi ini</div>
+            <div class="metric-label">Terhitung sesi aktif</div>
             <div class="metric-big-num" id="heroTotalPcs">0 Pcs</div>
             <div class="metric-sub-pill"><strong id="heroMatchRate">↑ 0.0%</strong><span id="heroSubStats">Total semua lokasi: 0</span></div>
           </div>
@@ -128,8 +120,8 @@
       </div>
 
       <section class="kingdom-hero short">
-        <img class="imgOlympus kingdom-hero-img" src="./assets/kingdoms/olympus.webp" alt="Kerajaan Olympus" />
-        <img class="imgAsgard kingdom-hero-img" src="./assets/kingdoms/asgard.webp" alt="Kerajaan Asgard" />
+        <img class="imgOlympus kingdom-hero-img" src="./assets/kingdoms/olympus.webp" alt="" />
+        <img class="imgTartarus kingdom-hero-img" src="./assets/kingdoms/tartarus.webp" alt="" />
         <div class="pin" style="left:52%; top:22%;"></div>
         <div class="float-card static">
           <small>PROGRES STOCK OPNAME</small>
@@ -137,7 +129,7 @@
           <span id="reportFloatSub">Import master untuk mulai</span>
         </div>
         <div class="hero-tag">
-          <b class="kingdomTitle">Kerajaan Olympus</b>
+          <b>LIAMVSCAN</b>
           <span>Data store · dari scan aslimu</span>
         </div>
       </section>
@@ -344,6 +336,21 @@
       </section>
     </section>
 
+    <!-- ================= VIEW: COMING SOON ================= -->
+    <section id="view-coming" class="view-section">
+      <div class="detail-head">
+        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')">‹</button>
+        <div class="detail-mid"><small>Olympus Forge</small><h2>Coming Soon</h2></div>
+        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')">◎</button>
+      </div>
+      <section class="glass-panel coming-soon">
+        <div class="coming-orb" aria-hidden="true"><span class="coming-ring"></span><span class="coming-core"></span></div>
+        <div class="eyebrow">LIAMVSCAN · XLIAMVR</div>
+        <h2 class="coming-title">Coming Soon</h2>
+        <p class="muted-text">Fitur berikutnya sedang disiapkan di Olympus Forge.<br/>Nantikan kabar selanjutnya dari Liam.</p>
+      </section>
+    </section>
+
     <!-- ================= VIEW: PROFIL ================= -->
     <section id="view-profile" class="view-section">
       <div class="detail-head">
@@ -353,34 +360,34 @@
       </div>
 
       <div class="profile-banner">
-        <img class="imgOlympus kingdom-hero-img" src="./assets/kingdoms/olympus.webp" alt="Kerajaan Olympus" />
-        <img class="imgAsgard kingdom-hero-img" src="./assets/kingdoms/asgard.webp" alt="Kerajaan Asgard" />
+        <img class="imgOlympus kingdom-hero-img" src="./assets/kingdoms/olympus.webp" alt="" />
+        <img class="imgTartarus kingdom-hero-img" src="./assets/kingdoms/tartarus.webp" alt="" />
       </div>
-      <div class="profile-avatar" id="profileInitial">L</div>
+      <!-- Placeholder logo: kosong, siap diisi logo kiriman Liam. -->
+      <div class="brand-logo brand-logo-lg profile-logo" aria-hidden="true"><span class="brand-logo-ring"></span></div>
       <p class="profile-sub">Ilham Maulana Nur Al Rasyid<br/>Owner &amp; CEO Olympus Forge · @xliamvr</p>
 
       <section class="glass-panel">
         <div class="menu-row">
-          <span>Kerajaan tampilan</span>
+          <span>Tema tampilan</span>
           <label class="theme-switcher">
-            <select data-theme-select aria-label="Pilih kerajaan tampilan" onchange="LiamTheme.set(this.value)">
+            <select data-theme-select aria-label="Pilih tema tampilan" onchange="LiamTheme.set(this.value)">
               <option value="olympus">Olympus</option>
-              <option value="asgard">Asgard</option>
-              <option value="light">Terang</option>
+              <option value="tartarus">Tartarus</option>
             </select>
           </label>
         </div>
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti ›</span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.0.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.1.0</span></div>
       </section>
 
       <section class="glass-panel center">
         <div class="eyebrow">DIBUAT OLEH</div>
         <b class="credit-name">Ilham Maulana Nur Al Rasyid</b>
         <p class="muted-text">Liamvscan by xliamvr · Olympus Forge<br/>github.com/xliamvr · © 2026</p>
-        <p class="muted-text small">Project ID: com.xliamvr.scan · Model 3D kerajaan prosedural buatan sendiri</p>
+        <p class="muted-text small">Project ID: com.xliamvr.scan · Model 3D kastil prosedural buatan sendiri</p>
         <a class="btn btn-glass btn-full" href="./promo.html">🎬 Lihat Halaman Promo</a>
       </section>
     </section>
@@ -394,7 +401,7 @@
       <p class="modal-sub">Data hasil scan akan otomatis tersimpan ke lokasi ini.</p>
       <div class="form-group">
         <label>Nomor Lokasi / Rak *</label>
-        <input type="text" id="locInputNomor" placeholder="Contoh: RAK-SKE-01 / GUDANG-A" />
+        <input type="text" id="locInputNomor" placeholder="Contoh: LOC-01 / GUDANG-A" />
       </div>
       <div class="form-group">
         <label>Nama Pemeriksa</label>
@@ -454,23 +461,21 @@
     </div>
   </div>
 
-  <!-- NAVIGASI LENGKUNG + ORB SCAN -->
+  <!-- NAVIGASI LENGKUNG: 4 tombol di lengkungan atas + orb Scan di bawah -->
   <nav class="arc-nav" aria-label="Navigasi utama">
     <div class="arc-panel"></div>
-    <span class="arc-label lab-home">HOME</span>
-    <span class="arc-label lab-report">REPORT</span>
-    <span class="arc-label lab-profile">PROFIL</span>
     <button id="nav-home" class="arc-btn pos-home active" onclick="LiamApp.switchView('home', this)"><i>⌂</i><span>Home</span></button>
     <button id="nav-report" class="arc-btn pos-report" onclick="LiamApp.switchView('report', this)"><i>▦</i><span>Report</span></button>
+    <button id="nav-coming" class="arc-btn pos-coming" onclick="LiamApp.switchView('coming', this)" aria-label="Buka Coming Soon"><i>✦</i><span>Coming<br/>Soon</span></button>
     <button id="nav-profile" class="arc-btn pos-profile" onclick="LiamApp.switchView('profile', this)"><i>◎</i><span>Profil</span></button>
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i>⌗</i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/theme.js?v=30"></script>
-  <script defer src="./js/db.js?v=30"></script>
-  <script defer src="./js/excel.js?v=30"></script>
-  <script defer src="./js/scanner.js?v=30"></script>
-  <script defer src="./js/kingdom3d.js?v=30"></script>
-  <script defer src="./js/app.js?v=30"></script>
+  <script defer src="./js/theme.js?v=31"></script>
+  <script defer src="./js/db.js?v=31"></script>
+  <script defer src="./js/excel.js?v=31"></script>
+  <script defer src="./js/scanner.js?v=31"></script>
+  <script defer src="./js/kingdom3d.js?v=31"></script>
+  <script defer src="./js/app.js?v=31"></script>
 </body>
 </html>
