@@ -450,3 +450,5 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.hud-logo { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 2px 8px var(--accent-glow, rgba(212,175,55,.55))); }

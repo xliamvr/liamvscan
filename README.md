@@ -108,7 +108,8 @@ js/
   kingdom3d.js        Kastil 3D prosedural melayang + peleton penjaga
   app.js              UI & logika aplikasi utama
   promo.js            Audio & motion halaman promo
-assets/icons/         Ikon PWA (192, 512, maskable)
+assets/logo.webp      Logo resmi Liam / Olympus Forge (mata-kompas emas-ungu)
+assets/icons/         Ikon PWA dari logo resmi (192, 512, maskable, apple-touch, favicon)
 assets/kingdoms/      Gambar kastil OLF (fallback 3D & banner Profil)
 ```
 
@@ -126,10 +127,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=31`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=311`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.1.0
+Project ID: `com.xliamvr.scan` · Versi 3.1.1

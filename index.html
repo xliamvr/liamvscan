@@ -18,14 +18,15 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=31" />
+  <link rel="manifest" href="./manifest.json?v=311" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=31" />
-  <link rel="stylesheet" href="./css/style.css?v=31" />
+  <link rel="stylesheet" href="./css/themes.css?v=311" />
+  <link rel="stylesheet" href="./css/style.css?v=311" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -41,10 +42,9 @@
     <main id="view-home" class="view-section active">
       <div class="topbar">
         <button class="circle-btn" aria-label="Menu lokasi" onclick="LiamApp.jumpToSection('scan', 'panelLocations')">≡</button>
-        <!-- Placeholder logo: kosong, siap diisi logo kiriman Liam.
-             Ganti isi .brand-logo dengan <img> logo saat sudah dikirim. -->
-        <div class="brand-logo" aria-hidden="true"><span class="brand-logo-ring"></span></div>
-        <button class="brand-logo brand-logo-sm" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><span class="brand-logo-ring"></span></button>
+        <!-- Logo resmi Liam / Olympus Forge: mata-kompas emas-ungu. -->
+        <div class="brand-logo" aria-hidden="true"><img src="./assets/logo.webp" alt="" /></div>
+        <button class="brand-logo brand-logo-sm" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><img src="./assets/logo.webp" alt="" /></button>
       </div>
 
       <div class="stat-strip">
@@ -344,7 +344,7 @@
         <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')">◎</button>
       </div>
       <section class="glass-panel coming-soon">
-        <div class="coming-orb" aria-hidden="true"><span class="coming-ring"></span><span class="coming-core"></span></div>
+        <div class="coming-orb" aria-hidden="true"><span class="coming-ring"></span><img class="coming-logo" src="./assets/logo.webp" alt="" /></div>
         <div class="eyebrow">LIAMVSCAN · XLIAMVR</div>
         <h2 class="coming-title">Coming Soon</h2>
         <p class="muted-text">Fitur berikutnya sedang disiapkan di Olympus Forge.<br/>Nantikan kabar selanjutnya dari Liam.</p>
@@ -363,8 +363,7 @@
         <img class="imgOlympus kingdom-hero-img" src="./assets/kingdoms/olympus.webp" alt="" />
         <img class="imgTartarus kingdom-hero-img" src="./assets/kingdoms/tartarus.webp" alt="" />
       </div>
-      <!-- Placeholder logo: kosong, siap diisi logo kiriman Liam. -->
-      <div class="brand-logo brand-logo-lg profile-logo" aria-hidden="true"><span class="brand-logo-ring"></span></div>
+      <div class="brand-logo brand-logo-lg profile-logo" aria-hidden="true"><img src="./assets/logo.webp" alt="" /></div>
       <p class="profile-sub">Ilham Maulana Nur Al Rasyid<br/>Owner &amp; CEO Olympus Forge · @xliamvr</p>
 
       <section class="glass-panel">
@@ -380,7 +379,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti ›</span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.1.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.1.1</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -471,11 +470,11 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i>⌗</i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/theme.js?v=31"></script>
-  <script defer src="./js/db.js?v=31"></script>
-  <script defer src="./js/excel.js?v=31"></script>
-  <script defer src="./js/scanner.js?v=31"></script>
-  <script defer src="./js/kingdom3d.js?v=31"></script>
-  <script defer src="./js/app.js?v=31"></script>
+  <script defer src="./js/theme.js?v=311"></script>
+  <script defer src="./js/db.js?v=311"></script>
+  <script defer src="./js/excel.js?v=311"></script>
+  <script defer src="./js/scanner.js?v=311"></script>
+  <script defer src="./js/kingdom3d.js?v=311"></script>
+  <script defer src="./js/app.js?v=311"></script>
 </body>
 </html>
