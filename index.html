@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=371" />
+  <link rel="manifest" href="./manifest.json?v=380" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=371" />
-  <link rel="stylesheet" href="./css/style.css?v=371" />
+  <link rel="stylesheet" href="./css/themes.css?v=380" />
+  <link rel="stylesheet" href="./css/style.css?v=380" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=371"></script>
+  <script defer src="./js/vendor/three.min.js?v=380"></script>
 </head>
 <body>
 
@@ -106,9 +106,20 @@
           <button class="quick-tile" onclick="LiamApp.switchView('scan')"><span class="quick-ic" data-icon="scan"></span><b>Scan Stok</b><span>Stock opname per lokasi</span></button>
           <button class="quick-tile" onclick="LiamApp.switchView('lokasi')"><span class="quick-ic" data-icon="map"></span><b>Denah Lokasi</b><span>Cari artikel di rak mana</span></button>
           <button class="quick-tile" onclick="LiamApp.jumpToSection('scan', 'panelImportMaster')"><span class="quick-ic" data-icon="import"></span><b>Import Master</b><span>Excel stok &amp; kamus</span></button>
+          <button class="quick-tile abs-home-tile" onclick="LiamApp.switchView('absensi')"><span class="quick-ic" data-icon="calendar"></span><b>Absensi</b><span id="absHomeSummary">Isi jadwal shift bulan ini</span><span id="absHomeSub" class="abs-home-sub">Ketuk untuk atur Pagi / Middle / Siang / Libur</span></button>
         </div>
       </section>
     </main>
+
+    <!-- ================= VIEW: ABSENSI ================= -->
+    <section id="view-absensi" class="view-section">
+      <div class="detail-head">
+        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')"><i data-icon="back"></i></button>
+        <div class="detail-mid"><small>Jadwal &amp; Kehadiran</small><h2>Absensi</h2></div>
+        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><i data-icon="profile"></i></button>
+      </div>
+      <div id="absensiRoot"></div>
+    </section>
 
     <!-- ================= VIEW: REPORT ================= -->
     <section id="view-report" class="view-section">
@@ -453,7 +464,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti <i data-icon="chevron" data-icon-class="ic-sm"></i></span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.7.1</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.8.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -544,17 +555,18 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i data-icon="scan"></i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/icons.js?v=371"></script>
-  <script defer src="./js/theme.js?v=371"></script>
-  <script defer src="./js/db.js?v=371"></script>
-  <script defer src="./js/excel.js?v=371"></script>
-  <script defer src="./js/scanner.js?v=371"></script>
-  <script defer src="./js/kingdom3d.js?v=371"></script>
-  <script defer src="./js/lokasi.js?v=371"></script>
-  <script defer src="./js/report-sales.js?v=371"></script>
-  <script defer src="./js/report-mtd-ytd.js?v=371"></script>
-  <script defer src="./js/xlsx-writer.js?v=371"></script>
-  <script defer src="./js/report-broken.js?v=371"></script>
-  <script defer src="./js/app.js?v=371"></script>
+  <script defer src="./js/icons.js?v=380"></script>
+  <script defer src="./js/theme.js?v=380"></script>
+  <script defer src="./js/db.js?v=380"></script>
+  <script defer src="./js/excel.js?v=380"></script>
+  <script defer src="./js/scanner.js?v=380"></script>
+  <script defer src="./js/kingdom3d.js?v=380"></script>
+  <script defer src="./js/lokasi.js?v=380"></script>
+  <script defer src="./js/report-sales.js?v=380"></script>
+  <script defer src="./js/report-mtd-ytd.js?v=380"></script>
+  <script defer src="./js/xlsx-writer.js?v=380"></script>
+  <script defer src="./js/report-broken.js?v=380"></script>
+  <script defer src="./js/absensi.js?v=380"></script>
+  <script defer src="./js/app.js?v=380"></script>
 </body>
 </html>

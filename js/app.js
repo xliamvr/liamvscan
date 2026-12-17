@@ -119,6 +119,7 @@ const LiamApp = {
       if (camBtn) { camBtn.innerHTML = LiamIcons.icon('play') + ' Mulai Scan'; camBtn.className = 'btn btn-accent'; }
     }
     if (viewName === 'report') this.closeReportMenu(true);
+    if (viewName === 'absensi' && window.LiamAbsensi) LiamAbsensi.render();
     this.currentView = viewName;
     document.querySelectorAll('.view-section').forEach((v) => v.classList.remove('active'));
     document.querySelectorAll('.arc-btn, .orb-btn').forEach((b) => b.classList.remove('active'));
@@ -170,6 +171,7 @@ const LiamApp = {
     this.renderLocationsList();
     this.renderKamusList();
     if (window.LiamLokasi) LiamLokasi.render();
+    if (window.LiamAbsensi) LiamAbsensi.renderHome();
   },
 
   // ==========================================================================

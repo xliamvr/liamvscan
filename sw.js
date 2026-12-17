@@ -1,6 +1,6 @@
 // Liamvscan Service Worker — network-first untuk file sendiri,
 // fallback cache saat offline. Naikkan versi cache setiap rilis.
-const CACHE_NAME = 'liamvscan-v3.7.1';
+const CACHE_NAME = 'liamvscan-v3.8.0';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const ASSETS = [
   './js/report-mtd-ytd.js',
   './js/xlsx-writer.js',
   './js/report-broken.js',
+  './js/absensi.js',
   './js/app.js',
   './js/promo.js',
   './manifest.json',

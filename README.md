@@ -63,6 +63,17 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   abu, IL kuning), page setup A4 fit 1 halaman lebar, page break antar
   kategori, dan footer periode + nomor halaman benar-benar tertulis di
   file — SheetJS Community Edition mengabaikan semuanya saat menulis.
+- **Absensi** (kartu di Home, ringkasan shift hari ini + besok di Home) —
+  kalender shift Pagi/Middle/Siang/Libur yang bisa diisi manual per tanggal
+  (jam per shift bisa diatur), tombol Masuk/Pulang mencatat jam asli +
+  koreksi, rekap bulan + export Excel + salin ringkasan. Upload Excel
+  jadwal toko (.xls/.xlsx/.csv) dibaca heuristik (roster nama x tanggal
+  1-31, kolom Tanggal + Shift, sel tanggal Excel asli; kode P/M/S/L dan
+  jam "08.00-16.00") dengan pratijau wajib sebelum diterapkan; sel tak
+  dikenali ditampilkan apa adanya, tidak ditebak. Upload gambar jadwal
+  hanya acuan visual selama panel terbuka (OCR menyusul setelah contoh
+  asli). Data di kunci localStorage terpisah `liamvscan_absensi_v1`.
+  Push notifikasi pengingat belum aktif; jam pengingat baru tersimpan lokal.
 - **Scan** (orb menyala di tengah menu lengkung) — scanner barcode kamera
   (html5-qrcode, mode Auto/Single, senter, bunyi + getar), input manual,
   kartu hasil scan, kartu metrik lokasi, cari/filter artikel, sesi
@@ -160,6 +171,7 @@ js/
   report-sales.js     Parser + logika Laporan Merchandise Sales (Tabel 1 & best seller)
   report-mtd-ytd.js   Parser + logika Analisa MTD YTD (Brand + Kategori BPA)
   report-broken.js    Parser + logika Broken Size SSFE (blok kategori + export)
+  absensi.js          Jadwal shift, masuk/pulang, rekap + parser Excel jadwal
   xlsx-writer.js      Penulis .xlsx OOXML kecil (styling + print setup export)
   app.js              UI & logika aplikasi utama
   promo.js            Audio & motion halaman promo
@@ -183,10 +195,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=371`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=380`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.7.1
+Project ID: `com.xliamvr.scan` · Versi 3.8.0

@@ -1001,3 +1001,68 @@ html[data-theme="tartarus"] .theme-toggle { color: var(--accent-bright); }
 /* Broken Size: tabel 11 kolom scroll-x di dalam kartu, IL kuning kosong */
 .bs-table { min-width: 760px; }
 .bs-table td.bs-il { background: #fff3a6; }
+
+/* ---------- Absensi (v3.8) ---------- */
+.abs-home-tile { grid-column: 1 / -1; }
+.abs-home-sub { font-style: italic; margin-top: 3px; }
+.abs-hero-shift { font-family: "Sora", sans-serif; font-size: 25px; font-weight: 800; margin: 5px 0 3px; }
+.abs-quote { font-size: 12.5px; font-style: italic; color: var(--accent-soft); line-height: 1.55; margin: 9px 0 4px; }
+.abs-clock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.abs-clock-row .btn { justify-content: center; }
+.abs-att-edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 11px; }
+.abs-att-edit label { font-size: 11px; color: var(--text-muted); font-weight: 700; display: grid; gap: 4px; }
+.abs-att-edit input[type="time"] {
+  font: inherit; font-size: 14px; color: var(--text-main);
+  background: var(--glass-card); border: 1px solid var(--glass-border);
+  border-radius: 11px; padding: 8px 10px; min-height: 40px;
+}
+.btn-sm { padding: 9px 13px; font-size: 12.5px; }
+.abs-cal-head { margin-bottom: 8px; }
+.abs-cal-title { margin: 0; text-align: center; }
+.abs-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.abs-cal-days span { text-align: center; font-size: 10.5px; font-weight: 800; color: var(--text-muted); padding: 3px 0; }
+.abs-day {
+  font: inherit; cursor: pointer; color: var(--text-main);
+  background: var(--glass-card); border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 7px 1px 6px; min-height: 52px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.abs-day b { font-size: 14px; }
+.abs-day small { font-size: 9px; font-weight: 800; letter-spacing: .2px; }
+.abs-day.empty { background: transparent; border-color: transparent; cursor: default; }
+.abs-day.today { outline: 2px solid var(--accent); outline-offset: -2px; }
+.abs-day.selected { box-shadow: 0 0 0 2px var(--accent-2) inset; }
+.abs-day.shift-pagi, .abs-recap-cell.shift-pagi, .abs-preview-item.shift-pagi { background: rgba(217,164,65,.22); }
+.abs-day.shift-middle, .abs-recap-cell.shift-middle, .abs-preview-item.shift-middle { background: rgba(46,160,140,.20); }
+.abs-day.shift-siang, .abs-recap-cell.shift-siang, .abs-preview-item.shift-siang { background: rgba(120,90,200,.24); }
+.abs-day.shift-libur, .abs-recap-cell.shift-libur, .abs-preview-item.shift-libur { background: rgba(140,140,150,.18); }
+.abs-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.abs-dot.shift-pagi { background: #d9a441; } .abs-dot.shift-middle { background: #2ea08c; }
+.abs-dot.shift-siang { background: #785ac8; } .abs-dot.shift-libur { background: #8c8c96; }
+.abs-legend { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 11px; font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+.abs-editor { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--glass-border); }
+.abs-shift-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.abs-recap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+.abs-recap-cell { border: 1px solid var(--glass-border); border-radius: 15px; padding: 11px 4px; text-align: center; }
+.abs-recap-cell b { display: block; font-size: 21px; }
+.abs-recap-cell span { font-size: 10.5px; font-weight: 800; color: var(--text-muted); }
+.abs-file-btn { display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-sizing: border-box; }
+.abs-preview { margin-top: 13px; border: 1px solid var(--glass-border-glow); border-radius: 16px; padding: 13px; background: var(--accent-soft-bg); }
+.abs-preview-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.abs-preview-item { font-size: 11px; font-weight: 800; border: 1px solid var(--glass-border); border-radius: 99px; padding: 5px 9px; }
+.abs-unknown { color: var(--danger-strong); }
+.abs-name-pick { display: grid; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-top: 9px; }
+.abs-name-pick select { font: inherit; font-size: 14px; color: var(--text-main); background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 11px; padding: 10px; }
+.abs-schedule-img { width: 100%; border-radius: 16px; margin-top: 13px; border: 1px solid var(--glass-border); }
+.abs-set-name { min-width: 52px; padding-bottom: 11px; }
+.abs-day.shift-cuti, .abs-recap-cell.shift-cuti, .abs-preview-item.shift-cuti { background: rgba(220,120,160,.22); }
+.abs-day.shift-rpl, .abs-recap-cell.shift-rpl, .abs-preview-item.shift-rpl { background: rgba(90,170,220,.22); }
+.abs-day.shift-ovt, .abs-recap-cell.shift-ovt, .abs-preview-item.shift-ovt { background: rgba(220,80,60,.24); }
+.abs-day.holiday b { color: #d64545; }
+.abs-hol-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #d64545; margin-left: 3px; vertical-align: 2px; }
+.abs-dot-hol { background: #d64545; }
+.abs-holidays { margin-top: 10px; font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.abs-holidays p { margin: 2px 0; }
+.abs-holidays b { color: #d64545; }
+.abs-preview-month { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--glass-border); }
+.abs-recap-grid { grid-template-columns: repeat(4, 1fr); }
