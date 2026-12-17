@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=331" />
+  <link rel="manifest" href="./manifest.json?v=340" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=331" />
-  <link rel="stylesheet" href="./css/style.css?v=331" />
+  <link rel="stylesheet" href="./css/themes.css?v=340" />
+  <link rel="stylesheet" href="./css/style.css?v=340" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=331"></script>
+  <script defer src="./js/vendor/three.min.js?v=340"></script>
 </head>
 <body>
 
@@ -41,16 +41,16 @@
     <!-- ================= VIEW: HOME ================= -->
     <main id="view-home" class="view-section active">
       <div class="topbar">
-        <button class="circle-btn" aria-label="Menu lokasi" onclick="LiamApp.jumpToSection('scan', 'panelLocations')">≡</button>
+        <button class="circle-btn" aria-label="Menu lokasi" onclick="LiamApp.jumpToSection('scan', 'panelLocations')"><i data-icon="menu"></i></button>
         <!-- Logo resmi Liam / Olympus Forge: mata-kompas emas-ungu. -->
         <div class="brand-logo" aria-hidden="true"><img src="./assets/logo.webp" alt="" /></div>
         <button class="brand-logo brand-logo-sm" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><img src="./assets/logo.webp" alt="" /></button>
       </div>
 
       <div class="stat-strip">
-        <div class="stat-chip"><b><i>▦</i><span id="statMasterHome">0</span></b><span>Artikel master</span></div>
-        <div class="stat-chip"><b><i>◉</i><span id="statCountedHome">0 / 0</span></b><span>Terhitung / sistem</span></div>
-        <div class="stat-chip"><b><i>⌗</i><span id="statKamusHome">0</span></b><span>Kamus barcode</span></div>
+        <div class="stat-chip"><b><i data-icon="boxes"></i><span id="statMasterHome">0</span></b><span>Artikel master</span></div>
+        <div class="stat-chip"><b><i data-icon="target"></i><span id="statCountedHome">0 / 0</span></b><span>Terhitung / sistem</span></div>
+        <div class="stat-chip"><b><i data-icon="barcode"></i><span id="statKamusHome">0</span></b><span>Kamus barcode</span></div>
       </div>
 
       <div class="home-title">
@@ -58,9 +58,8 @@
         <p>OLYMPUS FORGE · XLIAMVR</p>
       </div>
 
-      <div class="kingdom-switch" role="group" aria-label="Pilih tema tampilan">
-        <button class="sw-btn" data-kingdom-btn="olympus" onclick="LiamTheme.set('olympus')">Olympus</button>
-        <button class="sw-btn" data-kingdom-btn="tartarus" onclick="LiamTheme.set('tartarus')">Tartarus</button>
+      <div class="kingdom-switch">
+        <button class="theme-toggle" type="button" data-theme-toggle onclick="LiamTheme.toggle()"></button>
       </div>
 
       <section class="kingdom-hero" aria-label="Model 3D kerajaan, geser untuk memutar">
@@ -75,16 +74,16 @@
         <div class="row-between">
           <div>
             <div class="greeting-small" id="heroGreetingTime">Selamat pagi,</div>
-            <div class="greeting-name" id="heroOperatorName">Liam <span class="hero-star">✦</span></div>
+            <div class="greeting-name" id="heroOperatorName">Liam <span class="hero-star" data-icon="star"></span></div>
           </div>
-          <span class="pill-live">● SIAP KERJA</span>
+          <span class="pill-live"><i class="live-dot"></i>SIAP KERJA</span>
         </div>
         <p class="muted-text">Orb menyala di tengah untuk mulai scan, Report untuk laporan toko. Semua angka di sini dari data scan aslimu.</p>
         <div class="home-progress">
           <div>
             <div class="metric-label">Terhitung sesi aktif</div>
             <div class="metric-big-num" id="heroTotalPcs">0 Pcs</div>
-            <div class="metric-sub-pill"><strong id="heroMatchRate">↑ 0.0%</strong><span id="heroSubStats">Total semua lokasi: 0</span></div>
+            <div class="metric-sub-pill"><strong id="heroMatchRate">0.0%</strong><span id="heroSubStats">Total semua lokasi: 0</span></div>
           </div>
           <svg class="wave-svg" viewBox="0 0 180 70" aria-hidden="true">
             <defs>
@@ -103,10 +102,10 @@
           </svg>
         </div>
         <div class="quick-grid">
-          <button class="quick-tile" onclick="LiamApp.switchView('report')"><span class="quick-ic">▦</span><b>Report</b><span>Laporan &amp; Excel hasil</span></button>
-          <button class="quick-tile" onclick="LiamApp.switchView('scan')"><span class="quick-ic">⌗</span><b>Scan Stok</b><span>Stock opname per lokasi</span></button>
-          <button class="quick-tile" onclick="LiamApp.switchView('lokasi')"><span class="quick-ic">📍</span><b>Denah Lokasi</b><span>Cari artikel di rak mana</span></button>
-          <button class="quick-tile" onclick="LiamApp.jumpToSection('scan', 'panelImportMaster')"><span class="quick-ic">⇪</span><b>Import Master</b><span>Excel stok &amp; kamus</span></button>
+          <button class="quick-tile" onclick="LiamApp.switchView('report')"><span class="quick-ic" data-icon="report"></span><b>Report</b><span>Laporan &amp; Excel hasil</span></button>
+          <button class="quick-tile" onclick="LiamApp.switchView('scan')"><span class="quick-ic" data-icon="scan"></span><b>Scan Stok</b><span>Stock opname per lokasi</span></button>
+          <button class="quick-tile" onclick="LiamApp.switchView('lokasi')"><span class="quick-ic" data-icon="map"></span><b>Denah Lokasi</b><span>Cari artikel di rak mana</span></button>
+          <button class="quick-tile" onclick="LiamApp.jumpToSection('scan', 'panelImportMaster')"><span class="quick-ic" data-icon="import"></span><b>Import Master</b><span>Excel stok &amp; kamus</span></button>
         </div>
       </section>
     </main>
@@ -114,9 +113,9 @@
     <!-- ================= VIEW: REPORT ================= -->
     <section id="view-report" class="view-section">
       <div class="detail-head">
-        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')">‹</button>
+        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')"><i data-icon="back"></i></button>
         <div class="detail-mid"><small>Overview</small><h2>Laporan Tokoku</h2></div>
-        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')">◎</button>
+        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><i data-icon="profile"></i></button>
       </div>
 
       <section class="kingdom-hero short">
@@ -136,12 +135,12 @@
 
       <div class="metrics-grid">
         <div class="metric-card">
-          <div class="metric-lab"><span>Artikel Klop</span><span class="metric-arrow">↗</span></div>
+          <div class="metric-lab"><span>Artikel Klop</span><span class="metric-arrow" data-icon="trend"></span></div>
           <div class="gauge" id="reportGauge"><div class="gauge-hole"><b id="reportGaugePct">0%</b><span>KLOP</span></div></div>
           <p class="metric-note center" id="reportGaugeNote">Belum ada artikel master</p>
         </div>
         <div class="metric-card">
-          <div class="metric-lab"><span>Total Terhitung</span><span class="metric-arrow">↗</span></div>
+          <div class="metric-lab"><span>Total Terhitung</span><span class="metric-arrow" data-icon="trend"></span></div>
           <div class="metric-val" id="reportSparkVal">0</div>
           <span class="pill-live" id="reportSparkPill">0 lokasi</span>
           <svg class="spark" viewBox="0 0 140 52" preserveAspectRatio="none" aria-hidden="true">
@@ -152,7 +151,7 @@
       </div>
 
       <section class="glass-panel" id="panelReportSales">
-        <h3 class="panel-title">📊 Sales YKN</h3>
+        <h3 class="panel-title"><i data-icon="chart"></i> Sales YKN</h3>
         <p class="muted-text">Upload dua file laporan merchandise sales (.xls/.xlsx/.csv). <b>File 1</b> periode 10 harian untuk Tabel 1 sales per brand, <b>File 2</b> periode bulan berjalan untuk Tabel 2 best seller per brand. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
         <div class="rs-slot">
           <b>File 1 — Periode 10 Harian</b>
@@ -166,14 +165,14 @@
           <input type="file" id="rsFile2" accept=".xls,.xlsx,.csv" onchange="LiamReportSales.onFileChange(2, event)" />
           <div class="rs-status" id="rsStatus2">Belum ada file dipilih.</div>
         </div>
-        <button class="btn btn-accent btn-full" id="rsProcessBtn" onclick="LiamReportSales.process()">⚙️ Proses Laporan</button>
+        <button class="btn btn-accent btn-full" id="rsProcessBtn" onclick="LiamReportSales.process()"><i data-icon="gear"></i> Proses Laporan</button>
         <div id="rsResult" hidden></div>
       </section>
 
       <section class="glass-panel">
         <h3 class="panel-title">Export Audit Stock Opname</h3>
-        <button class="btn btn-accent btn-full" onclick="LiamExcel.exportAuditExcel()">⇩ Export Excel Hasil Audit Stok</button>
-        <button class="btn btn-glass btn-full" onclick="LiamExcel.exportCsvIcc('ALL')">📄 Export CSV ICC Semua Lokasi</button>
+        <button class="btn btn-accent btn-full" onclick="LiamExcel.exportAuditExcel()"><i data-icon="download"></i> Export Excel Hasil Audit Stok</button>
+        <button class="btn btn-glass btn-full" onclick="LiamExcel.exportCsvIcc('ALL')"><i data-icon="file"></i> Export CSV ICC Semua Lokasi</button>
       </section>
 
       <section class="glass-panel">
@@ -206,7 +205,7 @@
             </div>
           </div>
         </div>
-        <h3 class="panel-title" style="margin-top:14px;">📍 Ringkasan Hasil Per-Lokasi</h3>
+        <h3 class="panel-title" style="margin-top:14px;"><i data-icon="map"></i> Ringkasan Hasil Per-Lokasi</h3>
         <div id="analyticsLocSummary"></div>
       </section>
     </section>
@@ -214,9 +213,9 @@
     <!-- ================= VIEW: SCAN ================= -->
     <section id="view-scan" class="view-section">
       <div class="detail-head">
-        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')">‹</button>
+        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')"><i data-icon="back"></i></button>
         <div class="detail-mid"><small>Optical Scanner</small><h2>Scan Stok</h2></div>
-        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')">◎</button>
+        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><i data-icon="profile"></i></button>
       </div>
 
       <section class="glass-panel" style="padding:12px;">
@@ -230,9 +229,9 @@
         </div>
 
         <div class="cam-controls">
-          <button id="btnToggleCam" class="btn btn-accent" onclick="LiamApp.toggleCamera()">▶ Mulai Scan</button>
-          <button id="btnTorch" class="btn btn-glass" onclick="LiamApp.toggleFlash()">🔦 Flash</button>
-          <button id="btnScanMode" class="btn btn-glass" onclick="LiamApp.toggleMode()">⚡ Auto</button>
+          <button id="btnToggleCam" class="btn btn-accent" onclick="LiamApp.toggleCamera()"><i data-icon="play"></i> Mulai Scan</button>
+          <button id="btnTorch" class="btn btn-glass" onclick="LiamApp.toggleFlash()"><i data-icon="torch"></i> Flash</button>
+          <button id="btnScanMode" class="btn btn-glass" onclick="LiamApp.toggleMode()"><i data-icon="bolt"></i> Auto</button>
         </div>
 
         <div id="lastScanCard" class="last-scan-card">
@@ -247,13 +246,13 @@
               Sistem: <strong id="lsSysQty">0</strong> • Selisih All: <strong class="ls-diff" id="lsDiffQty">0</strong>
             </div>
             <div class="qty-stepper">
-              <button class="step-btn" onclick="LiamApp.adjustActiveQty(-1)">−</button>
+              <button class="step-btn" onclick="LiamApp.adjustActiveQty(-1)" aria-label="Kurangi jumlah"><i data-icon="minus"></i></button>
               <span id="lsScanQty" class="qty-tap-pill" onclick="LiamApp.promptCustomQty()">0</span>
-              <button class="step-btn" onclick="LiamApp.adjustActiveQty(1)">+</button>
+              <button class="step-btn" onclick="LiamApp.adjustActiveQty(1)" aria-label="Tambah jumlah"><i data-icon="plus"></i></button>
             </div>
           </div>
           <button id="btnPairUnknown" class="btn btn-warning btn-full" style="display:none;" onclick="LiamApp.openPairModal()">
-            🔗 Samakan / Tautkan ke Artikel Excel
+            <i data-icon="link"></i> Samakan / Tautkan ke Artikel Excel
           </button>
         </div>
 
@@ -265,12 +264,12 @@
 
       <div class="metrics-grid">
         <div class="metric-card">
-          <div class="metric-lab"><span>Di Lokasi Ini</span><span class="metric-arrow">↗</span></div>
+          <div class="metric-lab"><span>Di Lokasi Ini</span><span class="metric-arrow" data-icon="trend"></span></div>
           <div class="gauge" id="scanGauge"><div class="gauge-hole"><b id="scanGaugeVal">0</b><span>PCS</span></div></div>
           <p class="metric-note center" id="scanGaugeNote">Belum ada lokasi aktif</p>
         </div>
         <div class="metric-card">
-          <div class="metric-lab"><span>Total Semua Lokasi</span><span class="metric-arrow">↗</span></div>
+          <div class="metric-lab"><span>Total Semua Lokasi</span><span class="metric-arrow" data-icon="trend"></span></div>
           <div class="metric-val" id="scanSparkVal">0 / 0</div>
           <span class="pill-live" id="scanSparkPill">0% terhitung</span>
           <svg class="spark" viewBox="0 0 140 52" preserveAspectRatio="none" aria-hidden="true">
@@ -280,19 +279,19 @@
         </div>
       </div>
 
-      <input type="text" id="searchBox" placeholder="🔍 Cari kode artikel / nama sepatu / size..." oninput="LiamApp.renderArticleList()" />
+      <input type="text" id="searchBox" placeholder="Cari kode artikel / nama sepatu / size..." oninput="LiamApp.renderArticleList()" />
       <div class="filter-row">
         <button class="pill active" onclick="LiamApp.setFilter('ALL', this)">Semua</button>
-        <button class="pill" onclick="LiamApp.setFilter('ADA', this)">✅ Ada di Lokasi</button>
-        <button class="pill" onclick="LiamApp.setFilter('KOSONG', this)">❌ Belum Scan (0)</button>
-        <button class="pill" onclick="LiamApp.setFilter('SELISIH', this)">⚠️ Selisih</button>
+        <button class="pill" onclick="LiamApp.setFilter('ADA', this)"><i data-icon="check"></i> Ada di Lokasi</button>
+        <button class="pill" onclick="LiamApp.setFilter('KOSONG', this)"><i data-icon="x"></i> Belum Scan (0)</button>
+        <button class="pill" onclick="LiamApp.setFilter('SELISIH', this)"><i data-icon="warn"></i> Selisih</button>
       </div>
       <div id="articleList"></div>
 
       <section id="panelLocations" class="glass-panel">
-        <h3 class="panel-title">📍 Sesi Penyimpanan Per-Lokasi</h3>
+        <h3 class="panel-title"><i data-icon="map"></i> Sesi Penyimpanan Per-Lokasi</h3>
         <p class="muted-text">Setiap rak atau area gudang disimpan terpisah lengkap dengan <b>Nomor Lokasi</b>, <b>Pemeriksa</b>, <b>No Document</b>, dan <b>Tanggal</b>. Ketuk lokasi untuk menjadikannya aktif.</p>
-        <button class="btn btn-accent btn-full" onclick="LiamApp.openNewLocationModal(false)">➕ Buat Sesi Lokasi Baru</button>
+        <button class="btn btn-accent btn-full" onclick="LiamApp.openNewLocationModal(false)"><i data-icon="plus"></i> Buat Sesi Lokasi Baru</button>
         <div id="locationsList" style="margin-top:10px;"></div>
       </section>
 
@@ -316,10 +315,10 @@
 
       <section class="glass-panel">
         <h3 class="panel-title">3. Export Hasil Scan</h3>
-        <button class="btn btn-accent btn-full" onclick="LiamExcel.exportCsvIcc('ALL')">📄 Download CSV ICC (Gabungan Semua Lokasi)</button>
-        <button class="btn btn-gold btn-full" onclick="LiamExcel.exportCsvIcc('ACTIVE')">📍 Download CSV ICC (Lokasi Aktif Saja)</button>
-        <button class="btn btn-glass btn-full" onclick="LiamExcel.exportAuditExcel()">📊 Download Laporan Audit &amp; Rincian Lokasi (.xlsx)</button>
-        <button class="btn btn-glass btn-full" onclick="LiamExcel.exportKamusExcel()">🗂️ Backup Kamus Barcode Terbaru (.xlsx)</button>
+        <button class="btn btn-accent btn-full" onclick="LiamExcel.exportCsvIcc('ALL')"><i data-icon="file"></i> Download CSV ICC (Gabungan Semua Lokasi)</button>
+        <button class="btn btn-gold btn-full" onclick="LiamExcel.exportCsvIcc('ACTIVE')"><i data-icon="map"></i> Download CSV ICC (Lokasi Aktif Saja)</button>
+        <button class="btn btn-glass btn-full" onclick="LiamExcel.exportAuditExcel()"><i data-icon="chart"></i> Download Laporan Audit &amp; Rincian Lokasi (.xlsx)</button>
+        <button class="btn btn-glass btn-full" onclick="LiamExcel.exportKamusExcel()"><i data-icon="archive"></i> Backup Kamus Barcode Terbaru (.xlsx)</button>
       </section>
 
       <section id="panelKamus" class="glass-panel">
@@ -330,21 +329,21 @@
 
       <section class="glass-panel">
         <h3 class="panel-title">5. Reset Data Scan</h3>
-        <button class="btn btn-warning btn-full" onclick="LiamApp.resetScans()">🔄 Reset Scan Lokasi Aktif Saja</button>
-        <button class="btn btn-danger btn-full" onclick="LiamApp.resetAll()">🗑️ Hapus Semua Database</button>
+        <button class="btn btn-warning btn-full" onclick="LiamApp.resetScans()"><i data-icon="refresh"></i> Reset Scan Lokasi Aktif Saja</button>
+        <button class="btn btn-danger btn-full" onclick="LiamApp.resetAll()"><i data-icon="trash"></i> Hapus Semua Database</button>
       </section>
     </section>
 
     <!-- ================= VIEW: LOKASI (DENAH + CARI ARTIKEL) ================= -->
     <section id="view-lokasi" class="view-section">
       <div class="detail-head">
-        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')">‹</button>
+        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')"><i data-icon="back"></i></button>
         <div class="detail-mid"><small>Denah Toko</small><h2>Lokasi Artikel</h2></div>
-        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')">◎</button>
+        <button class="circle-btn" aria-label="Buka profil" onclick="LiamApp.switchView('profile')"><i data-icon="profile"></i></button>
       </div>
 
       <section class="glass-panel loc-search-panel">
-        <h3 class="panel-title">🔍 Cari Artikel, Lihat Posisinya</h3>
+        <h3 class="panel-title"><i data-icon="search"></i> Cari Artikel, Lihat Posisinya</h3>
         <p class="muted-text">Ketik nama artikel, kode artikel, atau nomor barcode. Ketuk hasilnya — posisi artikel ditandai <b>titik merah</b> di denah bawah.</p>
         <input type="search" id="locSearchInput" placeholder="Cari nama / kode / barcode artikel..." autocomplete="off"
                oninput="LiamLokasi.onSearchInput()" />
@@ -354,21 +353,21 @@
 
       <section class="glass-panel" id="locDenahPanel">
         <div class="row-between">
-          <h3 class="panel-title" style="margin-bottom:0;">🗺️ Denah Lokasi</h3>
-          <button class="btn btn-glass loc-add-btn" onclick="LiamApp.openNewLocationModal(false)">➕ Lokasi</button>
+          <h3 class="panel-title" style="margin-bottom:0;"><i data-icon="map"></i> Denah Lokasi</h3>
+          <button class="btn btn-glass loc-add-btn" onclick="LiamApp.openNewLocationModal(false)"><i data-icon="plus"></i> Lokasi</button>
         </div>
         <p class="muted-text">Blok-blok rak dari daftar lokasimu, dilihat dari atas. Ketuk blok untuk melihat isi dan menjadikannya lokasi aktif scan.</p>
         <div class="denah-frame">
-          <div class="denah-entrance">🚪 PINTU MASUK</div>
+          <div class="denah-entrance"><i data-icon="door"></i> PINTU MASUK</div>
           <div id="locDenahGrid" class="denah-grid"></div>
           <div id="locDenahEmpty" class="denah-empty" hidden>
             <p><b>Belum ada lokasi.</b></p>
             <p class="muted-text">Buat lokasi pertama (mis. RAK-SKE-01) agar denah terbentuk dan hasil scan punya tempat.</p>
-            <button class="btn btn-accent" onclick="LiamApp.openNewLocationModal(false)">➕ Buat Lokasi Pertama</button>
+            <button class="btn btn-accent" onclick="LiamApp.openNewLocationModal(false)"><i data-icon="plus"></i> Buat Lokasi Pertama</button>
           </div>
           <div class="denah-legend">
             <span><i class="legend-dot-red"></i> posisi artikel terpilih</span>
-            <span>● lokasi aktif scan</span>
+            <span><i class="legend-dot-active"></i> lokasi aktif scan</span>
           </div>
         </div>
         <div id="locDetail" class="loc-detail" hidden></div>
@@ -378,9 +377,9 @@
     <!-- ================= VIEW: PROFIL ================= -->
     <section id="view-profile" class="view-section">
       <div class="detail-head">
-        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')">‹</button>
+        <button class="circle-btn" aria-label="Kembali ke Home" onclick="LiamApp.switchView('home')"><i data-icon="back"></i></button>
         <div class="detail-mid"><small>Profilku</small><h2 id="profileOperatorName">Liam</h2></div>
-        <button class="circle-btn" aria-label="Buka Report" onclick="LiamApp.switchView('report')">▦</button>
+        <button class="circle-btn" aria-label="Buka Report" onclick="LiamApp.switchView('report')"><i data-icon="report"></i></button>
       </div>
 
       <div class="profile-banner">
@@ -393,17 +392,12 @@
       <section class="glass-panel">
         <div class="menu-row">
           <span>Tema tampilan</span>
-          <label class="theme-switcher">
-            <select data-theme-select aria-label="Pilih tema tampilan" onchange="LiamTheme.set(this.value)">
-              <option value="olympus">Olympus</option>
-              <option value="tartarus">Tartarus</option>
-            </select>
-          </label>
+          <button class="theme-toggle" type="button" data-theme-toggle onclick="LiamTheme.toggle()"></button>
         </div>
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
-        <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti ›</span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.3.1</span></div>
+        <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti <i data-icon="chevron" data-icon-class="ic-sm"></i></span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.4.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -411,7 +405,7 @@
         <b class="credit-name">Ilham Maulana Nur Al Rasyid</b>
         <p class="muted-text">Liamvscan by xliamvr · Olympus Forge<br/>github.com/xliamvr · © 2026</p>
         <p class="muted-text small">Project ID: com.xliamvr.scan · Model 3D kastil prosedural buatan sendiri</p>
-        <a class="btn btn-glass btn-full" href="./promo.html">🎬 Lihat Halaman Promo</a>
+        <a class="btn btn-glass btn-full" href="./promo.html"><i data-icon="film"></i> Lihat Halaman Promo</a>
       </section>
     </section>
 
@@ -420,7 +414,7 @@
   <!-- MODAL 1: FORM LOKASI BARU -->
   <div id="locationModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3 class="modal-title">📍 Mulai Sesi Lokasi Baru</h3>
+      <h3 class="modal-title"><i data-icon="map"></i> Mulai Sesi Lokasi Baru</h3>
       <p class="modal-sub">Data hasil scan akan otomatis tersimpan ke lokasi ini.</p>
       <div class="form-group">
         <label>Nomor Lokasi / Rak *</label>
@@ -438,7 +432,7 @@
         <label>Tanggal Pemeriksaan</label>
         <input type="date" id="locInputTanggal" />
       </div>
-      <button class="btn btn-accent btn-full" onclick="LiamApp.saveNewLocation()">✅ Simpan &amp; Mulai Scan</button>
+      <button class="btn btn-accent btn-full" onclick="LiamApp.saveNewLocation()"><i data-icon="check"></i> Simpan &amp; Mulai Scan</button>
       <button id="btnCancelLocModal" class="btn btn-glass btn-full" onclick="LiamApp.closeModal('locationModal')">Batal</button>
     </div>
   </div>
@@ -446,7 +440,7 @@
   <!-- MODAL 2: SAMAKAN BARCODE -->
   <div id="pairModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3 class="modal-title">🔗 Samakan Barcode ke Artikel</h3>
+      <h3 class="modal-title"><i data-icon="link"></i> Samakan Barcode ke Artikel</h3>
       <label class="form-label">Nomor Barcode Fisik</label>
       <input type="text" id="pairBarcodeVal" readonly style="margin-bottom:8px; font-weight:700;" />
       <label class="form-label">Cari Artikel yang Sudah Ada di Master</label>
@@ -476,7 +470,7 @@
         </div>
       </div>
       <button class="btn btn-warning btn-full" style="margin-bottom:12px;" onclick="LiamApp.pairFromDetail()">
-        📷 Tambah Barcode Baru untuk Artikel Ini
+        <i data-icon="camera"></i> Tambah Barcode Baru untuk Artikel Ini
       </button>
       <h4 class="detail-matrix-title">Stok Ukuran Lain (Cross-Size Matrix):</h4>
       <div id="detailMatrix"></div>
@@ -487,20 +481,21 @@
   <!-- NAVIGASI LENGKUNG: 4 tombol di lengkungan atas + orb Scan di bawah -->
   <nav class="arc-nav" aria-label="Navigasi utama">
     <div class="arc-panel"></div>
-    <button id="nav-home" class="arc-btn pos-home active" onclick="LiamApp.switchView('home', this)"><i>⌂</i><span>Home</span></button>
-    <button id="nav-report" class="arc-btn pos-report" onclick="LiamApp.switchView('report', this)"><i>▦</i><span>Report</span></button>
-    <button id="nav-lokasi" class="arc-btn pos-lokasi" onclick="LiamApp.switchView('lokasi', this)" aria-label="Buka Lokasi dan denah"><i>📍</i><span>Lokasi</span></button>
-    <button id="nav-profile" class="arc-btn pos-profile" onclick="LiamApp.switchView('profile', this)"><i>◎</i><span>Profil</span></button>
-    <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i>⌗</i><span>SCAN</span></button>
+    <button id="nav-home" class="arc-btn pos-home active" onclick="LiamApp.switchView('home', this)"><i data-icon="home"></i><span>Home</span></button>
+    <button id="nav-report" class="arc-btn pos-report" onclick="LiamApp.switchView('report', this)"><i data-icon="report"></i><span>Report</span></button>
+    <button id="nav-lokasi" class="arc-btn pos-lokasi" onclick="LiamApp.switchView('lokasi', this)" aria-label="Buka Lokasi dan denah"><i data-icon="map"></i><span>Lokasi</span></button>
+    <button id="nav-profile" class="arc-btn pos-profile" onclick="LiamApp.switchView('profile', this)"><i data-icon="profile"></i><span>Profil</span></button>
+    <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i data-icon="scan"></i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/theme.js?v=331"></script>
-  <script defer src="./js/db.js?v=331"></script>
-  <script defer src="./js/excel.js?v=331"></script>
-  <script defer src="./js/scanner.js?v=331"></script>
-  <script defer src="./js/kingdom3d.js?v=331"></script>
-  <script defer src="./js/lokasi.js?v=331"></script>
-  <script defer src="./js/report-sales.js?v=331"></script>
-  <script defer src="./js/app.js?v=331"></script>
+  <script defer src="./js/icons.js?v=340"></script>
+  <script defer src="./js/theme.js?v=340"></script>
+  <script defer src="./js/db.js?v=340"></script>
+  <script defer src="./js/excel.js?v=340"></script>
+  <script defer src="./js/scanner.js?v=340"></script>
+  <script defer src="./js/kingdom3d.js?v=340"></script>
+  <script defer src="./js/lokasi.js?v=340"></script>
+  <script defer src="./js/report-sales.js?v=340"></script>
+  <script defer src="./js/app.js?v=340"></script>
 </body>
 </html>

@@ -116,7 +116,7 @@ const LiamApp = {
       const camBtn = document.getElementById('btnToggleCam');
       const wrapper = document.getElementById('cameraWrapper');
       if (wrapper) wrapper.classList.remove('scanning');
-      if (camBtn) { camBtn.textContent = '▶ Mulai Scan'; camBtn.className = 'btn btn-accent'; }
+      if (camBtn) { camBtn.innerHTML = LiamIcons.icon('play') + ' Mulai Scan'; camBtn.className = 'btn btn-accent'; }
     }
     this.currentView = viewName;
     document.querySelectorAll('.view-section').forEach((v) => v.classList.remove('active'));
@@ -169,7 +169,7 @@ const LiamApp = {
     const greetEl = document.getElementById('heroGreetingTime');
     const opEl = document.getElementById('heroOperatorName');
     if (greetEl) greetEl.textContent = greet;
-    if (opEl) opEl.innerHTML = `${liamEscapeHtml(LiamDB.config.operator || 'Liam')} <span class="hero-star">✦</span>`;
+    if (opEl) opEl.innerHTML = `${liamEscapeHtml(LiamDB.config.operator || 'Liam')} <span class="hero-star">${LiamIcons.icon('star')}</span>`;
 
     const loc = LiamDB.getActiveLocation();
     const operator = LiamDB.config.operator || 'Liam';
@@ -194,7 +194,7 @@ const LiamApp = {
     const pct = totalSystemQty > 0 ? Math.min(100, ((totalAllScan / totalSystemQty) * 100)).toFixed(1) : '0.0';
     const matchEl = document.getElementById('heroMatchRate');
     const subEl = document.getElementById('heroSubStats');
-    if (matchEl) matchEl.textContent = `↑ ${pct}%`;
+    if (matchEl) matchEl.innerHTML = LiamIcons.icon('trend','ic-sm') + ' ' + pct + '%';
     if (subEl) subEl.textContent = `Total semua lokasi: ${totalAllScan} / ${totalSystemQty} Sistem`;
 
     // Update Stat Cards di Tab Data
@@ -500,7 +500,7 @@ const LiamApp = {
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
                 <div style="font-size:14px; font-weight:800; color:var(--champagne);">
-                  📍 ${liamEscapeHtml(loc.noLokasi)} ${isActive ? '<span class="badge badge-ada" style="margin-left:6px;">AKTIF</span>' : ''}
+                  ${LiamIcons.icon('map','ic-sm')} ${liamEscapeHtml(loc.noLokasi)} ${isActive ? '<span class="badge badge-ada" style="margin-left:6px;">AKTIF</span>' : ''}
                 </div>
                 <div style="font-size:11.5px; color:var(--text-soft); margin-top:3px;">
                   No Doc: <strong>${liamEscapeHtml(loc.noDocument)}</strong> • Tgl: ${liamEscapeHtml(loc.tanggal)}
@@ -509,7 +509,7 @@ const LiamApp = {
                   Pemeriksa: ${liamEscapeHtml(loc.pemeriksa)} • ${skuCount} Artikel (${totalPcs} Pcs)
                 </div>
               </div>
-              <button class="btn btn-danger" style="padding:5px 9px; font-size:11px;" onclick="LiamApp.deleteLocationSession(${liamJsArg(loc.id)}, event)">🗑️</button>
+              <button class="btn btn-danger" style="padding:5px 9px; font-size:11px;" onclick="LiamApp.deleteLocationSession(${liamJsArg(loc.id)}, event)" aria-label="Hapus lokasi">${LiamIcons.icon('trash')}</button>
             </div>
           </div>`;
       })
@@ -530,7 +530,7 @@ const LiamApp = {
 
     const syncStoppedUI = () => {
       if (wrapper) wrapper.classList.remove('scanning');
-      btn.textContent = '▶ Mulai Scan';
+      btn.innerHTML = LiamIcons.icon('play') + ' Mulai Scan';
       btn.className = 'btn btn-accent';
     };
 
@@ -545,7 +545,7 @@ const LiamApp = {
       try {
         await LiamScanner.start((code) => this.processBarcode(code), syncStoppedUI);
         if (wrapper) wrapper.classList.add('scanning');
-        btn.textContent = '⏹ Stop';
+        btn.innerHTML = LiamIcons.icon('stop') + ' Stop';
         btn.className = 'btn btn-danger';
       } catch (e) {
         syncStoppedUI();
@@ -566,7 +566,7 @@ const LiamApp = {
   toggleMode() {
     LiamScanner.isContinuous = !LiamScanner.isContinuous;
     const btn = document.getElementById('btnScanMode');
-    btn.textContent = LiamScanner.isContinuous ? '⚡ Auto' : '1️⃣ Single';
+    btn.innerHTML = LiamScanner.isContinuous ? LiamIcons.icon('bolt') + ' Auto' : LiamIcons.icon('single') + ' Single';
   },
 
   resetLastScanCard() {
@@ -603,7 +603,7 @@ const LiamApp = {
       this.pendingUnknownBarcode = '';
 
       card.className = 'last-scan-card matched';
-      document.getElementById('lsStatus').textContent = '✅ COCOK • TERHITUNG +1';
+      document.getElementById('lsStatus').innerHTML = LiamIcons.icon('check','ic-sm') + ' COCOK · TERHITUNG +1';
       document.getElementById('lsBarcode').textContent = `BC: ${code}`;
       document.getElementById('lsArticleCode').textContent = article.kodeArtikel;
       document.getElementById('lsArticleName').textContent = article.namaArtikel;
@@ -618,7 +618,7 @@ const LiamApp = {
       this.pendingUnknownBarcode = code;
 
       card.className = 'last-scan-card unknown';
-      document.getElementById('lsStatus').textContent = '⚠️ BARCODE BELUM TERDAFTAR';
+      document.getElementById('lsStatus').innerHTML = LiamIcons.icon('warn','ic-sm') + ' BARCODE BELUM TERDAFTAR';
       document.getElementById('lsBarcode').textContent = `BC: ${code}`;
       document.getElementById('lsArticleCode').textContent = code;
       document.getElementById('lsArticleName').textContent = 'Ketuk tombol di bawah untuk menyamakan ke artikel Excel';
@@ -866,7 +866,7 @@ const LiamApp = {
             <strong style="color:var(--champagne);">${liamEscapeHtml(k.barcode)}</strong> → <span style="color:var(--emerald-bright);">${liamEscapeHtml(k.kodeArtikel)}</span>
             <div style="font-size:10px; color:var(--text-muted);">${liamEscapeHtml(k.tipe)}</div>
           </div>
-          <button class="btn btn-danger" style="padding:4px 8px; font-size:10px;" onclick="LiamApp.deleteKamusEntry(${liamJsArg(k.barcode)})">✕</button>
+          <button class="btn btn-danger" style="padding:4px 8px; font-size:10px;" onclick="LiamApp.deleteKamusEntry(${liamJsArg(k.barcode)})" aria-label="Hapus pasangan barcode">${LiamIcons.icon('trash')}</button>
         </div>`
       )
       .join('');

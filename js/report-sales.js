@@ -831,8 +831,8 @@
     if (parsed.periodText) html += 'Periode terbaca: ' + esc(parsed.periodText) + '<br/>';
     if (v) {
       html += 'Grand Total laporan: qty ' + formatRp(v.grandQty) + ' · Rp ' + formatRp(v.grandRp) +
-        (v.match ? ' · <span class="rs-ok">✓ hitungan cocok persis</span>'
-                 : ' · <span class="rs-bad">⚠ selisih qty ' + v.diffQty + ', Rp ' + formatRp(v.diffRp) + '</span>');
+        (v.match ? ' · <span class="rs-ok">' + LiamIcons.icon('check','ic-sm') + ' hitungan cocok persis</span>'
+                 : ' · <span class="rs-bad">' + LiamIcons.icon('warn','ic-sm') + ' selisih qty ' + v.diffQty + ', Rp ' + formatRp(v.diffRp) + '</span>');
     } else {
       html += '<span class="rs-bad">Grand Total tidak ditemukan di file.</span>';
     }
@@ -900,16 +900,16 @@
       if (result.table1 && result.table1.verification) {
         var v = result.table1.verification;
         html += v.match
-          ? '<p class="rs-verify rs-ok">✓ File 1 cocok persis dengan Grand Total laporannya (qty ' +
+          ? '<p class="rs-verify rs-ok">' + LiamIcons.icon('check','ic-sm') + ' File 1 cocok persis dengan Grand Total laporannya (qty ' +
             formatRp(v.grandQty) + ' · Rp ' + formatRp(v.grandRp) + ').</p>'
-          : '<p class="rs-verify rs-bad">⚠ File 1 selisih dari Grand Total: qty ' + v.diffQty +
+          : '<p class="rs-verify rs-bad">' + LiamIcons.icon('warn','ic-sm') + ' File 1 selisih dari Grand Total: qty ' + v.diffQty +
             ' · Rp ' + formatRp(v.diffRp) + '.</p>';
       }
       if (result.crossCheck) {
         html += result.crossCheck.match
-          ? '<p class="rs-verify rs-ok">✓ Verifikasi silang: File 1 sama persis dengan potongan ' +
+          ? '<p class="rs-verify rs-ok">' + LiamIcons.icon('check','ic-sm') + ' Verifikasi silang: File 1 sama persis dengan potongan ' +
             'tanggal ' + result.crossCheck.from + '-' + result.crossCheck.to + ' dari File 2.</p>'
-          : '<p class="rs-verify rs-bad">⚠ Verifikasi silang selisih: File 1 qty ' +
+          : '<p class="rs-verify rs-bad">' + LiamIcons.icon('warn','ic-sm') + ' Verifikasi silang selisih: File 1 qty ' +
             formatRp(result.crossCheck.file1Qty) + '/Rp ' + formatRp(result.crossCheck.file1Rp) +
             ' vs File 2 qty ' + formatRp(result.crossCheck.sliceQty) + '/Rp ' +
             formatRp(result.crossCheck.sliceRp) + '.</p>';
@@ -929,8 +929,8 @@
       html += '</ul>';
     }
 
-    html += '<button class="btn btn-accent btn-full" onclick="LiamReportSales.exportExcel()">⇩ Export Excel Hasil (10 HARIAN + BEST SELLER)</button>' +
-      '<button class="btn btn-glass btn-full" onclick="LiamReportSales.copyText()">📋 Salin Teks Laporan</button>' +
+    html += '<button class="btn btn-accent btn-full" onclick="LiamReportSales.exportExcel()">' + LiamIcons.icon('download') + ' Export Excel Hasil (10 HARIAN + BEST SELLER)</button>' +
+      '<button class="btn btn-glass btn-full" onclick="LiamReportSales.copyText()">' + LiamIcons.icon('copy') + ' Salin Teks Laporan</button>' +
       '<div id="rsCopyBox" hidden></div>';
     box.innerHTML = html;
     box.hidden = false;
@@ -976,7 +976,7 @@
         state.selTen = null;
         state.selBest = null;
         renderResult();
-        if (btn) { btn.disabled = false; btn.textContent = '⚙️ Proses Laporan'; }
+        if (btn) { btn.disabled = false; btn.innerHTML = LiamIcons.icon('gear') + ' Proses Laporan'; }
         var box = document.getElementById('rsResult');
         if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });

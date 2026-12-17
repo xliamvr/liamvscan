@@ -163,24 +163,7 @@ button.brand-logo { cursor: pointer; }
 }
 .home-title p { font-family: "Cinzel", Georgia, serif; font-size: 11px; color: var(--text-muted); margin-top: 4px; letter-spacing: 1.8px; font-weight: 700; }
 
-.kingdom-switch { display: flex; justify-content: center; gap: 7px; margin-top: 13px; }
-.sw-btn {
-  cursor: pointer; border-radius: 99px; padding: 8px 18px;
-  font-family: inherit; font-size: 11.5px; font-weight: 800;
-  color: var(--text-muted);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sw-btn.on {
-  color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent-soft), var(--accent));
-  border-color: transparent;
-  box-shadow: 0 8px 22px var(--accent-glow);
-  transform: translateY(-1px);
-}
+.kingdom-switch { display: flex; justify-content: center; margin-top: 13px; }
 
 /* ---------- Hero kerajaan (3D / gambar) ---------- */
 .kingdom-hero {
@@ -633,7 +616,6 @@ input[type="file"] { padding: 10px; font-size: 12px; }
 .menu-row.last { border-bottom: 0; }
 .menu-val { color: var(--text-muted); font-size: 11.5px; font-weight: 600; }
 .menu-input { width: 128px !important; text-align: right; padding: 8px 11px !important; }
-.theme-switcher select { width: auto; padding: 8px 11px; font-weight: 700; cursor: pointer; }
 .credit-name { display: block; margin-top: 9px; font-size: 17px; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.4px; }
 
 /* ---------- Lokasi: cari artikel + denah ---------- */
@@ -946,3 +928,51 @@ input[type="file"] { padding: 10px; font-size: 12px; }
 .rs-period-label { font-size: 12.5px; font-weight: 700; color: var(--text-strong); margin: 2px 0 8px; }
 .rs-kontr-note { font-size: 11.5px; line-height: 1.55; margin: 2px 0 8px; }
 .rs-chips { margin-bottom: 8px; }
+
+/* ---------- Ikon SVG OLF (v3.4) ---------- */
+.ic { width: 1.18em; height: 1.18em; flex: none; display: inline-block; vertical-align: -0.22em; }
+.ic-sm { width: 1em; height: 1em; vertical-align: -0.14em; }
+.btn .ic, .pill .ic { width: 1.25em; height: 1.25em; vertical-align: 0; }
+.pill { display: inline-flex; align-items: center; gap: 5px; }
+.panel-title, .modal-title { display: flex; align-items: center; gap: 8px; }
+.panel-title .ic, .modal-title .ic { color: var(--accent-soft); }
+.circle-btn .ic { width: 20px; height: 20px; vertical-align: 0; }
+.stat-chip b i { display: inline-flex; vertical-align: -3px; }
+.stat-chip b .ic { width: 16px; height: 16px; }
+.quick-ic .ic { width: 23px; height: 23px; vertical-align: 0; }
+.metric-arrow { display: inline-flex; }
+.metric-arrow .ic { width: 17px; height: 17px; vertical-align: 0; }
+.hero-star { display: inline-flex; vertical-align: 2px; }
+.hero-star .ic { width: 15px; height: 15px; }
+.step-btn { display: inline-flex; align-items: center; justify-content: center; }
+.step-btn .ic { width: 16px; height: 16px; vertical-align: 0; }
+.arc-btn i { display: flex; }
+.arc-btn .ic { width: 23px; height: 23px; vertical-align: 0; }
+.orb-btn i { display: flex; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
+.orb-btn .ic { width: 34px; height: 34px; vertical-align: 0; stroke-width: 2; }
+.loc-result-pin { display: flex; color: var(--accent-soft); }
+.loc-result-pin .ic { width: 22px; height: 22px; vertical-align: 0; }
+.denah-entrance .ic { vertical-align: -0.2em; margin-right: 6px; }
+.menu-val .ic { vertical-align: -0.18em; }
+.live-dot, .legend-dot-active {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent-bright); box-shadow: 0 0 8px var(--accent-glow);
+  margin-right: 6px; vertical-align: 1px;
+}
+.legend-dot-active { width: 9px; height: 9px; margin-right: 5px; vertical-align: 0; }
+.denah-active { display: inline-flex; align-items: center; }
+
+/* Pemilih tema: tombol ikon saja — matahari Olympus / bulan Tartarus */
+.theme-toggle {
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent-2-strong);
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border-glow);
+  box-shadow: 0 0 0 4px var(--accent-soft-bg), 0 8px 22px var(--accent-glow);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-toggle:active { transform: scale(0.9) rotate(-14deg); }
+.theme-toggle .ic { width: 24px; height: 24px; vertical-align: 0; }
+html[data-theme="tartarus"] .theme-toggle { color: var(--accent-bright); }

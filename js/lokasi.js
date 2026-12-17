@@ -152,9 +152,9 @@ const LiamLokasi = {
         <span class="loc-result-main">
           <b>${liamEscapeHtml(a.namaArtikel)}</b>
           <small>${liamEscapeHtml(a.kodeArtikel)}${bcs.length ? ' · BC ' + liamEscapeHtml(bcs[0]) : ''} · Stok sistem ${a.systemQty}</small>
-          <small class="loc-result-where">📍 ${where}</small>
+          <small class="loc-result-where">${LiamIcons.icon('map','ic-sm')} ${where}</small>
         </span>
-        <span class="loc-result-pin">📍</span>
+        <span class="loc-result-pin">${LiamIcons.icon('map')}</span>
       </button>`;
     }).join('');
   },
@@ -189,12 +189,12 @@ const LiamLokasi = {
 
     let whereHtml;
     if (counted.length) {
-      whereHtml = `<p class="loc-explain-where">🔴 Artikel ini ada di <b>${counted.map((x) => liamEscapeHtml(x.loc.noLokasi)).join(', ')}</b> — titik merah di denah menandai posisinya.</p>
+      whereHtml = `<p class="loc-explain-where">${LiamIcons.icon('target','ic-sm')} Artikel ini ada di <b>${counted.map((x) => liamEscapeHtml(x.loc.noLokasi)).join(', ')}</b> — titik merah di denah menandai posisinya.</p>
         <div class="loc-explain-rows">${counted.map((x) => `
-          <div class="loc-explain-row"><span>📍 ${liamEscapeHtml(x.loc.noLokasi)} <small>(terhitung di sini)</small></span><b>${x.qty} pcs</b></div>`).join('')}
+          <div class="loc-explain-row"><span>${LiamIcons.icon('map','ic-sm')} ${liamEscapeHtml(x.loc.noLokasi)} <small>(terhitung di sini)</small></span><b>${x.qty} pcs</b></div>`).join('')}
         </div>`;
     } else if (homeLoc) {
-      whereHtml = `<p class="loc-explain-where">🔴 Artikel ini belum terhitung, tetapi lokasi asalnya di <b>${liamEscapeHtml(homeLoc.noLokasi)}</b> — titik merah di denah menandai lokasi asalnya.</p>`;
+      whereHtml = `<p class="loc-explain-where">${LiamIcons.icon('target','ic-sm')} Artikel ini belum terhitung, tetapi lokasi asalnya di <b>${liamEscapeHtml(homeLoc.noLokasi)}</b> — titik merah di denah menandai lokasi asalnya.</p>`;
     } else {
       whereHtml = `<p class="loc-explain-where">Artikel ini ada di master, tetapi <b>belum terhitung di lokasi mana pun</b>, jadi belum ada titik merah di denah. Tetapkan lokasi asalnya di bawah agar pencarian berikutnya langsung menandai posisinya.</p>`;
     }
@@ -220,7 +220,7 @@ const LiamLokasi = {
           <b class="loc-explain-name">${liamEscapeHtml(a.namaArtikel)}</b>
           <small>${liamEscapeHtml(a.kodeArtikel)}${a.brand ? ' · ' + liamEscapeHtml(a.brand) : ''}${bcs.length ? ' · Barcode ' + bcs.map(liamEscapeHtml).join(', ') : ''}</small>
         </div>
-        <button class="circle-btn loc-explain-close" aria-label="Tutup penjelasan" onclick="LiamLokasi.clearSelection()">✕</button>
+        <button class="circle-btn loc-explain-close" aria-label="Tutup penjelasan" onclick="LiamLokasi.clearSelection()">${LiamIcons.icon('x')}</button>
       </div>
       <div class="loc-explain-stats">
         <div><small>Stok sistem</small><b>${a.systemQty} pcs</b></div>
@@ -260,8 +260,8 @@ const LiamLokasi = {
         ${isMarked ? '<span class="denah-dot" aria-hidden="true"></span>' : ''}
         <span class="denah-name">${liamEscapeHtml(loc.noLokasi)}</span>
         <span class="denah-meta">${s.artikel} artikel · ${s.pcs} pcs</span>
-        ${loc.id === activeId ? '<span class="denah-active">● lokasi aktif</span>' : ''}
-        ${isMarked ? `<span class="denah-mark-label">🔴 ${liamEscapeHtml(markLabel)}</span>` : ''}
+        ${loc.id === activeId ? '<span class="denah-active"><i class="legend-dot-active"></i> lokasi aktif</span>' : ''}
+        ${isMarked ? `<span class="denah-mark-label">${LiamIcons.icon('target','ic-sm')} ${liamEscapeHtml(markLabel)}</span>` : ''}
       </button>`;
     }).join('');
   },
@@ -289,10 +289,10 @@ const LiamLokasi = {
     box.innerHTML = `
       <div class="loc-detail-head">
         <div>
-          <b>📍 ${liamEscapeHtml(loc.noLokasi)}</b>
+          <b>${LiamIcons.icon('map','ic-sm')} ${liamEscapeHtml(loc.noLokasi)}</b>
           <small>${s.artikel} artikel · ${s.pcs} pcs terhitung · Pemeriksa ${liamEscapeHtml(loc.pemeriksa || '-')} · ${liamEscapeHtml(loc.tanggal || '')}</small>
         </div>
-        <button class="circle-btn loc-explain-close" aria-label="Tutup detail lokasi" onclick="LiamLokasi.selectLoc(${liamJsArg(loc.id)})">✕</button>
+        <button class="circle-btn loc-explain-close" aria-label="Tutup detail lokasi" onclick="LiamLokasi.selectLoc(${liamJsArg(loc.id)})">${LiamIcons.icon('x')}</button>
       </div>
       ${rows.length ? `<div class="loc-detail-rows">${rows.slice(0, 100).map((r) => `
         <button class="loc-detail-row${this.selectedArticle === r.code ? ' on' : ''}" onclick="LiamLokasi.selectArticle(${liamJsArg(r.code)})">
@@ -302,7 +302,7 @@ const LiamLokasi = {
         ${rows.length > 100 ? `<p class="loc-empty-note">Menampilkan 100 dari ${rows.length} artikel.</p>` : ''}
       </div>` : '<p class="loc-empty-note">Belum ada artikel terhitung di lokasi ini.</p>'}
       <button class="btn ${isActive ? 'btn-glass' : 'btn-accent'} btn-full" onclick="LiamLokasi.activateAndScan(${liamJsArg(loc.id)})">
-        ${isActive ? '⌗ Lokasi ini aktif — buka Scan' : '⌗ Jadikan lokasi aktif &amp; scan di sini'}
+        ${isActive ? LiamIcons.icon('scan','ic-sm') + ' Lokasi ini aktif — buka Scan' : LiamIcons.icon('scan','ic-sm') + ' Jadikan lokasi aktif &amp; scan di sini'}
       </button>`;
   },
 

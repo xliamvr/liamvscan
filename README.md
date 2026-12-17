@@ -119,7 +119,8 @@ css/
   style.css           Gaya aplikasi utama (arc nav, orb, kartu metrik)
   promo.css           Gaya halaman promo
 js/
-  theme.js            Saklar kerajaan/tema + migrasi nilai lama
+  icons.js            Set ikon SVG inline OLF (pengganti semua emoji UI)
+  theme.js            Saklar tema ikon matahari/bulan + migrasi nilai lama
   db.js               Database lokal (artikel, kamus, lokasi, konfigurasi)
   excel.js            Import/export Excel & CSV ICC
   scanner.js          Kamera barcode + bunyi/getar
@@ -148,10 +149,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=331`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=340`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.3.1
+Project ID: `com.xliamvr.scan` · Versi 3.4.0

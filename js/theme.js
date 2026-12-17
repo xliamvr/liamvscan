@@ -37,16 +37,15 @@ const LiamTheme = {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', this.PRESETS[theme].themeColor);
 
-    document.querySelectorAll('[data-theme-select]').forEach((select) => {
-      select.value = theme;
-    });
-    document.querySelectorAll('[data-kingdom-btn]').forEach((btn) => {
-      const on = btn.dataset.kingdomBtn === theme;
-      btn.classList.toggle('on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    document.querySelectorAll('.kingdomName').forEach((el) => {
-      el.textContent = this.PRESETS[theme].label + ' ›';
+    // Pemilih tema = tombol ikon saja (matahari Olympus / bulan Tartarus),
+    // tanpa teks. Ikon menunjukkan tema yang sedang aktif.
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      const next = theme === 'olympus' ? 'tartarus' : 'olympus';
+      btn.innerHTML = window.LiamIcons ? LiamIcons.icon(theme === 'olympus' ? 'sun' : 'moon') : '';
+      btn.setAttribute('aria-label',
+        'Tema aktif ' + this.PRESETS[theme].label + '. Ketuk untuk ganti ke ' + this.PRESETS[next].label);
+      btn.setAttribute('title', 'Tema ' + this.PRESETS[theme].label);
+      btn.dataset.themeActive = theme;
     });
     // Gambar fallback/banner mengikuti tema aktif.
     document.querySelectorAll('.imgOlympus').forEach((im) => {
@@ -69,6 +68,10 @@ const LiamTheme = {
 
   set(name) {
     return this.apply(name, true);
+  },
+
+  toggle() {
+    return this.apply(this.current() === 'olympus' ? 'tartarus' : 'olympus', true);
   },
 
   init() {

@@ -1,5 +1,5 @@
 // ============================================================================
-// LIAMVSCAN PROMO v3.3.1 — interaksi ringan halaman promo:
+// LIAMVSCAN PROMO v3.4.0 — interaksi ringan halaman promo:
 // reveal saat scroll + simulasi scan. Tema ditangani js/theme.js
 // (Olympus/Tartarus, gambar kerajaan mengikuti tema aktif).
 // ============================================================================
@@ -36,7 +36,7 @@
   if (box && readout && count) {
     box.addEventListener('click', function () {
       total += 1;
-      readout.textContent = '✓ Terbaca (+1) — contoh simulasi';
+      readout.innerHTML = LiamIcons.icon('check','ic-sm') + ' Terbaca (+1) — contoh simulasi';
       count.textContent = total + ' pcs';
       box.classList.remove('hit');
       void box.offsetWidth; // restart animasi kilat

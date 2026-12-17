@@ -18,8 +18,8 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=331" />
-  <link rel="stylesheet" href="./css/promo.css?v=331" />
+  <link rel="stylesheet" href="./css/themes.css?v=340" />
+  <link rel="stylesheet" href="./css/promo.css?v=340" />
 </head>
 <body>
   <div class="orb orb-1" aria-hidden="true"></div>
@@ -31,10 +31,7 @@
       <span>LIAMVSCAN</span>
     </a>
     <div class="hud-actions">
-      <select class="theme-select" data-theme-select aria-label="Pilih tema tampilan" onchange="LiamTheme.set(this.value)">
-        <option value="olympus">Olympus</option>
-        <option value="tartarus">Tartarus</option>
-      </select>
+      <button class="theme-toggle" type="button" data-theme-toggle onclick="LiamTheme.toggle()"></button>
       <a class="hud-cta" href="./index.html">Buka Aplikasi</a>
     </div>
   </header>
@@ -43,7 +40,7 @@
     <!-- HERO -->
     <section class="scene hero reveal">
       <img class="hero-logo" src="./assets/logo.webp" alt="Logo Liamvscan" />
-      <div class="eyebrow">XLIAMVR · OLYMPUS FORGE · V3.3.1</div>
+      <div class="eyebrow">XLIAMVR · OLYMPUS FORGE · V3.4.0</div>
       <h1 class="hero-title">LIAMVSCAN</h1>
       <p class="hero-tagline">Satu kerajaan untuk seluruh tokomu.</p>
       <p class="hero-desc">
@@ -57,7 +54,7 @@
         <div class="kingdom-caption">Kastil 3D prosedural mengambang, dijaga peleton penjaga — dibuat sendiri, bisa diputar di Home.</div>
       </div>
       <nav class="menu-preview" aria-label="Menu aplikasi">
-        <span>⌂ Home</span><span>▦ Report</span><span>◎ Scan</span><span>📍 Lokasi</span><span>◉ Profil</span>
+        <span><i data-icon="home"></i> Home</span><span><i data-icon="report"></i> Report</span><span><i data-icon="scan"></i> Scan</span><span><i data-icon="map"></i> Lokasi</span><span><i data-icon="profile"></i> Profil</span>
       </nav>
       <a class="cta-btn" href="./index.html">Buka Aplikasi</a>
       <p class="hero-note">Dua tema: Olympus emas-putih &amp; Tartarus ungu. Bisa dipasang sebagai PWA dan berjalan offline.</p>
@@ -69,42 +66,42 @@
       <h2 class="section-title">Semua Pekerjaan Toko,<br/>Satu Aplikasi</h2>
       <div class="feature-grid">
         <article class="feat-box">
-          <div class="feat-icon">◎</div>
+          <div class="feat-icon" data-icon="scan"></div>
           <h3>Scan Barcode Kamera</h3>
           <p>Kamera HP jadi pemindai barcode dengan senter dan umpan balik bunyi/getar. Input manual tetap tersedia.</p>
         </article>
         <article class="feat-box">
-          <div class="feat-icon">▦</div>
+          <div class="feat-icon" data-icon="boxes"></div>
           <h3>Stock Opname per Lokasi</h3>
           <p>Hitungan tersimpan terpisah per lokasi, lengkap dengan selisih terhadap stok sistem secara langsung.</p>
         </article>
         <article class="feat-box">
-          <div class="feat-icon">⇪</div>
+          <div class="feat-icon" data-icon="import"></div>
           <h3>Import Master &amp; Kamus</h3>
           <p>Impor master artikel dan kamus barcode dari Excel; barcode pabrik tertaut ke kode artikel internal.</p>
         </article>
         <article class="feat-box">
-          <div class="feat-icon">📍</div>
+          <div class="feat-icon" data-icon="map"></div>
           <h3>Denah Lokasi</h3>
           <p>Cari artikel berdasarkan nama, kode, atau barcode — lokasinya ditandai titik merah berdenyut di denah.</p>
         </article>
         <article class="feat-box">
-          <div class="feat-icon">📊</div>
+          <div class="feat-icon" data-icon="chart"></div>
           <h3>Report Sales YKN</h3>
           <p>File merchandise langsung jadi laporan 10 Harian dan Best Seller per brand, terverifikasi ke Grand Total.</p>
         </article>
         <article class="feat-box">
-          <div class="feat-icon">⇩</div>
+          <div class="feat-icon" data-icon="download"></div>
           <h3>Export Siap Pakai</h3>
           <p>CSV ICC, audit Excel, dan workbook laporan sesuai template — tinggal unduh dan kirim.</p>
         </article>
         <article class="feat-box">
-          <div class="feat-icon">🏰</div>
+          <div class="feat-icon" data-icon="castle"></div>
           <h3>Kastil 3D Penjaga</h3>
           <p>Kerajaan prosedural mengambang dengan peleton patroli di Home, berganti rupa mengikuti tema.</p>
         </article>
         <article class="feat-box">
-          <div class="feat-icon">✦</div>
+          <div class="feat-icon" data-icon="gem"></div>
           <h3>PWA Offline</h3>
           <p>Pasang ke layar utama dan tetap bekerja tanpa sinyal. Data tersimpan lokal di perangkatmu.</p>
         </article>
@@ -166,11 +163,12 @@
       <h2 class="section-title">Kerajaanmu<br/>Menunggu</h2>
       <p class="hero-desc">Buka Liamvscan dan mulai hitung stok, cari lokasi artikel, atau susun laporan sales hari ini.</p>
       <a class="cta-btn" href="./index.html">Buka Aplikasi</a>
-      <p class="credit">Liamvscan by xliamvr · Olympus Forge<br/>© 2026 · v3.3.1</p>
+      <p class="credit">Liamvscan by xliamvr · Olympus Forge<br/>© 2026 · v3.4.0</p>
     </section>
   </main>
 
-  <script defer src="./js/theme.js?v=331"></script>
-  <script defer src="./js/promo.js?v=331"></script>
+  <script defer src="./js/icons.js?v=340"></script>
+  <script defer src="./js/theme.js?v=340"></script>
+  <script defer src="./js/promo.js?v=340"></script>
 </body>
 </html>
