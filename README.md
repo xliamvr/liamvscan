@@ -57,7 +57,12 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   kategori di luar daftar diperingatkan, tidak ditebak. Export
   `Broken Size SSFE [tanggal].xlsx` 3 sheet (Broken Size Print di
   depan siap print A4, Stock Mentah, Broken Generate) dengan semua
-  angka rumus Excel hidup, plus salin teks ringkasan.
+  angka rumus Excel hidup, plus salin teks ringkasan. Export ditulis
+  penulis OOXML kecil buatan sendiri (`js/xlsx-writer.js`, tanpa library
+  tambahan) supaya styling (header navy/biru, garis tabel, Grand Total
+  abu, IL kuning), page setup A4 fit 1 halaman lebar, page break antar
+  kategori, dan footer periode + nomor halaman benar-benar tertulis di
+  file — SheetJS Community Edition mengabaikan semuanya saat menulis.
 - **Scan** (orb menyala di tengah menu lengkung) — scanner barcode kamera
   (html5-qrcode, mode Auto/Single, senter, bunyi + getar), input manual,
   kartu hasil scan, kartu metrik lokasi, cari/filter artikel, sesi
@@ -154,6 +159,8 @@ js/
   lokasi.js           Denah lokasi + cari artikel (titik merah) + lokasi asal
   report-sales.js     Parser + logika Laporan Merchandise Sales (Tabel 1 & best seller)
   report-mtd-ytd.js   Parser + logika Analisa MTD YTD (Brand + Kategori BPA)
+  report-broken.js    Parser + logika Broken Size SSFE (blok kategori + export)
+  xlsx-writer.js      Penulis .xlsx OOXML kecil (styling + print setup export)
   app.js              UI & logika aplikasi utama
   promo.js            Audio & motion halaman promo
 assets/logo.webp      Logo resmi Liam / Olympus Forge (mata-kompas emas-ungu)
@@ -176,10 +183,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=370`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=371`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.7.0
+Project ID: `com.xliamvr.scan` · Versi 3.7.1

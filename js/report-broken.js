@@ -1,5 +1,5 @@
 // ============================================================================
-// LIAMVSCAN REPORT BROKEN SIZE v3.7 (com.xliamvr.scan)
+// LIAMVSCAN REPORT BROKEN SIZE v3.7.1 (com.xliamvr.scan)
 // Menu ketiga di tab Report (hub kartu), logika asli Liam untuk SSFE
 // (Sports Station Yogya Kuningan) dari file Stock Position Report.
 //
@@ -23,6 +23,8 @@
 //   "Broken Generate") dengan semua angka berupa rumus Excel hidup
 //   (ART/CEK, INDEX/MATCH + SUMIF, SUMPRODUCT + IFERROR), kolom IL
 //   kosong berwarna kuning, siap print A4 portrait fit 1 halaman lebar.
+//   v3.7.1: export ditulis penulis OOXML sendiri (js/xlsx-writer.js)
+//   karena SheetJS CE mengabaikan styling/page setup/footer/break.
 //   File hanya diproses lokal di browser, tidak disimpan/diunggah.
 // ============================================================================
 
@@ -280,7 +282,7 @@
     // --- Stock Mentah: data mentah + ART (J) + CEK (K) berumus ---
     var mentah = [['Brand', 'Category', 'Sub Category 1', 'Sub Category 2',
       'Item Description', 'Barcode', 'Price', 'Qty', 'Value', 'ART', 'CEK']
-      .map(function (h) { return { v: h, s: 'header' }; })];
+      .map(function (h) { return { v: h }; })];
     parsed.items.forEach(function (it, i) {
       var r = i + 2;
       var row = it.raw.map(function (v, c) {
@@ -299,7 +301,7 @@
 
     // --- Broken Generate: daftar ART berstok, semua kolom rumus ---
     var gen = [['ART', 'BRAND', 'CATEGORY', 'SIZE COUNT', 'QTY']
-      .map(function (h) { return { v: h, s: 'header' }; })];
+      .map(function (h) { return { v: h }; })];
     result.arts.forEach(function (a, i) {
       var r = i + 2;
       gen.push([
@@ -319,12 +321,17 @@
     // --- Broken Size Print: blok per kategori, SUMPRODUCT + IFERROR ---
     var print = [];
     var breaks = [];
+    var merges = ['A1:K1', 'A2:K2'];
+    var rowHeights = {};
     print.push([{ v: 'BROKEN SIZE SSFE PERIODE ' + periodUpper, s: 'title' }]);
     print.push([{ v: 'SSFE - SPORT STATION YOGYA KUNINGAN | DATA BROKEN', s: 'subtitle' }]);
     print.push([]);
     result.blocks.forEach(function (b, bi) {
       if (bi > 0) breaks.push(print.length); // break sebelum baris kategori
+      merges.push('A' + (print.length + 1) + ':K' + (print.length + 1));
+      rowHeights[print.length] = 22;
       print.push([{ v: b.category, s: 'category' }]);
+      rowHeights[print.length] = 34;
       print.push(['Prod Div', 'SKU Broken', 'SKU Not Broken', 'SKU Grand Total',
         'Broken SKU (%)', 'Qty Broken', 'Qty Not Broken', 'Qty Grand Total',
         'Broken Qty (%)', 'EOH as of ' + periodShort, 'IL (months)']
@@ -337,17 +344,17 @@
         var size = "'Broken Generate'!$D$2:$D$" + lastGen;
         var qty = "'Broken Generate'!$E$2:$E$" + lastGen;
         print.push([
-          { v: row.brand },
-          { f: 'SUMPRODUCT(' + cond + '*(' + size + '<=' + b.limit + '))', z: '#,##0' },
-          { f: 'SUMPRODUCT(' + cond + '*(' + size + '>' + b.limit + '))', z: '#,##0' },
-          { f: 'B' + r + '+C' + r, z: '#,##0' },
-          { f: 'IFERROR(B' + r + '/D' + r + ',0)', z: '0.0%' },
-          { f: 'SUMPRODUCT(' + cond + '*(' + size + '<=' + b.limit + ')*' + qty + ')', z: '#,##0' },
-          { f: 'SUMPRODUCT(' + cond + '*(' + size + '>' + b.limit + ')*' + qty + ')', z: '#,##0' },
-          { f: 'F' + r + '+G' + r, z: '#,##0' },
-          { f: 'IFERROR(F' + r + '/H' + r + ',0)', z: '0.0%' },
-          { f: 'H' + r, z: '#,##0' },
-          { v: null, s: 'il' }
+          { v: row.brand, s: 'cellLeft' },
+          { f: 'SUMPRODUCT(' + cond + '*(' + size + '<=' + b.limit + '))', z: '#,##0', s: 'cell' },
+          { f: 'SUMPRODUCT(' + cond + '*(' + size + '>' + b.limit + '))', z: '#,##0', s: 'cell' },
+          { f: 'B' + r + '+C' + r, z: '#,##0', s: 'cell' },
+          { f: 'IFERROR(B' + r + '/D' + r + ',0)', z: '0.00%', s: 'cell' },
+          { f: 'SUMPRODUCT(' + cond + '*(' + size + '<=' + b.limit + ')*' + qty + ')', z: '#,##0', s: 'cell' },
+          { f: 'SUMPRODUCT(' + cond + '*(' + size + '>' + b.limit + ')*' + qty + ')', z: '#,##0', s: 'cell' },
+          { f: 'F' + r + '+G' + r, z: '#,##0', s: 'cell' },
+          { f: 'IFERROR(F' + r + '/H' + r + ',0)', z: '0.00%', s: 'cell' },
+          { f: 'H' + r, z: '#,##0', s: 'cell' },
+          { v: null, z: '#,##0', s: 'il' }
         ]);
       });
       var tr = print.length + 1;
@@ -358,17 +365,18 @@
           : { v: 0, z: '#,##0', s: 'total' };
       };
       print.push([
-        { v: 'Grand Total', s: 'total' },
+        { v: 'Grand Total', s: 'totalLeft' },
         sumCol('B'), sumCol('C'), sumCol('D'),
-        { f: 'IFERROR(B' + tr + '/D' + tr + ',0)', z: '0.0%', s: 'total' },
+        { f: 'IFERROR(B' + tr + '/D' + tr + ',0)', z: '0.00%', s: 'total' },
         sumCol('F'), sumCol('G'), sumCol('H'),
-        { f: 'IFERROR(F' + tr + '/H' + tr + ',0)', z: '0.0%', s: 'total' },
+        { f: 'IFERROR(F' + tr + '/H' + tr + ',0)', z: '0.00%', s: 'total' },
         { f: 'H' + tr, z: '#,##0', s: 'total' },
-        { v: null, s: 'il' }
+        { v: null, z: '#,##0', s: 'ilTotal' }
       ]);
       print.push([]);
     });
 
+    while (print.length && !(print[print.length - 1] || []).length) print.pop();
     return {
       fileName: 'Broken Size SSFE ' + periodLabel + '.xlsx',
       periodLabel: periodLabel,
@@ -376,10 +384,24 @@
       breaks: breaks,
       sheets: [
         { name: 'Broken Size Print', rows: print,
-          cols: [24, 11, 11, 11, 13, 11, 11, 11, 13, 15, 11] },
+          cols: [24, 11, 11, 11, 13, 11, 11, 11, 13, 15, 11],
+          merges: merges, rowHeights: rowHeights,
+          print: {
+            fitToPage: true, orientation: 'portrait', paperSize: 9,
+            fitToWidth: 1, fitToHeight: 0, horizontalCentered: true,
+            margins: { left: 0.25, right: 0.25, top: 0.4, bottom: 0.4,
+              header: 0.2, footer: 0.2 },
+            area: '$A$1:$K$' + print.length,
+            footer: '&C&9 Broken Size SSFE - Periode ' + periodLabel +
+              ' - Halaman &P dari &N',
+            breaks: breaks
+          } },
         { name: 'Stock Mentah', rows: mentah,
-          cols: [16, 18, 20, 20, 52, 16, 13, 9, 15, 18, 8] },
-        { name: 'Broken Generate', rows: gen, cols: [20, 16, 20, 13, 11] }
+          cols: [14, 18, 24, 24, 60, 16, 12, 8, 14, 20, 6],
+          freezeRows: 1, autoFilter: 'A1:K' + lastMentah },
+        { name: 'Broken Generate', rows: gen,
+          cols: [22, 16, 20, 12, 10],
+          freezeRows: 1, autoFilter: 'A1:E' + lastGen }
       ]
     };
   }
@@ -526,23 +548,6 @@
     box.hidden = false;
   }
 
-  var STYLE_MAP = {
-    title: { font: { bold: true, sz: 14 }, alignment: { horizontal: 'left' } },
-    subtitle: { font: { bold: true, sz: 11 } },
-    category: { font: { bold: true, sz: 12, color: { rgb: 'FFFFFF' } },
-      fill: { fgColor: { rgb: '7A5A12' } } },
-    header: { font: { bold: true, color: { rgb: 'FFFFFF' } },
-      fill: { fgColor: { rgb: 'B8860B' } },
-      alignment: { horizontal: 'center', wrapText: true },
-      border: { top: { style: 'thin' }, bottom: { style: 'thin' },
-        left: { style: 'thin' }, right: { style: 'thin' } } },
-    total: { font: { bold: true },
-      border: { top: { style: 'thin' }, bottom: { style: 'double' },
-        left: { style: 'thin' }, right: { style: 'thin' } } },
-    il: { fill: { fgColor: { rgb: 'FFFF00' } },
-      border: { top: { style: 'thin' }, bottom: { style: 'thin' },
-        left: { style: 'thin' }, right: { style: 'thin' } } }
-  };
 
   global.LiamReportBroken = {
     onFileChange: function (event) {
@@ -586,69 +591,22 @@
       if (!state.result || !state.parsed) {
         return alert('Proses Broken Size dulu sebelum export.');
       }
-      if (typeof global.XLSX === 'undefined') {
-        return alert('Library Excel (SheetJS) belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+      if (!global.LiamXlsxWriter) {
+        return alert('Penulis Excel belum termuat. Muat ulang halaman lalu coba lagi.');
       }
-      var XLSX = global.XLSX;
       var built = buildSheets(state.parsed, state.result);
-      var wb = XLSX.utils.book_new();
-      built.sheets.forEach(function (sheet) {
-        var ws = {};
-        sheet.rows.forEach(function (row, r) {
-          (row || []).forEach(function (cell, c) {
-            if (!cell) return;
-            var addr = XLSX.utils.encode_cell({ r: r, c: c });
-            var out;
-            if (cell.f) {
-              out = { t: 'n', f: cell.f };
-            } else if (typeof cell.v === 'number') {
-              out = { t: 'n', v: cell.v };
-            } else if (cell.v === null || cell.v === undefined) {
-              out = { t: 's', v: '' };
-            } else {
-              out = { t: 's', v: String(cell.v) };
-            }
-            if (cell.z) out.z = cell.z;
-            if (cell.s && STYLE_MAP[cell.s]) out.s = STYLE_MAP[cell.s];
-            ws[addr] = out;
-          });
-        });
-        ws['!ref'] = XLSX.utils.encode_range({
-          s: { r: 0, c: 0 },
-          e: { r: sheet.rows.length - 1, c: sheet.cols.length - 1 }
-        });
-        ws['!cols'] = sheet.cols.map(function (w) { return { wch: w }; });
-        if (sheet.name === 'Broken Size Print') {
-          ws['!merges'] = [
-            { s: { r: 0, c: 0 }, e: { r: 0, c: 10 } },
-            { s: { r: 1, c: 0 }, e: { r: 1, c: 10 } }
-          ];
-          ws['!pageSetup'] = {
-            orientation: 'portrait', paperSize: 9,
-            fitToWidth: 1, fitToHeight: 0
-          };
-          ws['!sheetPr'] = { pageSetUpPr: { fitToPage: true } };
-          ws['!margins'] = {
-            left: 0.25, right: 0.25, top: 0.4, bottom: 0.4,
-            header: 0.2, footer: 0.2
-          };
-          ws['!printOptions'] = { horizontalCentered: true };
-          ws['!headerFooter'] = {
-            oddFooter: '&C' + 'Broken Size SSFE - Periode ' + built.periodLabel +
-              ' - Halaman &P dari &N'
-          };
-          ws['!rowBreaks'] = built.breaks.map(function (id) {
-            return { id: id, man: true };
-          });
-          wb.Workbook = wb.Workbook || {};
-          wb.Workbook.Names = [{
-            Name: '_xlnm.Print_Area', Sheet: 0,
-            Ref: "'Broken Size Print'!$A$1:$K$" + built.printRows
-          }];
-        }
-        XLSX.utils.book_append_sheet(wb, ws, sheet.name);
+      global.LiamXlsxWriter.writeWorkbook(built.sheets).then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = built.fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }).catch(function (err) {
+        alert('Export gagal: ' + (err && err.message ? err.message : err));
       });
-      XLSX.writeFile(wb, built.fileName);
     },
 
     copyText: function () {
