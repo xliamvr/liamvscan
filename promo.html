@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f7f0dd" />
-  <title>Liamvscan — Motion Showcase &amp; Terminal Overview</title>
+  <meta name="description" content="Liamvscan — aplikasi all-in-one toko oleh xliamvr · Olympus Forge: scan barcode, stock opname per lokasi, denah lokasi, dan Report Sales YKN." />
+  <title>Liamvscan — All-in-One Toko · Olympus Forge</title>
   <script>
     (function () {
       try {
@@ -17,201 +18,159 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=330" />
-  <link rel="stylesheet" href="./css/promo.css?v=330" />
+  <link rel="stylesheet" href="./css/themes.css?v=331" />
+  <link rel="stylesheet" href="./css/promo.css?v=331" />
 </head>
 <body>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
 
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-
-  <!-- INTRO GATE (UNLOCKS HIGH-DEFINITION WEB AUDIO SFX) -->
-  <div id="bootGate" class="boot-gate">
-    <div class="gate-ring">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" style="stroke:var(--accent-2)" stroke-width="1.8">
-        <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
-        <line x1="7" y1="12" x2="17" y2="12" style="stroke:var(--accent-bright)" stroke-width="2.4"/>
-      </svg>
-    </div>
-    <div class="eyebrow">XLIAMVR · OLYMPUS FORGE • V3.3.0</div>
-    <h1 class="hero-title" style="font-size:28px;">LIAMVSCAN</h1>
-    <p class="hero-desc" style="max-width:300px; margin-bottom:22px;">
-      Retail Optical PDT Terminal dengan mesin audio-visual interaktif &amp; manajemen audit stok per-lokasi.
-    </p>
-    <button class="cta-btn" style="max-width:260px;" onclick="MotionShow.startExperience()">
-      ▶ Aktifkan Audio &amp; Motion
-    </button>
-  </div>
-
-  <!-- TOP HUD -->
   <header class="top-hud">
-    <div class="hud-brand">
+    <a class="hud-brand" href="./index.html" aria-label="Liamvscan — buka aplikasi">
       <img class="hud-logo" src="./assets/logo.webp" alt="" />
       <span>LIAMVSCAN</span>
-    </div>
+    </a>
     <div class="hud-actions">
-      <button id="btnAutoReel" class="hud-pill" onclick="MotionShow.toggleAutoReel()">🎬 Auto-Play Reel</button>
-      <button id="btnMute" class="hud-pill" onclick="MotionShow.toggleMute()">🔊 SFX</button>
       <select class="theme-select" data-theme-select aria-label="Pilih tema tampilan" onchange="LiamTheme.set(this.value)">
         <option value="olympus">Olympus</option>
         <option value="tartarus">Tartarus</option>
       </select>
+      <a class="hud-cta" href="./index.html">Buka Aplikasi</a>
     </div>
   </header>
 
-  <!-- MAIN VERTICAL MOTION STAGE -->
   <main class="stage">
-
-    <!-- SCENE 1: HERO & 3D PDT LOCATION CARD -->
-    <section id="scene-1" class="scene">
-      <div class="eyebrow">01 / NEXT-GEN RETAIL PDT</div>
-      <h1 class="hero-title">Scan Cepat.<br/>Audit Presisi.</h1>
+    <!-- HERO -->
+    <section class="scene hero reveal">
+      <img class="hero-logo" src="./assets/logo.webp" alt="Logo Liamvscan" />
+      <div class="eyebrow">XLIAMVR · OLYMPUS FORGE · V3.3.1</div>
+      <h1 class="hero-title">LIAMVSCAN</h1>
+      <p class="hero-tagline">Satu kerajaan untuk seluruh tokomu.</p>
       <p class="hero-desc">
-        Mengubah kamera smartphone menjadi terminal Portable Data Terminal (PDT) berkecepatan tinggi untuk Stock Opname dan ICC harian tanpa alat tambahan.
+        Aplikasi all-in-one toko di genggaman: scan barcode, stock opname per lokasi,
+        denah lokasi, dan laporan sales — tanpa alat tambahan, cukup HP.
       </p>
-
-      <div class="card-stage">
-        <div class="orbit-halo"></div>
-        <div id="heroCard3D" class="pdt-card-3d" onclick="MotionShow.triggerCardPulse()">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span style="font-size:10px; font-weight:800; letter-spacing:2px; color:var(--champagne);">LIAMVSCAN PASS</span>
-            <span style="font-size:10px; color:var(--emerald-bright); font-weight:700;">● ACTIVE SESSION</span>
-          </div>
-          <div style="width:28px; height:20px; border-radius:5px; background:var(--chip-bg); margin-bottom:12px;"></div>
-          <div style="font-size:17px; font-weight:800; letter-spacing:1px; color:var(--text-strong);">RAK-SKE-01 • GUDANG</div>
-          <div style="font-size:11px; color:var(--soft); margin-top:3px;">DOC: ICC-SSFE-2026-11</div>
-          <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:10px; color:var(--champagne);">
-            <span>PEMERIKSA: LIAM</span>
-            <span>2026-11-21</span>
-          </div>
-        </div>
+      <div class="kingdom-frame" aria-hidden="true">
+        <img class="imgOlympus kingdom-img" src="./assets/kingdoms/olympus.webp" alt="" />
+        <img class="imgTartarus kingdom-img" src="./assets/kingdoms/tartarus.webp" alt="" />
+        <div class="kingdom-shade"></div>
+        <div class="kingdom-caption">Kastil 3D prosedural mengambang, dijaga peleton penjaga — dibuat sendiri, bisa diputar di Home.</div>
       </div>
+      <nav class="menu-preview" aria-label="Menu aplikasi">
+        <span>⌂ Home</span><span>▦ Report</span><span>◎ Scan</span><span>📍 Lokasi</span><span>◉ Profil</span>
+      </nav>
+      <a class="cta-btn" href="./index.html">Buka Aplikasi</a>
+      <p class="hero-note">Dua tema: Olympus emas-putih &amp; Tartarus ungu. Bisa dipasang sebagai PWA dan berjalan offline.</p>
     </section>
 
-    <!-- SCENE 2: LIVE OPTICAL LASER & KINETIC COUNTER -->
-    <section id="scene-2" class="scene">
-      <div class="eyebrow">02 / OPTICAL BARCODE ENGINE</div>
-      <div class="glass-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span style="font-size:12px; font-weight:800; color:var(--text-strong);">Simulasi Pemindaian Dus</span>
-          <span style="font-size:10.5px; color:var(--champagne);">Ketuk kotak untuk scan</span>
-        </div>
-
-        <div class="scanner-demo-box" onclick="MotionShow.simulateScanHit()">
-          <div class="reticle-corner rc-tl"></div>
-          <div class="reticle-corner rc-tr"></div>
-          <div class="reticle-corner rc-bl"></div>
-          <div class="reticle-corner rc-br"></div>
-          <div class="laser-beam"></div>
-          <div id="demoFlash" class="scan-flash"></div>
-
-          <div class="barcode-bars">
-            <span style="width:3px;"></span><span style="width:1px;"></span><span style="width:4px;"></span>
-            <span style="width:2px;"></span><span style="width:5px;"></span><span style="width:1px;"></span>
-            <span style="width:3px;"></span><span style="width:2px;"></span><span style="width:4px;"></span>
-            <span style="width:1px;"></span><span style="width:3px;"></span><span style="width:5px;"></span>
-            <span style="width:2px;"></span><span style="width:3px;"></span><span style="width:1px;"></span>
-          </div>
-          <div id="demoScanReadout" style="font-size:11px; font-weight:700; color:var(--emerald-bright); margin-top:8px;">
-            LOCKED: SKESBP2865BK005040 (+1)
-          </div>
-        </div>
-
-        <div class="metric-row">
-          <div>
-            <div style="font-size:11px; color:var(--soft);">Total Ter-Scan</div>
-            <div id="demoPcsCounter" class="big-counter">0 Pcs</div>
-            <div style="font-size:11px; color:var(--emerald-bright); font-weight:700;">↑ 98.4% Akurasi Kamus</div>
-          </div>
-
-          <svg viewBox="0 0 180 70" style="width:100%; height:66px; overflow:visible;">
-            <defs>
-              <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" style="stop-color:var(--accent-bright)" stop-opacity="0.4"/>
-                <stop offset="100%" style="stop-color:var(--accent)" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,56 Q28,50 48,36 T92,38 T136,18 T180,10 L180,70 L0,70 Z" fill="url(#waveGrad)"/>
-            <path d="M0,56 Q28,50 48,36 T92,38 T136,18 T180,10" fill="none" style="stroke:var(--accent-bright)" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="136" cy="18" r="4" style="fill:var(--accent-2)"/>
-            <circle cx="180" cy="10" r="4.5" style="fill:var(--text-strong); stroke:var(--accent)" stroke-width="2"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCENE 3: CORE ARCHITECTURE BENTO -->
-    <section id="scene-3" class="scene">
-      <div class="eyebrow">03 / SMART RETAIL ARCHITECTURE</div>
+    <!-- FITUR -->
+    <section class="scene reveal">
+      <div class="eyebrow">FITUR UTAMA</div>
+      <h2 class="section-title">Semua Pekerjaan Toko,<br/>Satu Aplikasi</h2>
       <div class="feature-grid">
-        <div class="feat-box" onclick="SoundFX.playChime()">
+        <article class="feat-box">
+          <div class="feat-icon">◎</div>
+          <h3>Scan Barcode Kamera</h3>
+          <p>Kamera HP jadi pemindai barcode dengan senter dan umpan balik bunyi/getar. Input manual tetap tersedia.</p>
+        </article>
+        <article class="feat-box">
+          <div class="feat-icon">▦</div>
+          <h3>Stock Opname per Lokasi</h3>
+          <p>Hitungan tersimpan terpisah per lokasi, lengkap dengan selisih terhadap stok sistem secara langsung.</p>
+        </article>
+        <article class="feat-box">
+          <div class="feat-icon">⇪</div>
+          <h3>Import Master &amp; Kamus</h3>
+          <p>Impor master artikel dan kamus barcode dari Excel; barcode pabrik tertaut ke kode artikel internal.</p>
+        </article>
+        <article class="feat-box">
           <div class="feat-icon">📍</div>
-          <h4>Multi-Lokasi</h4>
-          <p>Simpan sesi terpisah per rak, no document, pemeriksa &amp; tanggal.</p>
-        </div>
-        <div class="feat-box" onclick="SoundFX.playChime()">
-          <div class="feat-icon">🔗</div>
-          <h4>Kamus Barcode</h4>
-          <p>Tautkan barcode UPC pabrik ke kode artikel internal sekali klik.</p>
-        </div>
-        <div class="feat-box" onclick="SoundFX.playChime()">
+          <h3>Denah Lokasi</h3>
+          <p>Cari artikel berdasarkan nama, kode, atau barcode — lokasinya ditandai titik merah berdenyut di denah.</p>
+        </article>
+        <article class="feat-box">
           <div class="feat-icon">📊</div>
-          <h4>Auto-Parse XLS</h4>
-          <p>Gabung file stok multi-brand tanpa bug desimal &amp; langsung hitung selisih.</p>
-        </div>
-        <div class="feat-box" onclick="SoundFX.playChime()">
-          <div class="feat-icon">⚡</div>
-          <h4>Export CSV ICC</h4>
-          <p>Unduh format CSV siap tarik sistem maupun laporan audit .xlsx.</p>
-        </div>
+          <h3>Report Sales YKN</h3>
+          <p>File merchandise langsung jadi laporan 10 Harian dan Best Seller per brand, terverifikasi ke Grand Total.</p>
+        </article>
+        <article class="feat-box">
+          <div class="feat-icon">⇩</div>
+          <h3>Export Siap Pakai</h3>
+          <p>CSV ICC, audit Excel, dan workbook laporan sesuai template — tinggal unduh dan kirim.</p>
+        </article>
+        <article class="feat-box">
+          <div class="feat-icon">🏰</div>
+          <h3>Kastil 3D Penjaga</h3>
+          <p>Kerajaan prosedural mengambang dengan peleton patroli di Home, berganti rupa mengikuti tema.</p>
+        </article>
+        <article class="feat-box">
+          <div class="feat-icon">✦</div>
+          <h3>PWA Offline</h3>
+          <p>Pasang ke layar utama dan tetap bekerja tanpa sinyal. Data tersimpan lokal di perangkatmu.</p>
+        </article>
       </div>
     </section>
 
-    <!-- SCENE 4: AUDIT ANALYTICS DONUT & LAUNCH -->
-    <section id="scene-4" class="scene">
-      <div class="eyebrow">04 / REAL-TIME AUDIT ANALYTICS</div>
-      <div class="glass-card" style="margin-bottom:16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:14px; color:var(--text-strong);">Rekonsiliasi Stok Otomatis</strong>
-          <span style="font-size:10px; padding:3px 9px; border-radius:12px; background:var(--accent-soft-bg); color:var(--emerald-bright); font-weight:700;">ALL LOCATIONS</span>
-        </div>
-
-        <div class="donut-flex">
-          <div class="donut-box">
-            <svg width="104" height="104" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--accent-soft-bg)" stroke-width="11"/>
-              <circle id="promoDonutArc" cx="50" cy="50" r="40" fill="none" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 251.2" transform="rotate(-90 50 50)" style="stroke:var(--accent-bright); transition:stroke-dasharray 1.1s cubic-bezier(0.22,1,0.36,1);"/>
-            </svg>
-            <div class="donut-label">
-              <strong id="promoDonutPct">0%</strong>
-              <span>Klop</span>
-            </div>
+    <!-- CARA KERJA -->
+    <section class="scene reveal">
+      <div class="eyebrow">CARA KERJA</div>
+      <h2 class="section-title">Tiga Langkah,<br/>Langsung Beres</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no">1</span>
+          <div>
+            <h3>Import master</h3>
+            <p>Masukkan file Excel master artikel dan kamus barcode sekali di awal.</p>
           </div>
-
-          <div style="font-size:12px; line-height:1.8;">
-            <div style="display:flex; justify-content:space-between;">
-              <span style="color:var(--soft);">● Klop Sistem</span>
-              <strong style="color:var(--text-strong);">96%</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between;">
-              <span style="color:var(--champagne);">● Selisih Audit</span>
-              <strong style="color:var(--champagne);">4%</strong>
-            </div>
-            <div style="font-size:10.5px; color:var(--muted); margin-top:4px;">
-              Built by @xliamvr • Ready for field ops
-            </div>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <div>
+            <h3>Scan per lokasi</h3>
+            <p>Pilih lokasi, pindai barangnya, selisih stok terbaca saat itu juga.</p>
           </div>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <div>
+            <h3>Export &amp; report</h3>
+            <p>Unduh CSV ICC/audit, atau olah file merchandise jadi Sales YKN.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="glass-card demo-card">
+        <div class="demo-head">
+          <strong>Coba rasa scannya</strong>
+          <span>Ketuk kotak untuk simulasi</span>
         </div>
+        <button type="button" class="scanner-demo-box" id="demoBox" aria-label="Simulasi scan barcode">
+          <span class="reticle-corner rc-tl"></span><span class="reticle-corner rc-tr"></span>
+          <span class="reticle-corner rc-bl"></span><span class="reticle-corner rc-br"></span>
+          <span class="laser-beam"></span>
+          <span class="barcode-bars" aria-hidden="true">
+            <i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:2px"></i>
+            <i style="width:5px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i>
+            <i style="width:4px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:5px"></i>
+            <i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i>
+          </span>
+          <span class="demo-readout" id="demoReadout">Siap memindai…</span>
+        </button>
+        <p class="demo-count">Terhitung dalam simulasi: <strong id="demoCount">0 pcs</strong></p>
       </div>
-
-      <a href="./index.html" class="cta-btn" onclick="SoundFX.playSuccessChord()">
-        🚀 Buka Terminal Liamvscan Sekarang
-      </a>
     </section>
 
+    <!-- CTA AKHIR -->
+    <section class="scene reveal final-cta">
+      <img class="hero-logo small" src="./assets/logo.webp" alt="" />
+      <h2 class="section-title">Kerajaanmu<br/>Menunggu</h2>
+      <p class="hero-desc">Buka Liamvscan dan mulai hitung stok, cari lokasi artikel, atau susun laporan sales hari ini.</p>
+      <a class="cta-btn" href="./index.html">Buka Aplikasi</a>
+      <p class="credit">Liamvscan by xliamvr · Olympus Forge<br/>© 2026 · v3.3.1</p>
+    </section>
   </main>
 
-  <script defer src="./js/theme.js?v=330"></script>
-  <script defer src="./js/promo.js?v=330"></script>
+  <script defer src="./js/theme.js?v=331"></script>
+  <script defer src="./js/promo.js?v=331"></script>
 </body>
 </html>
