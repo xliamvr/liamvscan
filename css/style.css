@@ -166,7 +166,7 @@ button.brand-logo { cursor: pointer; }
 .kingdom-hero.short { height: 248px; }
 .kingdom-3d { position: absolute; inset: 0; touch-action: none; cursor: grab; }
 .kingdom-3d:active { cursor: grabbing; }
-.kingdom-3d canvas { display: block; }
+.kingdom-3d canvas { display: block; position: relative; z-index: 1; }
 .kingdom-fallback-img, .kingdom-hero-img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -176,8 +176,12 @@ button.brand-logo { cursor: pointer; }
   pointer-events: none;
 }
 .kingdom-hero-img.on { opacity: 1; }
-/* Gambar fallback hanya tampil bila 3D gagal (kelas kingdom-fallback). */
-.kingdom-3d.kingdom-fallback .kingdom-fallback-img.on { opacity: 1; }
+/* Gambar kastil tampil sejak awal dan hanya memudar setelah frame 3D
+   terbukti terlukis (kelas kingdom-3d-ready dari watchdog piksel).
+   Bila 3D gagal/CDN mati/WebGL hilang, gambar tetap tampil jelas —
+   area tengah Home tidak pernah kosong. */
+.kingdom-3d .kingdom-fallback-img.on { opacity: 1; }
+.kingdom-3d.kingdom-3d-ready .kingdom-fallback-img { opacity: 0; }
 .kingdom-hero::after {
   content: "";
   position: absolute; inset: 0;

@@ -21,6 +21,8 @@ const LiamKingdom3D = {
   _setKingdom: null,
   _pulse: null,
   _kick: null,
+  _resize: null,
+  _fail: null,
 
   init() {
     const holder = document.getElementById('kingdom3d');
@@ -28,11 +30,15 @@ const LiamKingdom3D = {
     this.started = true;
 
     const fail = () => {
+      if (this.failed) return;
       this.failed = true;
+      holder.classList.remove('kingdom-3d-ready');
       holder.classList.add('kingdom-fallback');
+      holder.querySelectorAll('canvas').forEach((c) => c.remove());
       const note = document.getElementById('kingdom3dNote');
       if (note) note.hidden = false;
     };
+    this._fail = fail;
 
     if (typeof THREE === 'undefined') return fail();
 
@@ -52,6 +58,15 @@ const LiamKingdom3D = {
     camera.lookAt(0, 1.35, 0);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Tone mapping filmik agar dinding krem & atap emas tidak blown-out
+    // (v3.1.1 tanpa tone mapping terlihat silau di HP). Eksposur per tema
+    // diatur di _setKingdom.
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.78;
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      fail();
+    });
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -65,35 +80,37 @@ const LiamKingdom3D = {
       camera.updateProjectionMatrix();
     };
     resize();
+    this._resize = resize;
     window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', () => setTimeout(resize, 120));
 
-    const hemi = new THREE.HemisphereLight(0xfff6dd, 0xd9c49a, 0.95);
+    const hemi = new THREE.HemisphereLight(0xfff2d8, 0xcbb489, 0.5);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xffe9b8, 1.55);
+    const sun = new THREE.DirectionalLight(0xffe2ae, 0.92);
     sun.position.set(6, 11, 5);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     scene.add(sun);
-    const rim = new THREE.PointLight(0xd4af37, 1.5, 26);
+    const rim = new THREE.PointLight(0xc9a24b, 0.75, 26);
     rim.position.set(-7, 3.5, -5);
     scene.add(rim);
-    const core = new THREE.PointLight(0xffc766, 1.1, 13);
+    const core = new THREE.PointLight(0xffc766, 0.65, 13);
     core.position.set(0, 4.2, 2.6);
     scene.add(core);
 
     const mats = {
-      stone: new THREE.MeshStandardMaterial({ color: 0xfff7e8, roughness: 0.78, metalness: 0.05 }),
-      stoneDark: new THREE.MeshStandardMaterial({ color: 0xd9c49a, roughness: 0.88, metalness: 0.04 }),
-      roof: new THREE.MeshStandardMaterial({ color: 0xc99700, roughness: 0.42, metalness: 0.35 }),
-      gold: new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.28, metalness: 0.85, emissive: 0x442c00 }),
-      flag: new THREE.MeshStandardMaterial({ color: 0xe9c46a, roughness: 0.6, side: THREE.DoubleSide, emissive: 0x332200 }),
-      glow: new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xd4af37, emissiveIntensity: 1.6, roughness: 0.3 }),
-      rock: new THREE.MeshStandardMaterial({ color: 0xb8a888, roughness: 0.95, flatShading: true }),
-      grass: new THREE.MeshStandardMaterial({ color: 0xe8dcbc, roughness: 0.9 }),
-      cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.82 }),
+      stone: new THREE.MeshStandardMaterial({ color: 0xe7d7b4, roughness: 0.85, metalness: 0.05 }),
+      stoneDark: new THREE.MeshStandardMaterial({ color: 0xc3a878, roughness: 0.9, metalness: 0.04 }),
+      roof: new THREE.MeshStandardMaterial({ color: 0x9a741f, roughness: 0.5, metalness: 0.3 }),
+      gold: new THREE.MeshStandardMaterial({ color: 0xa8842c, roughness: 0.38, metalness: 0.7, emissive: 0x241800 }),
+      flag: new THREE.MeshStandardMaterial({ color: 0xb9923f, roughness: 0.65, side: THREE.DoubleSide, emissive: 0x1c1200 }),
+      glow: new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xc9973f, emissiveIntensity: 0.95, roughness: 0.3 }),
+      rock: new THREE.MeshStandardMaterial({ color: 0x97835f, roughness: 0.95, flatShading: true }),
+      grass: new THREE.MeshStandardMaterial({ color: 0xd3bf92, roughness: 0.92 }),
+      cloud: new THREE.MeshStandardMaterial({ color: 0xefe3c8, roughness: 1, transparent: true, opacity: 0.55 }),
       trunk: new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.9 }),
-      leaf: new THREE.MeshStandardMaterial({ color: 0x8a9a5b, roughness: 0.85, flatShading: true }),
-      armor: new THREE.MeshStandardMaterial({ color: 0xf3e5c2, roughness: 0.35, metalness: 0.65 }),
+      leaf: new THREE.MeshStandardMaterial({ color: 0x67763f, roughness: 0.88, flatShading: true }),
+      armor: new THREE.MeshStandardMaterial({ color: 0xcdb27f, roughness: 0.45, metalness: 0.55 }),
       skin: new THREE.MeshStandardMaterial({ color: 0xe8b98a, roughness: 0.8 })
     };
 
@@ -427,7 +444,7 @@ const LiamKingdom3D = {
       ring.rotation.z = reducedMotion ? 0 : t * 0.7;
       const pulse = performance.now() < pulseUntil ? 0.35 : 0;
       orbTop.scale.setScalar(1 + (reducedMotion ? 0 : Math.sin(t * 2.4) * 0.08) + pulse);
-      core.intensity = 1.1 + pulse * 2.4;
+      core.intensity = 0.65 + pulse * 1.6;
       if (!reducedMotion) {
         // Bendera berkibar: gelombang sederhana pada bidang bendera.
         flags.forEach((flag, i) => {
@@ -439,6 +456,36 @@ const LiamKingdom3D = {
         particles.rotation.y = t * 0.035;
       }
       renderer.render(scene, camera);
+      if (!verified) verifyFrame();
+    };
+    // Buktikan frame benar-benar terlukis (bukan canvas transparan):
+    // baca piksel segera setelah render. Bila 40 frame tetap kosong,
+    // tampilkan gambar fallback — area tengah tidak boleh kosong.
+    let verified = false;
+    let verifyFrames = 0;
+    const verifyFrame = () => {
+      verifyFrames += 1;
+      try {
+        const gl = renderer.getContext();
+        const w = gl.drawingBufferWidth;
+        const h = gl.drawingBufferHeight;
+        if (w > 4 && h > 4) {
+          const px = new Uint8Array(4);
+          let lit = 0;
+          for (let i = 0; i < 64; i += 1) {
+            const x = Math.floor(((i % 8) + 0.5) * w / 8);
+            const y = Math.floor((Math.floor(i / 8) + 0.5) * h / 8);
+            gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+            if (px[3] > 12) lit += 1;
+          }
+          if (lit >= 4) {
+            verified = true;
+            holder.classList.add('kingdom-3d-ready');
+            return;
+          }
+        }
+      } catch (e) { /* lanjut ke batas frame */ }
+      if (verifyFrames >= 40) fail();
     };
     const kick = () => { if (rafId === null && this.active && !document.hidden) tick(); };
     this._kick = kick;
@@ -448,18 +495,18 @@ const LiamKingdom3D = {
     // ---- Palet kerajaan ----
     const palettes = {
       olympus: {
-        stone: 0xfff7e8, stoneDark: 0xd9c49a, roof: 0xc99700, gold: 0xd4af37,
-        flag: 0xe9c46a, glow: 0xffe9a8, emissive: 0xd4af37, grass: 0xe8dcbc,
-        leaf: 0x8a9a5b, rock: 0xb8a888, armor: 0xf3e5c2,
-        rim: 0xd4af37, fog: 0xf7f0dd, hemiSky: 0xfff6dd, hemiGround: 0xd9c49a,
-        shadow: 0x3a2d10
+        stone: 0xe7d7b4, stoneDark: 0xc3a878, roof: 0x9a741f, gold: 0xa8842c,
+        flag: 0xb9923f, glow: 0xffe9a8, emissive: 0xc9973f, grass: 0xd3bf92,
+        leaf: 0x67763f, rock: 0x97835f, armor: 0xcdb27f,
+        rim: 0xc9a24b, fog: 0xf3ead2, hemiSky: 0xfff2d8, hemiGround: 0xcbb489,
+        shadow: 0x3a2d10, exposure: 0.78
       },
       tartarus: {
         stone: 0x4a4468, stoneDark: 0x322c4e, roof: 0x5b21b6, gold: 0xc4b5fd,
         flag: 0xa78bfa, glow: 0xe9d5ff, emissive: 0xa855f7, grass: 0x2c2a72,
         leaf: 0x2b3a8f, rock: 0x3b3560, armor: 0x6d639e,
         rim: 0xa78bfa, fog: 0x0d0a26, hemiSky: 0xd6cff5, hemiGround: 0x1a1542,
-        shadow: 0x05030f
+        shadow: 0x05030f, exposure: 1.05
       }
     };
     this._setKingdom = (k) => {
@@ -481,6 +528,7 @@ const LiamKingdom3D = {
       rim.color.setHex(p.rim);
       scene.fog.color.setHex(p.fog);
       particles.material.color.setHex(p.glow);
+      renderer.toneMappingExposure = p.exposure || 0.9;
       if (!this.active) renderer.render(scene, camera);
     };
     if (window.LiamTheme) this._setKingdom(LiamTheme.kingdom());
@@ -492,7 +540,10 @@ const LiamKingdom3D = {
   // Dipanggil LiamApp saat pindah tab: render hanya saat Home tampil.
   setActive(on) {
     this.active = !!on;
-    if (this.active && this._kick) this._kick();
+    if (this.active) {
+      if (this._resize) this._resize();
+      if (this._kick) this._kick();
+    }
   },
 
   pulse() {

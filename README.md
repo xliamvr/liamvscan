@@ -57,13 +57,16 @@ awan, partikel, dan peleton prajurit kecil (zirah, helm berplume, tombak,
 perisai) yang patroli mengelilingi benteng plus dua penjaga gerbang — di
 pulau yang jelas mengambang dengan bob naik-turun, bayangan lembut di
 bawahnya, dan batu-batu kecil melayang. Tema Olympus gold + putih: batu
-putih, atap/bendera emas. Tema Tartarus ungu gelap: batu gelap, atap
+krem hangat, atap/bendera antique gold dengan tone mapping filmik agar
+tidak silau. Tema Tartarus ungu gelap: batu gelap, atap
 ungu, kristal ungu menyala. Saklar tema mengganti palet tanpa ganti file. Render dijeda
 saat tab Home tidak aktif atau halaman tersembunyi (hemat baterai). Bila
 WebGL/Three.js gagal dimuat, gambar kerajaan OLF
 (`assets/kingdoms/olympus.webp` / `tartarus.webp`) ditampilkan sebagai
-fallback. Three.js dimuat dari CDN dengan guard kegagalan, sama seperti
-library scanner/Excel.
+fallback. Three.js r128 (MIT) ditanam lokal di `js/vendor/three.min.js`
+dan ikut ter-cache service worker, jadi kastil tampil tanpa CDN dan saat
+offline; watchdog piksel membuktikan frame 3D benar-benar terlukis,
+selain itu gambar fallback yang tampil — area tengah tidak pernah kosong.
 
 Catatan iPhone: scanner berjalan di Safari iOS (Chrome/Firefox iOS 15.1+),
 buka langsung di Safari bukan browser dalam aplikasi chat. Senter tidak
@@ -127,10 +130,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=311`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=312`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.1.1
+Project ID: `com.xliamvr.scan` · Versi 3.1.2
