@@ -32,7 +32,62 @@
     il: { fill: 'FFF200', border: BORDER_THIN,
       alignment: { horizontal: 'center' } },
     ilYellowTotal: { font: { size: 10, bold: true }, fill: 'FFF200',
-      border: BORDER_THIN, alignment: { horizontal: 'center' } }
+      border: BORDER_THIN, alignment: { horizontal: 'center' } },
+    // --- IL SSFE profesional (v3.9.2) ---
+    ilTitle: { font: { size: 15, bold: true, color: 'FFFFFF' }, fill: '1F3864',
+      alignment: { horizontal: 'center', vertical: 'center' } },
+    ilHeadBlue: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: '2E75B6',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilHeadGreen: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: '548235',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilHeadPink: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: 'BF4D8F',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilHeadCyan: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: '0E7C86',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilHeadLight: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: '7A9A01',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilSubBlue: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'D9E2F3',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilSubGreen: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'E2EFDA',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilSubPink: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'FCE4F0',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilSubCyan: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'D5F0F2',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilSubLight: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'EEF5D6',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    ilCell: { font: { size: 11 }, fill: 'FFFFFF', border: BORDER_THIN,
+      alignment: { horizontal: 'center', vertical: 'center' } },
+    ilCellAlt: { font: { size: 11 }, fill: 'EDF2FA', border: BORDER_THIN,
+      alignment: { horizontal: 'center', vertical: 'center' } },
+    ilLeft: { font: { size: 11 }, fill: 'FFFFFF', border: BORDER_THIN,
+      alignment: { horizontal: 'left', vertical: 'center' } },
+    ilLeftAlt: { font: { size: 11 }, fill: 'EDF2FA', border: BORDER_THIN,
+      alignment: { horizontal: 'left', vertical: 'center' } },
+    ilBrand: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'FFFFFF',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilBrandAlt: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'EDF2FA',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilValue: { font: { size: 11, bold: true, color: '375623' }, fill: 'F4F9E3',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilApparel: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: 'FF0000',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilFootwear: { font: { size: 11, bold: true, color: '1F3864' }, fill: '00D5E8',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilSummaryTitle: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: '1F3864',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilSummary: { font: { size: 11 }, fill: 'FFF4DE', border: BORDER_THIN,
+      alignment: { horizontal: 'center', vertical: 'center' } },
+    ilSummaryAlt: { font: { size: 11 }, fill: 'FFFFFF', border: BORDER_THIN,
+      alignment: { horizontal: 'center', vertical: 'center' } },
+    ilSummaryLabel: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'FFF4DE',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilSummaryLabelAlt: { font: { size: 11, bold: true, color: '1F3864' }, fill: 'FFFFFF',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    ilTotal: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: 'BF8F00',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    rawHeader: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: '1F3864',
+      border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } }
   };
 
   function escXml(v) {
@@ -171,6 +226,7 @@
     var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
       '<sheetPr>' +
+      (sheet.tabColor ? '<tabColor rgb="FF' + sheet.tabColor + '"/>' : '') +
       (sheet.print && sheet.print.fitToPage
         ? '<pageSetUpPr fitToPage="1"/>' : '<pageSetUpPr/>') +
       '</sheetPr><dimension ref="' + dim + '"/>';

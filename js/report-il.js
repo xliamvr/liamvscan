@@ -1,4 +1,4 @@
-// LIAMVSCAN REPORT IL SSFE v3.9.1 — MSR 3 bulan + EOH, lokal di browser.
+// LIAMVSCAN REPORT IL SSFE v3.9.2 — MSR 3 bulan + EOH, lokal di browser.
 (function (global) {
   'use strict';
   var BRAND_ORDER = ['DIADORA','AIRWALK','LOTTO','SKECHERS','REEBOK','PUMA','ASTEC'];
@@ -182,48 +182,57 @@
     return {v:s};
   }
   function rawSheet(name,raw){
-    return {name:name,rows:(raw||[]).map(function(r){return (r||[]).map(rawCell);}),
-      cols:[16,20,22,22,52,16,14,10,16,10]};
+    var rows=(raw||[]).map(function(r,ri){return (r||[]).map(function(v){
+      var c=rawCell(v); if(ri===0){c=c||{v:''};c.s='rawHeader';} return c;});});
+    var width=rows.reduce(function(m,r){return Math.max(m,r.length);},0);
+    var lastCol=String.fromCharCode(64+Math.max(width,1));
+    return {name:name,rows:rows,cols:[16,20,22,22,52,16,14,10,16,10],
+      freezeRows:1,tabColor:'1F3864',
+      autoFilter:rows.length?'A1:'+lastCol+rows.length:null};
   }
 
   function buildSheets(msr,eoh,result){
     var rows=[];
     var title='IL SSFE SS YOGYA KUNINGAN / SSFE ( EOH '+(eoh.date?eoh.date.short:'-')+' )';
-    rows.push([{v:title,s:'ilTitle'}]);
-    rows.push([null,null,null,null,
+    rows.push([{v:title,s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'},{s:'ilTitle'}]);
+    rows.push([{s:'ilHeadBlue'},{s:'ilHeadBlue'},{s:'ilHeadBlue'},{s:'ilHeadBlue'},
       {v:'Sales '+(msr.period||'-'),s:'ilHeadGreen'},{s:'ilHeadGreen'},
       {v:'Avg Monthly Sales',s:'ilHeadPink'},{s:'ilHeadPink'},
       {v:'EOH '+(eoh.date?eoh.date.short:'-'),s:'ilHeadCyan'},
       {v:'IL',s:'ilHeadLight'}]);
     rows.push(['Store Code','Store Name','Brand','Product Division','Qty','Value','Qty','Value','Qty','IL (bulan)'].map(function(h,i){
-      return {v:h,s:i<4?'ilHeadBlue':(i<6?'ilHeadGreen':(i<8?'ilHeadPink':(i<9?'ilHeadCyan':'ilHeadLight')))};
+      return {v:h,s:i<4?'ilSubBlue':(i<6?'ilSubGreen':(i<8?'ilSubPink':(i<9?'ilSubCyan':'ilSubLight')))};
     }));
+    var brandBlock=-1,prevBrand=null;
     result.rows.forEach(function(r,idx){
-      var rn=idx+4,grey=idx%2===1;
-      var base=grey?'ilCellGrey':'ilCell',left=grey?'ilLeftGrey':'ilLeft';
+      var rn=idx+4;
+      if(r.brand!==prevBrand){brandBlock++;prevBrand=r.brand;}
+      var alt=brandBlock%2===1;
+      var base=alt?'ilCellAlt':'ilCell',left=alt?'ilLeftAlt':'ilLeft',brandStyle=alt?'ilBrandAlt':'ilBrand';
       var divStyle=r.division==='APPAREL'?'ilApparel':(r.division==='FOOTWEAR'?'ilFootwear':base);
       rows.push([
-        {v:'SSFE',s:base},{v:'SSFE SS YOGYA KUNINGAN',s:left},{v:r.brand,s:base},{v:r.division,s:divStyle},
+        {v:'SSFE',s:base},{v:'SSFE SS YOGYA KUNINGAN',s:left},{v:r.brand,s:brandStyle},{v:r.division,s:divStyle},
         {f:"SUMIFS('MSR 3 BLN'!$G:$G,'MSR 3 BLN'!$A:$A,$C"+rn+",'MSR 3 BLN'!$B:$B,$D"+rn+")",s:base,z:'#,##0'},
         {f:"SUMIFS('MSR 3 BLN'!$I:$I,'MSR 3 BLN'!$A:$A,$C"+rn+",'MSR 3 BLN'!$B:$B,$D"+rn+")",s:base,z:'#,##0'},
         {f:'IFERROR(E'+rn+'/3,0)',s:base,z:'#,##0.0'},
         {f:'IFERROR(F'+rn+'/3,0)',s:base,z:'#,##0'},
         {f:'SUMIFS(EOH!$'+eoh.cols.qtyLetter+':$'+eoh.cols.qtyLetter+',EOH!$A:$A,$C'+rn+',EOH!$B:$B,$D'+rn+')',s:base,z:'#,##0'},
-        {f:'IF(G'+rn+'=0,"",IFERROR(I'+rn+'/G'+rn+',""))',s:base,z:'0.0'}
+        {f:'IF(G'+rn+'=0,"",IFERROR(I'+rn+'/G'+rn+',""))',s:'ilValue',z:'0.0'}
       ]);
     });
     var firstData=4,lastData=3+result.rows.length;
     var sumTitleRow=lastData+1;
-    var titleRow=[];titleRow[4]={v:'RINGKASAN PER DIVISION',s:'ilSummaryTitle'};
+    var titleRow=[];for(var tc=4;tc<10;tc++)titleRow[tc]={s:'ilSummaryTitle'};titleRow[4]={v:'RINGKASAN PER DIVISION',s:'ilSummaryTitle'};
     rows.push(titleRow);
     result.summary.forEach(function(r,idx){
-      var rn=sumTitleRow+1+idx,row=[];
-      row[4]={v:r.division,s:'ilCell'};
-      row[5]={s:'ilCell'};
-      row[6]={f:'SUMIF($D$'+firstData+':$D$'+lastData+',$E'+rn+',$G$'+firstData+':$G$'+lastData+')',s:'ilCell',z:'#,##0.0'};
-      row[7]={f:'SUMIF($D$'+firstData+':$D$'+lastData+',$E'+rn+',$H$'+firstData+':$H$'+lastData+')',s:'ilCell',z:'#,##0'};
-      row[8]={f:'SUMIF($D$'+firstData+':$D$'+lastData+',$E'+rn+',$I$'+firstData+':$I$'+lastData+')',s:'ilCell',z:'#,##0'};
-      row[9]={f:'IF(G'+rn+'=0,"",IFERROR(I'+rn+'/G'+rn+',""))',s:'ilCell',z:'0.0'};
+      var rn=sumTitleRow+1+idx,row=[],sAlt=idx%2===1;
+      var sBase=sAlt?'ilSummaryAlt':'ilSummary',sLabel=sAlt?'ilSummaryLabelAlt':'ilSummaryLabel';
+      row[4]={v:r.division,s:sLabel};
+      row[5]={s:sBase};
+      row[6]={f:'SUMIF($D$'+firstData+':$D$'+lastData+',$E'+rn+',$G$'+firstData+':$G$'+lastData+')',s:sBase,z:'#,##0.0'};
+      row[7]={f:'SUMIF($D$'+firstData+':$D$'+lastData+',$E'+rn+',$H$'+firstData+':$H$'+lastData+')',s:sBase,z:'#,##0'};
+      row[8]={f:'SUMIF($D$'+firstData+':$D$'+lastData+',$E'+rn+',$I$'+firstData+':$I$'+lastData+')',s:sBase,z:'#,##0'};
+      row[9]={f:'IF(G'+rn+'=0,"",IFERROR(I'+rn+'/G'+rn+',""))',s:sBase,z:'0.0'};
       rows.push(row);
     });
     var totRow=sumTitleRow+1+result.summary.length;
@@ -238,7 +247,7 @@
     for(var i=0;i<=result.summary.length;i++)merges.push('E'+(firstSum+i)+':F'+(firstSum+i));
     var heights={0:24,1:20,2:28};
     return {fileName:'IL SSFE.xlsx',sheets:[
-      {name:'IL SSFE',rows:rows,cols:[11,30,14,20,11,16,11,16,11,11],merges:merges,rowHeights:heights,
+      {name:'IL SSFE',tabColor:'BF8F00',freezeRows:3,rows:rows,cols:[11,30,14,20,11,16,11,16,11,11],merges:merges,rowHeights:heights,
        print:{fitToPage:true,area:'$A$1:$J$'+totRow,orientation:'landscape',paperSize:9,
          fitToWidth:1,fitToHeight:1,horizontalCentered:true,
          margins:{left:0.25,right:0.25,top:0.4,bottom:0.4,header:0.2,footer:0.2}}},
