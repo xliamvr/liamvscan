@@ -50,7 +50,7 @@ function parseStock(rows){
 function autoSide(name){var n=String(name||'').trim().toUpperCase();
  if(/^(FLOOR|DISPLAY)-/.test(n))return 'floor';
  if(/^(STORAGE|GUDANG)-/.test(n))return 'storage';
- return 'none';}
+ return 'floor';} // tanpa awalan zona: default FLOOR, ditandai di UI
 function scanFloorMap(locations,mapping){
  var map={floor:{},storage:{}};
  Object.entries(locations||{}).forEach(function(entry){
@@ -66,6 +66,32 @@ function scanFloorMap(locations,mapping){
 function selisih(qty,floor,storage){
  if((floor===null||floor===undefined||floor==='')&&(storage===null||storage===undefined||storage===''))return null;
  return (Number(floor)||0)+(Number(storage)||0)-(Number(qty)||0);
+}
+function scanOnlyResult(locations,articles,mapping){
+ var map=scanFloorMap(locations,mapping);var arts={};
+ Object.keys(map.floor).concat(Object.keys(map.storage)).forEach(function(a){arts[a]=true;});
+ var master={};
+ Object.values(articles||{}).forEach(function(a){var code=String(a.kodeArtikel||'').toUpperCase();var art=code.length>3?code.slice(0,-3):code;
+  if(!master[art])master[art]={brand:String(a.brand||'').toUpperCase(),category:String(a.subCategory||'').toUpperCase(),description:String(a.namaArtikel||art),price:Number(a.harga)||0,qty:0};
+  master[art].qty+=Number(a.systemQty)||0; if(!master[art].price&&a.harga)master[art].price=Number(a.harga)||0;});
+ var items=Object.keys(arts).sort().map(function(art){var m=master[art];
+  return{brand:(m&&m.brand)||'SCAN',category:(m&&m.category)||'',artikel:art,description:m?m.description:art,
+   price:m?m.price:0,disc:discOf(m?m.price:0),qty:m?m.qty:0,scanOnly:!m};});
+ var brands={};items.forEach(function(it){if(!brands[it.brand])brands[it.brand]={brand:it.brand,items:0,qty:0,categories:{}};
+  brands[it.brand].items++;brands[it.brand].qty+=it.qty;var c=brands[it.brand].categories;
+  if(!c[it.category])c[it.category]={category:it.category,items:0,qty:0};c[it.category].items++;c[it.category].qty+=it.qty;});
+ return{date:null,grandQty:null,dataRows:0,truncatedRows:0,items:items,scanOnly:true,
+  brands:Object.keys(brands).sort().map(function(b){var x=brands[b];x.categories=Object.keys(x.categories).sort().map(function(c){return x.categories[c];});return x;}),
+  totalQty:items.reduce(function(a,it){return a+it.qty;},0),match:false};
+}
+function unknownScanned(result,locations,mapping){
+ if(!result||result.scanOnly)return[];
+ var known={};result.items.forEach(function(it){known[it.artikel]=true;});
+ var map=scanFloorMap(locations,mapping);var out=[];
+ Object.keys(map.floor).concat(Object.keys(map.storage)).forEach(function(a){
+  if(known[a]||out.some(function(x){return x.artikel===a;}))return;
+  out.push({artikel:a,floor:map.floor[a]||0,storage:map.storage[a]||0});});
+ return out.sort(function(a,b){return a.artikel.localeCompare(b.artikel);});
 }
 function brandSheet(brand,items,values,date,category){
  var rows=[];var heights={0:26,1:30};
@@ -119,13 +145,13 @@ function buildSheets(result,values,onlyBrand,onlyCategory){
  var name=onlyBrand?('Final Stock Opname '+onlyBrand+(onlyCategory?' - '+onlyCategory:'')+'.xlsx'):'Final Stock Opname.xlsx';
  return{fileName:name,sheets:sheets};
 }
-var pure={parseStock:parseStock,cleanDesc:cleanDesc,discOf:discOf,scanFloorMap:scanFloorMap,autoSide:autoSide,selisih:selisih,buildSheets:buildSheets,fmt:fmt};
+var pure={parseStock:parseStock,cleanDesc:cleanDesc,discOf:discOf,scanFloorMap:scanFloorMap,autoSide:autoSide,selisih:selisih,buildSheets:buildSheets,scanOnlyResult:scanOnlyResult,unknownScanned:unknownScanned,fmt:fmt};
 global.LiamReportFinalPure=pure;
 if(typeof module!=='undefined'&&module.exports)module.exports=pure;
 if(typeof document==='undefined')return;
 var esc=function(v){return typeof global.liamEscapeHtml==='function'?global.liamEscapeHtml(v):
  String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
-var state={file:null,result:null,values:{},brand:null,category:null,scanFill:true,mapping:{},origin:{}};
+var state={file:null,result:null,values:{},brand:null,category:null,scanFill:true,mapping:{},origin:{},manual:{}};
 function setStatus(html){var el=document.getElementById('fsoStatus');if(el)el.innerHTML=html;}
 function readRows(file){return new Promise(function(resolve,reject){
  if(typeof global.XLSX==='undefined')return reject(new Error('Library Excel (SheetJS) belum termuat. Periksa koneksi lalu muat ulang.'));
@@ -145,9 +171,10 @@ function applyScanFill(){
  var sessions=sessionList();var filled=0;state.origin={};
  state.result.items.forEach(function(it){
   var key=it.brand+'|'+it.category+'|'+it.artikel;if(!state.values[key])state.values[key]={};
-  delete state.values[key].floor;delete state.values[key].storage;
-  if(map.floor[it.artikel]!==undefined){state.values[key].floor=map.floor[it.artikel];filled++;}
-  if(map.storage[it.artikel]!==undefined){state.values[key].storage=map.storage[it.artikel];filled++;}
+  if(!state.manual[key+'|floor'])delete state.values[key].floor;
+  if(!state.manual[key+'|storage'])delete state.values[key].storage;
+  if(!state.manual[key+'|floor']&&map.floor[it.artikel]!==undefined){state.values[key].floor=map.floor[it.artikel];filled++;}
+  if(!state.manual[key+'|storage']&&map.storage[it.artikel]!==undefined){state.values[key].storage=map.storage[it.artikel];filled++;}
   var parts=[];
   sessions.forEach(function(sess){
    if(sess.side==='none')return;var loc=db().locations[sess.id];var sum=0;
@@ -160,18 +187,26 @@ function applyScanFill(){
 }
 function render(){
  var box=document.getElementById('fsoResult');if(!box||!state.result)return;
- var r=state.result;if(!state.brand&&r.brands.length)state.brand=r.brands[0].brand;
+ var r=state.result;if(!state.brand&&r.brands.length)state.brand=(r.brands.find(function(b){return b.brand!=='SCAN';})||r.brands[0]).brand;
  var html='<p class="rs-period-label">Final Stock Opname · '+(r.date?esc(r.date):'tanggal tidak terbaca')+
   ' · '+fmt(r.items.length)+' item · qty '+fmt(r.totalQty)+'</p>';
+ if(r.scanOnly)html+='<div class="my-warn"><h4 class="rs-h">'+LiamIcons.icon('warn','ic-sm')+' Mode scan otomatis</h4><ul><li>File stok belum di-upload: tabel ini dari hasil scan terkini, QTY sistem diambil dari master bila artikelnya ada. Upload file stok untuk QTY sistem resmi.</li></ul></div>';
+ var flowMap=scanFloorMap(db().locations,state.mapping);
+ var flowFloor=Object.values(flowMap.floor).reduce(function(a,b){return a+b;},0);
+ var flowStorage=Object.values(flowMap.storage).reduce(function(a,b){return a+b;},0);
+ html+='<div class="rs-slot"><b>Aliran otomatis Scan → Final + Lokasi</b><p class="rs-slot-sub">Sesi scan yang sama dipakai menu Scan, Final Stock Opname, dan blok rak Lokasi (nama rak = kunci bersama). Total terpetakan: <b>FLOOR '+fmt(flowFloor)+' pcs</b> · <b>STORAGE '+fmt(flowStorage)+' pcs</b>. Berubah mengikuti scan baru, tanpa upload ulang.</p></div>';
+ var unknown=unknownScanned(r,db().locations,state.mapping);
+ if(unknown.length){html+='<div class="my-warn"><h4 class="rs-h">'+LiamIcons.icon('warn','ic-sm')+' Artikel scan tidak ada di file stok ('+fmt(unknown.length)+')</h4><ul>'+
+  unknown.map(function(u){return '<li>'+esc(u.artikel)+' — FLOOR '+fmt(u.floor)+' · STORAGE '+fmt(u.storage)+'</li>';}).join('')+'</ul></div>';}
  if(r.truncatedRows)html+='<div class="my-warn"><h4 class="rs-h">'+LiamIcons.icon('warn','ic-sm')+' Catatan</h4><ul><li>'+
   fmt(r.truncatedRows)+' baris sumber deskripsinya terpotong di kurung musim; nama dipotong sebelum tanda kurung.</li></ul></div>';
  html+='<label class="fso-toggle"><input type="checkbox" id="fsoScanToggle" '+(state.scanFill?'checked':'')+
   ' onchange="LiamReportFinal.toggleScan(this.checked)"/> <span><b>Isi FLOOR/STORAGE dari hasil scan</b><br/>'+
-  '<small>Sesi scan dipetakan ke FLOOR/STORAGE di bawah, digabung per artikel, tetap bisa dikoreksi manual per baris. Tanpa saklar ini FLOOR/STORAGE kosong untuk tulis tangan.</small></span></label>';
- html+='<div class="rs-slot"><b>Pemetaan sesi scan → FLOOR / STORAGE</b><p class="rs-slot-sub">Nama sesi dianjurkan zona-brand-nomor, contoh <b>FLOOR-SKE-01</b>, <b>FLOOR-REE-01</b>, <b>STORAGE-01</b>, <b>DISPLAY-01</b>. Awalan FLOOR-/DISPLAY- otomatis masuk FLOOR, STORAGE-/GUDANG- masuk STORAGE; sesi lain pilih manual. Pemetaan bisa diubah.</p>';
+  '<small>Sesi scan dipetakan ke FLOOR/STORAGE di bawah, digabung per artikel, tetap bisa dikoreksi manual per baris. Saklar ini bawaan menyala; matikan hanya bila mau kosong untuk tulis tangan.</small></span></label>';
+ html+='<div class="rs-slot"><b>Pemetaan sesi scan → FLOOR / STORAGE</b><p class="rs-slot-sub">Nama sesi dianjurkan zona-brand-nomor, contoh <b>FLOOR-SKE-01</b>, <b>FLOOR-REE-01</b>, <b>STORAGE-01</b>, <b>DISPLAY-01</b>. Awalan FLOOR-/DISPLAY- otomatis masuk FLOOR, STORAGE-/GUDANG- masuk STORAGE; sesi tanpa awalan zona otomatis masuk FLOOR (ditandai). Pemetaan bisa diubah bila perlu, tidak wajib.</p>';
  var sessions=sessionList();
  if(!sessions.length)html+='<p class="muted-text">Belum ada sesi scan. Buat sesi di menu Scan dengan nama seperti FLOOR-SKE-01 atau STORAGE-01.</p>';
- sessions.forEach(function(sess){html+='<div class="fso-map-row"><span><b>'+esc(sess.name)+'</b> · '+fmt(sess.total)+' pcs scan</span><select class="fso-select" onchange="LiamReportFinal.setMapping(\''+esc(sess.id)+'\',this.value)">'+['floor','storage','none'].map(function(side){return '<option value="'+side+'"'+(sess.side===side?' selected':'')+'>'+(side==='floor'?'FLOOR':side==='storage'?'STORAGE':'Tidak dipakai')+'</option>';}).join('')+'</select></div>';});
+ sessions.forEach(function(sess){html+='<div class="fso-map-row"><span><b>'+esc(sess.name)+'</b> · '+fmt(sess.total)+' pcs scan'+(autoSide(sess.name)==='floor'&&!/^(FLOOR|DISPLAY)-/i.test(sess.name)?' · <small>tanpa awalan zona → FLOOR</small>':'')+'</span><select class="fso-select" onchange="LiamReportFinal.setMapping(\''+esc(sess.id)+'\',this.value)">'+['floor','storage','none'].map(function(side){return '<option value="'+side+'"'+(sess.side===side?' selected':'')+'>'+(side==='floor'?'FLOOR':side==='storage'?'STORAGE':'Tidak dipakai')+'</option>';}).join('')+'</select></div>';});
  html+='</div>';
  html+='<div class="rs-table-wrap"><table class="rs-table"><thead><tr><th>Brand</th><th class="num">Item</th><th class="num">Qty</th><th>Export</th></tr></thead><tbody>';
  r.brands.forEach(function(b){
@@ -214,7 +249,7 @@ global.LiamReportFinal={
   if(!state.file)return alert('Pilih file export stok dulu.');
   var btn=document.getElementById('fsoProcessBtn');if(btn){btn.disabled=true;btn.textContent='Memproses…';}
   readRows(state.file).then(function(rows){
-   state.result=parseStock(rows);state.values={};state.brand=null;state.category=null;
+   state.result=parseStock(rows);state.values={};state.manual={};state.brand=null;state.category=null;
    var filled=state.scanFill?applyScanFill():0;
    setStatus('<b>'+esc(state.file.name)+'</b><br/>'+fmt(state.result.dataRows)+' baris data · tanggal '+
     esc(state.result.date||'tidak terbaca')+' · '+fmt(state.result.items.length)+' item · qty '+fmt(state.result.totalQty)+
@@ -235,6 +270,7 @@ global.LiamReportFinal={
  setMapping:function(id,side){state.mapping[id]=side;if(state.scanFill&&state.result)applyScanFill();render();},
  setValue:function(key,field,value){
   if(!state.values[key])state.values[key]={};
+  state.manual[key+'|'+field]=true;
   if(value===''||value===null)delete state.values[key][field];else state.values[key][field]=Number(value);
   render();
  },
@@ -247,6 +283,11 @@ global.LiamReportFinal={
    a.href=url;a.download=built.fileName;document.body.appendChild(a);a.click();a.remove();
    setTimeout(function(){URL.revokeObjectURL(url);},4000);
   }).catch(function(err){alert('Export gagal: '+(err&&err.message?err.message:err));});
+ },
+ refresh:function(){
+  if(!state.result||state.result.scanOnly){state.result=scanOnlyResult(db().locations,db().articles,state.mapping);}
+  if(state.scanFill)applyScanFill();
+  if(state.result.items.length||sessionList().length)render();
  },
  _state:state,_pure:pure
 };

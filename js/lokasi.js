@@ -68,7 +68,7 @@ const LiamLokasi = {
       if (!name) return;
       if (!map[name]) {
         const zone = /^(FLOOR|DISPLAY)-/.test(name) ? 'FLOOR'
-          : /^(STORAGE|GUDANG)-/.test(name) ? 'STORAGE' : null;
+          : /^(STORAGE|GUDANG)-/.test(name) ? 'STORAGE' : 'FLOOR';
         map[name] = { name, zone, x: null, y: null, w: null, h: null };
         changed = true;
       }

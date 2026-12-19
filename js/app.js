@@ -172,6 +172,7 @@ const LiamApp = {
     this.renderKamusList();
     if (window.LiamLokasi) LiamLokasi.render();
     if (window.LiamAbsensi) LiamAbsensi.renderHome();
+    if (window.LiamReportFinal) LiamReportFinal.refresh();
   },
 
   // ==========================================================================

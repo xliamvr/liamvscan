@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=310" />
+  <link rel="manifest" href="./manifest.json?v=3101" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=310" />
-  <link rel="stylesheet" href="./css/style.css?v=310" />
+  <link rel="stylesheet" href="./css/themes.css?v=3101" />
+  <link rel="stylesheet" href="./css/style.css?v=3101" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=310"></script>
+  <script defer src="./js/vendor/three.min.js?v=3101"></script>
 </head>
 <body>
 
@@ -230,12 +230,12 @@
       <section class="glass-panel" id="panelReportFinalSo">
         <h3 class="panel-title"><i data-icon="finalcheck"></i> Final Stock Opname</h3>
         <p class="muted-text">Upload export stok Crystal Reports (.xls/.xlsx/.csv). Hasilnya PLU per brand: ARTIKEL, DESCRIPTION, PRICE, DISC, QTY, FLOOR, STORAGE, SELISIH — terverifikasi ke Grand Total, tanggal dibaca dari header baris 1 di dalam file. File hanya diproses lokal di perangkat ini.</p>
-        <p class="muted-text">Hasil scanmu juga masuk ke sini: saklar <b>Isi FLOOR/STORAGE dari hasil scan</b> memetakan sesi scan ke FLOOR atau STORAGE (nama sesi FLOOR-SKE-01 / STORAGE-01 terpetakan otomatis, bisa diubah, koreksi manual per baris tetap bisa). Tanpa saklar itu FLOOR/STORAGE kosong untuk tulis tangan.</p>
+        <p class="muted-text">Hasil scanmu <b>otomatis</b> masuk ke sini tanpa diisi manual: sesi FLOOR-SKE-01 / DISPLAY-01 masuk FLOOR, STORAGE-01 / GUDANG-01 masuk STORAGE, sesi tanpa awalan zona masuk FLOOR. Sesi yang sama juga tampil sebagai blok rak di menu Lokasi. File stok hanya sumber QTY sistem resmi; tanpa file pun tabel terisi dari scan terkini.</p>
         <div class="rs-slot">
           <b>File Export Stok (Stock Position Report)</b>
           <p class="rs-slot-sub">Satu file untuk semua brand; export bisa per brand atau semua brand sekaligus.</p>
           <input type="file" id="fsoFile" accept=".xls,.xlsx,.csv" onchange="LiamReportFinal.onFileChange(event)" />
-          <div class="rs-status" id="fsoStatus">Belum ada file dipilih.</div>
+          <div class="rs-status" id="fsoStatus">Otomatis terisi dari hasil scan terkini. Upload file stok untuk QTY sistem resmi.</div>
         </div>
         <button class="btn btn-accent btn-full" id="fsoProcessBtn" onclick="LiamReportFinal.process()"><i data-icon="gear"></i> Proses Final Stock Opname</button>
         <div id="fsoResult" hidden></div>
@@ -506,7 +506,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti <i data-icon="chevron" data-icon-class="ic-sm"></i></span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.10.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.10.1</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -597,20 +597,20 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i data-icon="scan"></i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/icons.js?v=310"></script>
-  <script defer src="./js/theme.js?v=310"></script>
-  <script defer src="./js/db.js?v=310"></script>
-  <script defer src="./js/excel.js?v=310"></script>
-  <script defer src="./js/scanner.js?v=310"></script>
-  <script defer src="./js/kingdom3d.js?v=310"></script>
-  <script defer src="./js/lokasi.js?v=310"></script>
-  <script defer src="./js/report-sales.js?v=310"></script>
-  <script defer src="./js/report-mtd-ytd.js?v=310"></script>
-  <script defer src="./js/xlsx-writer.js?v=310"></script>
-  <script defer src="./js/report-broken.js?v=310"></script>
-  <script defer src="./js/report-il.js?v=310"></script>
-  <script defer src="./js/report-final.js?v=310"></script>
-  <script defer src="./js/absensi.js?v=310"></script>
-  <script defer src="./js/app.js?v=310"></script>
+  <script defer src="./js/icons.js?v=3101"></script>
+  <script defer src="./js/theme.js?v=3101"></script>
+  <script defer src="./js/db.js?v=3101"></script>
+  <script defer src="./js/excel.js?v=3101"></script>
+  <script defer src="./js/scanner.js?v=3101"></script>
+  <script defer src="./js/kingdom3d.js?v=3101"></script>
+  <script defer src="./js/lokasi.js?v=3101"></script>
+  <script defer src="./js/report-sales.js?v=3101"></script>
+  <script defer src="./js/report-mtd-ytd.js?v=3101"></script>
+  <script defer src="./js/xlsx-writer.js?v=3101"></script>
+  <script defer src="./js/report-broken.js?v=3101"></script>
+  <script defer src="./js/report-il.js?v=3101"></script>
+  <script defer src="./js/report-final.js?v=3101"></script>
+  <script defer src="./js/absensi.js?v=3101"></script>
+  <script defer src="./js/app.js?v=3101"></script>
 </body>
 </html>
