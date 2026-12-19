@@ -19,7 +19,8 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   orb-nya berdenyut saat scan berhasil), sapaan, progres hitung, dan
   jalan pintas menu.
 - **Report** — hub kartu menu tertata: **Sales YKN**, **Analisa BPA MTD YTD**,
-  **Broken Size**, **IL SSFE** (MSR 3 bulan + EOH), dan **Ringkasan Stok
+  **Broken Size**, **IL SSFE** (MSR 3 bulan + EOH), **Final Stock Opname**
+  (PLU per brand dari export stok; FLOOR bisa diisi dari hasil scan), dan **Ringkasan Stok
   Opname** (hero kastil, kartu metrik gauge artikel klop + grafik pcs per
   lokasi dari data scan nyata). Ketuk kartu untuk membuka sub-halamannya,
   tombol kembali untuk balik ke hub; hasil upload tetap bertahan di DOM.
@@ -82,6 +83,14 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   akhir MSR, brand/division baru. Export `IL SSFE.xlsx` 3 sheet
   (IL SSFE siap print A4 landscape fit 1 halaman, MSR 3 BLN, EOH)
   rumus SUMIFS hidup via penulis OOXML sendiri.
+  Panel **Final Stock Opname** menerima export stok Crystal: artikel =
+  kode sebelum "/" tanpa 3 karakter terakhir (size digabung), deskripsi
+  dipotong sampai kurung musim, DISC dari 3 digit terakhir harga, PLU per
+  brand ARTIKEL|DESCRIPTION|PRICE|DISC|QTY|FLOOR|STORAGE|SELISIH rumus
+  hidup (kosong bila FLOOR/STORAGE kosong, minus merah plus biru), TOTAL
+  SUM, export per brand atau semua brand satu workbook, A4 landscape fit
+  1 halaman lebar, judul+header ulang tiap halaman. Saklar "Isi FLOOR
+  dari hasil scan" menggabungkan sesi scan per artikel ke FLOOR.
   Push notifikasi pengingat belum aktif; jam pengingat baru tersimpan lokal.
 - **Scan** (orb menyala di tengah menu lengkung) — scanner barcode kamera
   (html5-qrcode, mode Auto/Single, senter, bunyi + getar), input manual,
@@ -204,10 +213,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=392`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=310`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.9.2
+Project ID: `com.xliamvr.scan` · Versi 3.10.0

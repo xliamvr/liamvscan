@@ -7,6 +7,7 @@
 // ============================================================================
 
 const LIAM_HOME_LOC_KEY = 'liamvscan_home_loc_v1';
+const LIAM_RACK_MAP_KEY = 'liamvscan_rack_map_v1';
 
 const LiamLokasi = {
   selectedArticle: null,   // kodeArtikel yang sedang ditandai di denah
@@ -52,8 +53,35 @@ const LiamLokasi = {
     this.render();
   },
 
+  // ---------- struktur denah arsitek (posisi menyusul dari Liam) ----------
+  // Kunci = nama rak (mis. FLOOR-SKE-01). x/y/w/h masih null sampai map
+  // arsitek dikirim; jangan mengarang layout fisik dari data ini.
+  rackMap() {
+    let map = {};
+    try {
+      const parsed = JSON.parse(localStorage.getItem(LIAM_RACK_MAP_KEY) || '{}');
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) map = parsed;
+    } catch (e) { console.warn('Data denah rak rusak dan diabaikan:', e); }
+    let changed = false;
+    Object.values(LiamDB.locations).forEach((loc) => {
+      const name = String(loc.noLokasi || '').trim().toUpperCase();
+      if (!name) return;
+      if (!map[name]) {
+        const zone = /^(FLOOR|DISPLAY)-/.test(name) ? 'FLOOR'
+          : /^(STORAGE|GUDANG)-/.test(name) ? 'STORAGE' : null;
+        map[name] = { name, zone, x: null, y: null, w: null, h: null };
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(LIAM_RACK_MAP_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    return map;
+  },
+
   // ---------- data turunan ----------
   sortedLocations() {
+    this.rackMap();
     return Object.values(LiamDB.locations)
       .sort((a, b) => String(a.noLokasi).localeCompare(String(b.noLokasi), 'id', { numeric: true }));
   },

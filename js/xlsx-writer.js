@@ -86,6 +86,23 @@
       border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
     ilTotal: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: 'BF8F00',
       border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    // --- Final Stock Opname (v3.10.0) Arial 10 ---
+    fsoTitle: { font: { name: 'Arial', size: 14, bold: true, color: 'FFFFFF' }, fill: '404040',
+      alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoHead: { font: { name: 'Arial', size: 10, bold: true, color: 'FFFFFF' }, fill: '404040', border: BORDER_THIN,
+      alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    fsoCell: { font: { name: 'Arial', size: 10 }, fill: 'FFFFFF', border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoCellAlt: { font: { name: 'Arial', size: 10 }, fill: 'F2F2F2', border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoLeft: { font: { name: 'Arial', size: 10 }, fill: 'FFFFFF', border: BORDER_THIN, alignment: { horizontal: 'left', vertical: 'center', wrapText: true } },
+    fsoLeftAlt: { font: { name: 'Arial', size: 10 }, fill: 'F2F2F2', border: BORDER_THIN, alignment: { horizontal: 'left', vertical: 'center', wrapText: true } },
+    fsoInput: { font: { name: 'Arial', size: 10 }, fill: 'FFF8E1', border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoInputAlt: { font: { name: 'Arial', size: 10 }, fill: 'F2E8C9', border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoSelisih: { font: { name: 'Arial', size: 10, bold: true }, fill: 'FFFFFF', border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoSelisihAlt: { font: { name: 'Arial', size: 10, bold: true }, fill: 'F2F2F2', border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoTotal: { font: { name: 'Arial', size: 10, bold: true, color: 'FFFFFF' }, fill: 'BF8F00', border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center' } },
+    fsoTotalLeft: { font: { name: 'Arial', size: 10, bold: true, color: 'FFFFFF' }, fill: 'BF8F00', border: BORDER_THIN, alignment: { horizontal: 'left', vertical: 'center' } },
+    fsoNeg: { font: { name: 'Arial', size: 10, bold: true, color: 'C00000' } },
+    fsoPos: { font: { name: 'Arial', size: 10, bold: true, color: '0563C1' } },
     rawHeader: { font: { size: 11, bold: true, color: 'FFFFFF' }, fill: '1F3864',
       border: BORDER_THIN, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } }
   };
@@ -114,17 +131,17 @@
     this.fonts = []; this.fills = []; this.borders = [];
     this.numFmts = []; this.xfs = [];
     this.fontIds = {}; this.fillIds = {}; this.borderIds = {};
-    this.numFmtIds = {}; this.xfIds = {};
+    this.numFmtIds = {}; this.xfIds = {}; this.dxfs = []; this.dxfIds = {};
     // Indeks 0..1 fills wajib ada menurut spesifikasi OOXML.
     this.addFill(null); this.addFill('gray125');
     this.xfFor(null, null); // xf 0 = default
   }
   StyleRegistry.prototype.addFont = function (font) {
     var f = font || {};
-    var key = JSON.stringify([f.size || 11, !!f.bold, f.color || '']);
+    var key = JSON.stringify([f.name || 'Calibri', f.size || 11, !!f.bold, f.color || '']);
     if (this.fontIds[key] === undefined) {
       this.fontIds[key] = this.fonts.length;
-      this.fonts.push({ size: f.size || 11, bold: !!f.bold, color: f.color || null });
+      this.fonts.push({ name: f.name || 'Calibri', size: f.size || 11, bold: !!f.bold, color: f.color || null });
     }
     return this.fontIds[key];
   };
@@ -170,6 +187,13 @@
     }
     return this.xfIds[key];
   };
+  StyleRegistry.prototype.dxfFor = function (styleName) {
+    if (this.dxfIds[styleName] === undefined) {
+      this.dxfIds[styleName] = this.dxfs.length;
+      this.dxfs.push(STYLES[styleName] || {});
+    }
+    return this.dxfIds[styleName];
+  };
   StyleRegistry.prototype.toXml = function () {
     var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
@@ -180,7 +204,7 @@
       return '<font>' + (f.bold ? '<b/>' : '') +
         '<sz val="' + f.size + '"/>' +
         (f.color ? '<color rgb="FF' + f.color + '"/>' : '<color theme="1"/>') +
-        '<name val="Calibri"/><family val="2"/><scheme val="minor"/></font>';
+        '<name val="' + escXml(f.name || 'Calibri') + '"/><family val="2"/></font>';
     }).join('') + '</fonts>';
     out += '<fills count="' + this.fills.length + '">' + this.fills.map(function (fill) {
       if (!fill) return '<fill><patternFill patternType="none"/></fill>';
@@ -214,6 +238,14 @@
         (a.wrapText ? ' wrapText="1"' : '') + '/></xf>';
     }).join('') + '</cellXfs>';
     out += '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>';
+    if (this.dxfs.length) {
+      out += '<dxfs count="' + this.dxfs.length + '">' + this.dxfs.map(function (d) {
+        var f = d.font || {};
+        return '<dxf><font>' + (f.bold ? '<b/>' : '') +
+          (f.color ? '<color rgb="FF' + f.color + '"/>' : '') +
+          '<sz val="' + (f.size || 10) + '"/><name val="' + escXml(f.name || 'Calibri') + '"/></font></dxf>';
+      }).join('') + '</dxfs>';
+    }
     out += '</styleSheet>';
     return out;
   };
@@ -285,6 +317,16 @@
           return '<mergeCell ref="' + escXml(m) + '"/>';
         }).join('') + '</mergeCells>';
     }
+    if (sheet.condFmt && sheet.condFmt.length) {
+      sheet.condFmt.forEach(function (cf) {
+        out += '<conditionalFormatting sqref="' + escXml(cf.ref) + '">';
+        cf.rules.forEach(function (rule, i) {
+          out += '<cfRule type="cellIs" operator="' + rule.op + '" priority="' + (i + 1) +
+            '" dxfId="' + registry.dxfFor(rule.style) + '"><formula>' + escXml(rule.formula) + '</formula></cfRule>';
+        });
+        out += '</conditionalFormatting>';
+      });
+    }
     var p = sheet.print;
     if (p) {
       if (p.horizontalCentered) {
@@ -323,6 +365,10 @@
         defined += '<definedName name="_xlnm.Print_Area" localSheetId="' + i +
           '">' + escXml("'" + sheet.name.replace(/'/g, "''") + "'!" +
           sheet.print.area) + '</definedName>';
+      }
+      if (sheet.print && sheet.print.titles) {
+        defined += '<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">' +
+          escXml("'" + sheet.name.replace(/'/g, "''") + "'!" + sheet.print.titles) + '</definedName>';
       }
       if (sheet.autoFilter) {
         defined += '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i +

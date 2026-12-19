@@ -1066,3 +1066,11 @@ html[data-theme="tartarus"] .theme-toggle { color: var(--accent-bright); }
 .abs-holidays b { color: #d64545; }
 .abs-preview-month { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--glass-border); }
 .abs-recap-grid { grid-template-columns: repeat(4, 1fr); }
+
+/* Final Stock Opname */
+.fso-toggle{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--border,rgba(0,0,0,.12));border-radius:14px;margin:12px 0;cursor:pointer}
+.fso-toggle input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.fso-input{width:76px;min-height:40px;border-radius:10px;border:1px solid var(--border,rgba(0,0,0,.18));padding:6px 8px;font:inherit;background:transparent;color:inherit}
+
+.fso-map-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border,rgba(0,0,0,.1))}
+.fso-select{min-height:42px;border-radius:10px;padding:6px 8px;font:inherit}
