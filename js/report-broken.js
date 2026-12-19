@@ -371,7 +371,7 @@
         sumCol('F'), sumCol('G'), sumCol('H'),
         { f: 'IFERROR(F' + tr + '/H' + tr + ',0)', z: '0.00%', s: 'total' },
         { f: 'H' + tr, z: '#,##0', s: 'total' },
-        { v: null, z: '#,##0', s: 'ilTotal' }
+        { v: null, z: '#,##0', s: 'ilYellowTotal' }
       ]);
       print.push([]);
     });

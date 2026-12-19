@@ -18,18 +18,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.json?v=380" />
+  <link rel="manifest" href="./manifest.json?v=390" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="./css/themes.css?v=380" />
-  <link rel="stylesheet" href="./css/style.css?v=380" />
+  <link rel="stylesheet" href="./css/themes.css?v=390" />
+  <link rel="stylesheet" href="./css/style.css?v=390" />
   <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script defer src="./js/vendor/three.min.js?v=380"></script>
+  <script defer src="./js/vendor/three.min.js?v=390"></script>
 </head>
 <body>
 
@@ -135,6 +135,7 @@
           <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('sales')"><span class="quick-ic" data-icon="chart"></span><b>Sales YKN</b><span>10 harian &amp; best seller per brand</span></button>
           <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('mtdytd')"><span class="quick-ic" data-icon="trend"></span><b>Analisa BPA MTD YTD</b><span>Brand &amp; kategori MTD / YTD</span></button>
           <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('broken')"><span class="quick-ic" data-icon="shoe"></span><b>Broken Size</b><span>SKU &amp; qty broken per kategori</span></button>
+          <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('ilssfe')"><span class="quick-ic" data-icon="gauge"></span><b>IL SSFE</b><span>Inventory level dari MSR 3 bulan + EOH</span></button>
           <button class="quick-tile report-menu-tile" onclick="LiamApp.openReportMenu('stok')"><span class="quick-ic" data-icon="boxes"></span><b>Ringkasan Stok Opname</b><span>Progres, analytics &amp; export audit</span></button>
         </div>
       </div>
@@ -198,6 +199,28 @@
         </div>
         <button class="btn btn-accent btn-full" id="bsProcessBtn" onclick="LiamReportBroken.process()"><i data-icon="gear"></i> Proses Broken Size</button>
         <div id="bsResult" hidden></div>
+      </section>
+      </div>
+
+      <div class="report-subpage" id="reportPage-ilssfe" hidden>
+      <div class="report-backbar"><button class="circle-btn" aria-label="Kembali ke menu Report" onclick="LiamApp.closeReportMenu()"><i data-icon="back"></i></button><div><small>MENU REPORT</small><h3>IL SSFE</h3></div></div>
+      <section class="glass-panel" id="panelReportIlSsfe">
+        <h3 class="panel-title"><i data-icon="gauge"></i> IL SSFE</h3>
+        <p class="muted-text">Upload <b>MSR 3 bulan</b> (merchandise sales 3 bulan) dan <b>EOH</b> (Stock Position Report). Hasilnya per Brand + Division: Sales 3 bulan, Avg Monthly Sales (dibagi 3), EOH Qty, dan IL = EOH dibagi Avg Qty (bulan), plus ringkasan per division. Kolom Qty/Nilai EOH dideteksi otomatis dari isi file (harga × qty = nilai) dan ditampilkan. File hanya diproses lokal di perangkat ini — tidak disimpan dan tidak diunggah ke mana pun.</p>
+        <div class="rs-slot">
+          <b>File MSR — Merchandise Sales 3 Bulan</b>
+          <p class="rs-slot-sub">Contoh: Jul–Sep 2026 · periode dibaca dari tanggal transaksi di dalam file.</p>
+          <input type="file" id="ilFileMsr" accept=".xls,.xlsx,.csv" onchange="LiamReportIl.onFileChange('msr', event)" />
+          <div class="rs-status" id="ilMsrStatus">Belum ada file dipilih.</div>
+        </div>
+        <div class="rs-slot">
+          <b>File EOH — Stock Position Report</b>
+          <p class="rs-slot-sub">Tanggal EOH dibaca dari header laporan di dalam file, bukan nama file.</p>
+          <input type="file" id="ilFileEoh" accept=".xls,.xlsx,.csv" onchange="LiamReportIl.onFileChange('eoh', event)" />
+          <div class="rs-status" id="ilEohStatus">Belum ada file dipilih.</div>
+        </div>
+        <button class="btn btn-accent btn-full" id="ilProcessBtn" onclick="LiamReportIl.process()"><i data-icon="gear"></i> Proses IL SSFE</button>
+        <div id="ilResult" hidden></div>
       </section>
       </div>
 
@@ -464,7 +487,7 @@
         <div class="menu-row"><span>Kode toko</span><input class="menu-input" type="text" id="cfgStore" placeholder="SSFE" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Nama operator</span><input class="menu-input" type="text" id="cfgOperator" placeholder="Liam" onchange="LiamApp.saveConfig()" /></div>
         <div class="menu-row"><span>Saran &amp; permintaan fitur</span><span class="menu-val">nanti <i data-icon="chevron" data-icon-class="ic-sm"></i></span></div>
-        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.8.0</span></div>
+        <div class="menu-row last"><span>Versi aplikasi</span><span class="menu-val">v3.9.0</span></div>
       </section>
 
       <section class="glass-panel center">
@@ -555,18 +578,19 @@
     <button id="nav-scan" class="orb-btn" onclick="LiamApp.switchView('scan', this)" aria-label="Buka Scan"><i data-icon="scan"></i><span>SCAN</span></button>
   </nav>
 
-  <script defer src="./js/icons.js?v=380"></script>
-  <script defer src="./js/theme.js?v=380"></script>
-  <script defer src="./js/db.js?v=380"></script>
-  <script defer src="./js/excel.js?v=380"></script>
-  <script defer src="./js/scanner.js?v=380"></script>
-  <script defer src="./js/kingdom3d.js?v=380"></script>
-  <script defer src="./js/lokasi.js?v=380"></script>
-  <script defer src="./js/report-sales.js?v=380"></script>
-  <script defer src="./js/report-mtd-ytd.js?v=380"></script>
-  <script defer src="./js/xlsx-writer.js?v=380"></script>
-  <script defer src="./js/report-broken.js?v=380"></script>
-  <script defer src="./js/absensi.js?v=380"></script>
-  <script defer src="./js/app.js?v=380"></script>
+  <script defer src="./js/icons.js?v=390"></script>
+  <script defer src="./js/theme.js?v=390"></script>
+  <script defer src="./js/db.js?v=390"></script>
+  <script defer src="./js/excel.js?v=390"></script>
+  <script defer src="./js/scanner.js?v=390"></script>
+  <script defer src="./js/kingdom3d.js?v=390"></script>
+  <script defer src="./js/lokasi.js?v=390"></script>
+  <script defer src="./js/report-sales.js?v=390"></script>
+  <script defer src="./js/report-mtd-ytd.js?v=390"></script>
+  <script defer src="./js/xlsx-writer.js?v=390"></script>
+  <script defer src="./js/report-broken.js?v=390"></script>
+  <script defer src="./js/report-il.js?v=390"></script>
+  <script defer src="./js/absensi.js?v=390"></script>
+  <script defer src="./js/app.js?v=390"></script>
 </body>
 </html>

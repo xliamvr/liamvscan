@@ -19,7 +19,7 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   orb-nya berdenyut saat scan berhasil), sapaan, progres hitung, dan
   jalan pintas menu.
 - **Report** — hub kartu menu tertata: **Sales YKN**, **Analisa BPA MTD YTD**,
-  **Broken Size**, dan **Ringkasan Stok
+  **Broken Size**, **IL SSFE** (MSR 3 bulan + EOH), dan **Ringkasan Stok
   Opname** (hero kastil, kartu metrik gauge artikel klop + grafik pcs per
   lokasi dari data scan nyata). Ketuk kartu untuk membuka sub-halamannya,
   tombol kembali untuk balik ke hub; hasil upload tetap bertahan di DOM.
@@ -73,6 +73,15 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   dikenali ditampilkan apa adanya, tidak ditebak. Upload gambar jadwal
   hanya acuan visual selama panel terbuka (OCR menyusul setelah contoh
   asli). Data di kunci localStorage terpisah `liamvscan_absensi_v1`.
+  Panel **IL SSFE** menerima MSR merchandise 3 bulan + EOH Stock
+  Position: per Brand+Division Sales 3 bulan, Avg (÷3), EOH Qty,
+  IL = EOH ÷ Avg Qty (kosong bila penjualan 0), ringkasan division +
+  TOTAL. Kolom Qty/Nilai EOH dideteksi dari harga×qty=nilai (format
+  baru G/H/I, lama F/G/H) dan ditampilkan; verifikasi Grand Total
+  kedua file; peringatan rentang bukan 3 bulan penuh, EOH jauh dari
+  akhir MSR, brand/division baru. Export `IL SSFE.xlsx` 3 sheet
+  (IL SSFE siap print A4 landscape fit 1 halaman, MSR 3 BLN, EOH)
+  rumus SUMIFS hidup via penulis OOXML sendiri.
   Push notifikasi pengingat belum aktif; jam pengingat baru tersimpan lokal.
 - **Scan** (orb menyala di tengah menu lengkung) — scanner barcode kamera
   (html5-qrcode, mode Auto/Single, senter, bunyi + getar), input manual,
@@ -195,10 +204,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=380`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=390`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.8.0
+Project ID: `com.xliamvr.scan` · Versi 3.9.0

@@ -31,7 +31,7 @@
       border: BORDER_THIN, alignment: { horizontal: 'left' } },
     il: { fill: 'FFF200', border: BORDER_THIN,
       alignment: { horizontal: 'center' } },
-    ilTotal: { font: { size: 10, bold: true }, fill: 'FFF200',
+    ilYellowTotal: { font: { size: 10, bold: true }, fill: 'FFF200',
       border: BORDER_THIN, alignment: { horizontal: 'center' } }
   };
 

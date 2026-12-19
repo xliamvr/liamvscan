@@ -61,6 +61,8 @@
     shoe: '<path d="M3 15.5V9.8c2.6.4 4.4 1.6 5.9 3.4l1.7-3.2 2.5 2.4c1.9 1.3 4.4 2 7.9 2.1v3.4a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 15.5Z"/><path d="M3 19.5h18M6 19.5v-1.6M10 19.5v-1.6M14 19.5v-1.6M18 19.5v-1.6"/>',
     // Kalender + lingkaran penanda — Absensi
     calendar: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="15" r="2.6"/><path d="M12 13.6V15l1.1.8"/>',
+    // Pengukur level stok — IL SSFE
+    gauge: '<path d="M4.5 17.5a8.5 8.5 0 1 1 15 0"/><path d="M12 16.5 15.8 9.8"/><circle cx="12" cy="16.5" r="1.4"/><path d="M5.8 13.2h2M18.2 13.2h-2M12 6.2v2"/><path d="M4 20.5h16"/>',
     trend: '<path d="M4 17.5 9.5 11l3.5 3L19.5 6.5"/><path d="M15 6.5h4.5V11"/>',
     film: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4"/>',
     gem: '<path d="M7 4h10l3.5 5L12 20 3.5 9 7 4Z"/><path d="M3.5 9h17M12 20 8.5 9 12 4l3.5 5L12 20"/>',
