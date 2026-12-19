@@ -1,10 +1,9 @@
-// LIAMVSCAN REPORT IL SSFE v3.9.0 — MSR 3 bulan + EOH, lokal di browser.
+// LIAMVSCAN REPORT IL SSFE v3.9.1 — MSR 3 bulan + EOH, lokal di browser.
 (function (global) {
   'use strict';
   var BRAND_ORDER = ['DIADORA','AIRWALK','LOTTO','SKECHERS','REEBOK','PUMA','ASTEC'];
   var DIV_ORDER = ['APPAREL','FOOTWEAR','ACCESSORIES','SPORTS EQUIPMENT','BAGS'];
   var SUMMARY_ORDER = ['ACCESSORIES','APPAREL','BAGS','FOOTWEAR','SPORTS EQUIPMENT'];
-  var MONTHS = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGS','SEP','OKT','NOV','DES'];
   var MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 
   function clean(v){return String(v===null||v===undefined?'':v).replace(/\s+/g,' ').trim();}
@@ -29,7 +28,7 @@
     var d=+m[1],mo=+m[2],y=+m[3]; if(d<1||d>31||mo<1||mo>12)return null;
     return {d:d,m:mo,y:y,time:Date.UTC(y,mo-1,d),
       short:('0'+d).slice(-2)+'-'+('0'+mo).slice(-2)+'-'+y,
-      label:d+' '+MONTHS_ID[mo-1]+' '+y, monLabel:MONTHS[mo-1]+' '+y};
+      label:d+' '+MONTHS_ID[mo-1]+' '+y};
   }
   function isGrand(row){return /grand\s*total/i.test((row||[]).map(clean).join(' '));}
 
@@ -46,7 +45,7 @@
       totalQty+=qty;totalValue+=val;
       items.push({brand:brand,division:div,qty:qty,value:val,date:dt});
     }
-    var period=(min&&max)?(min.monLabel+' – '+max.monLabel):null;
+    var period=(min&&max)?(min.short+' – '+max.short):null;
     var full3=false;
     if(min&&max){
       var diff=(max.y-min.y)*12+(max.m-min.m);
@@ -278,11 +277,11 @@
   function statusHtml(){
     var msr=state.msr,eoh=state.eoh,result=state.result;
     setStatus('ilMsrStatus','<b>'+esc(state.msrFile.name)+'</b><br/>'+fmt(msr.dataRows)+' baris data · Periode '+
-      esc(msr.period||'tidak terbaca')+(msr.min&&msr.max?' ('+msr.min.short+' s.d. '+msr.max.short+')':'')+'<br/>'+
+      esc(msr.period||'tidak terbaca')+'<br/>'+
       'Grand Total: qty '+fmt(msr.grandQty)+' / Rp '+fmt(msr.grandValue)+' · hitungan qty '+fmt(msr.totalQty)+
       ' / Rp '+fmt(msr.totalValue)+' · '+(result.msrMatch?'<span class="rs-ok">cocok persis</span>':'<span class="rs-bad">selisih, periksa file</span>'));
     setStatus('ilEohStatus','<b>'+esc(state.eohFile.name)+'</b><br/>'+fmt(eoh.dataRows)+' baris data · Tanggal EOH '+
-      esc(eoh.date?eoh.date.label:'tidak terbaca')+'<br/>Kolom terdeteksi: <b>'+esc(eoh.cols.label)+'</b> ('+
+      esc(eoh.date?eoh.date.short:'tidak terbaca')+'<br/>Kolom terdeteksi: <b>'+esc(eoh.cols.label)+'</b> ('+
       fmt(eoh.cols.match)+'/'+fmt(eoh.cols.checked)+' baris harga×qty=nilai)<br/>'+
       'Grand Total qty '+fmt(eoh.grandQty)+' · hitungan qty '+fmt(eoh.totalQty)+' · '+
       (result.eohMatch?'<span class="rs-ok">cocok persis</span>':'<span class="rs-bad">selisih, periksa file</span>'));
