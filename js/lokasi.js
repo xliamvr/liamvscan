@@ -343,6 +343,57 @@ const LiamLokasi = {
     }
   },
 
+  // ---------- Gudang 3D sementara ----------
+  setMode(mode) {
+    if (window.LiamGudang3D) {
+      LiamGudang3D._onPick = (rack) => this.showRackDetail(rack);
+      LiamGudang3D.setMode(mode);
+    }
+    this.syncGudang3D();
+  },
+
+  scanCountsByRackName() {
+    const counts = {};
+    Object.values(LiamDB.locations).forEach((loc) => {
+      const name = String(loc.noLokasi || '').trim().toUpperCase();
+      const sum = this.locSummary(loc);
+      if (!counts[name]) counts[name] = { artikel: 0, pcs: 0 };
+      counts[name].artikel += sum.artikel;
+      counts[name].pcs += sum.pcs;
+    });
+    return counts;
+  },
+
+  showRackDetail(rack) {
+    const box = document.getElementById('locRackDetail');
+    if (!box) return;
+    const n = this.scanCountsByRackName()[rack.name];
+    const loc = Object.values(LiamDB.locations)
+      .find((l) => String(l.noLokasi || '').trim().toUpperCase() === rack.name);
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="loc-detail-head"><div>
+        <b>${liamEscapeHtml(rack.name)}</b>
+        <small>Isi zona: ${liamEscapeHtml(rack.brand)} · posisi sementara dari foto</small>
+        <small>${n ? 'Hasil scan sesi bernama sama: ' + n.artikel + ' artikel · ' + n.pcs + ' pcs' : 'Belum ada sesi scan bernama ' + liamEscapeHtml(rack.name) + ' — buat sesi scan dengan nama ini agar hitungannya masuk STORAGE di Final.'}</small>
+      </div></div>
+      ${loc ? `<button class="btn btn-accent btn-full" onclick="LiamLokasi.activateAndScan(${liamJsArg(loc.id)})">Jadikan lokasi aktif &amp; scan di sini</button>` : ''}`;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  },
+
+  syncGudang3D() {
+    if (!window.LiamGudang3D) return;
+    LiamGudang3D._onPick = (rack) => this.showRackDetail(rack);
+    LiamGudang3D.renderRackList(this.scanCountsByRackName());
+    let names = [];
+    if (this.selectedArticle) {
+      names = [...this.markedLocIds(this.selectedArticle)]
+        .map((id) => LiamDB.locations[id] && LiamDB.locations[id].noLokasi)
+        .filter(Boolean);
+    }
+    LiamGudang3D.setMarked(names);
+  },
+
   render() {
     // Artikel/lokasi terpilih bisa hilang setelah reset/import ulang.
     if (this.selectedArticle && !LiamDB.articles[this.selectedArticle]) this.selectedArticle = null;
@@ -351,6 +402,7 @@ const LiamLokasi = {
     this.renderExplain();
     this.renderDenah();
     this.renderLocDetail();
+    this.syncGudang3D();
   }
 };
 
