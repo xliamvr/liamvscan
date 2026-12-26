@@ -1,5 +1,5 @@
 // ============================================================================
-// LIAMVSCAN — GUDANG 3D v3.12.0 (ditulis ulang dari awal, 2026-12-26)
+// LIAMVSCAN — GUDANG 3D v3.12.1 (ditulis ulang dari awal, 2026-12-26)
 // Koreksi Liam: gudang MEMANJANG. Ruangan TRAPESIUM memanjang 40 m: depan/pintu SEMPIT ±6 m,
 // makin ke belakang makin LEBAR ±10 m (koreksi Liam 2026-12-26:
 // "makin ke belakang makin lebar ding. kan yg depan yg sempitnya";
@@ -22,6 +22,14 @@
 // PCFSoftShadowMap, texture.anisotropy = capabilities.getMaxAnisotropy(),
 // InstancedMesh (satu draw call per material), Fog. Tekstur prosedural
 // canvas buatan sendiri — tanpa aset luar, tanpa foto Liam di repo.
+// Pola penampang (koreksi Liam 2026-12-26): DEPAN 1-2-1 (kiri 1, tengah
+// 2 rak NYATU punggung-punggungan, kanan 1 = 4 rak, 2 lorong); BELAKANG
+// bertambah 1-2-2-2-1 (kiri 1, tiga unit ganda nyatu di tengah, kanan 1
+// = 8 rak, 4 lorong) mengikuti trapesium yang melebar. Kolom x skala
+// belakang (lebar 10 m, kedalaman rak 0.85, lorong ±0.8 m): -4.575 |
+// -2.925/-2.075 | -0.425/+0.425 | +2.075/+2.925 | +4.575. Pasangan
+// tengah punggungnya bersentuhan tanpa celah (spine = pusat pasangan).
+// Label brand mengikuti muka lorong masing-masing.
 // Nama rak = kunci bersama sesi scan / Final / Lokasi.
 // ============================================================================
 
@@ -31,20 +39,20 @@ const LiamGudang3D = {
   // pct dihitung dari z: (20 - z) / 40 * 100; meter dari pintu = pct x 40 m.
   RACKS: [
     { name: 'STORAGE-MIX-01', brand: 'Campuran dekat pintu (Triset/Airwalk)', color: '#d8542e', accent: '#7c2d12', x: 0, z: 17.5, rot: 0, len: 2.0, h: 1.7 },
-    { name: 'STORAGE-DIA-01', brand: 'Diadora (lorong pertama, kiri)', color: '#c9a06c', accent: '#8a6a3b', x: -4.25, z: 11.5, rot: Math.PI / 2, len: 9.6, h: 3.1 },
-    { name: 'STORAGE-DIA-02', brand: 'Diadora (sisi kanan lorong pertama)', color: '#bd945e', accent: '#7d5f33', x: 4.25, z: 11.5, rot: Math.PI / 2, len: 9.6, h: 3.1 },
-    { name: 'STORAGE-AIW-01', brand: 'Airwalk (lorong pertama, tengah-kanan)', color: '#2b2b30', accent: '#dc2626', x: 1.45, z: 12.8, rot: Math.PI / 2, len: 6.9, h: 3.1 },
-    { name: 'STORAGE-PUM-01', brand: 'Puma (lorong pertama, sesudah Airwalk)', color: '#d63a2f', accent: '#7f1d1d', x: 1.45, z: 6.1, rot: Math.PI / 2, len: 6.1, h: 3.3 },
-    { name: 'STORAGE-TRI-01', brand: 'Triset (lorong panjang oranye, kiri)', color: '#c93b2a', accent: '#7c2d12', x: -4.25, z: 0.3, rot: Math.PI / 2, len: 12.3, h: 3.2 },
-    { name: 'STORAGE-WAT-01', brand: 'Watchout (lorong panjang oranye, kanan)', color: '#e86a17', accent: '#9a3412', x: -1.45, z: 0.3, rot: Math.PI / 2, len: 12.3, h: 3.2 },
-    { name: 'STORAGE-APP-01', brand: 'Apparel & aksesori plastik (area karton)', color: '#5f9e4d', accent: '#365314', x: 1.45, z: -1.9, rot: Math.PI / 2, len: 7.2, h: 2.6 },
-    { name: 'STORAGE-BAG-01', brand: 'Tas (lorong sempit plastik)', color: '#8a7a5c', accent: '#57534e', x: 4.25, z: -2.4, rot: Math.PI / 2, len: 8.3, h: 2.6 },
-    { name: 'STORAGE-SKE-01', brand: 'Skechers biru', color: '#4f8fc9', accent: '#1e3a5f', x: -4.25, z: -11.7, rot: Math.PI / 2, len: 9.9, h: 3.2 },
-    { name: 'STORAGE-SKE-02', brand: 'Skechers ungu', color: '#7a5fb0', accent: '#3b2a63', x: 1.45, z: -11.7, rot: Math.PI / 2, len: 9.9, h: 3.2 },
-    { name: 'STORAGE-LOT-01', brand: 'Lotto ungu-putih', color: '#8d7fc4', accent: '#4c1d95', x: -1.45, z: -10.9, rot: Math.PI / 2, len: 8.3, h: 3.1 },
-    { name: 'STORAGE-PUM-02', brand: 'Puma merah (lorong belakang)', color: '#c93328', accent: '#7f1d1d', x: 4.25, z: -11.7, rot: Math.PI / 2, len: 9.9, h: 3.3 },
-    { name: 'STORAGE-LAV-01', brand: 'Laviola ungu (ujung jauh)', color: '#5b2d8e', accent: '#2e1065', x: -2.7, z: -18.8, rot: 0, len: 4.2, h: 2.4 },
-    { name: 'STORAGE-SKE-03', brand: 'Apparel MAP + Skechers Memory Foam (ujung jauh)', color: '#3f7fbf', accent: '#14532d', x: 2.3, z: -18.8, rot: 0, len: 5.0, h: 3.0 }
+    { name: 'STORAGE-DIA-01', brand: 'Diadora (rak kiri 1, muka lorong kiri)', color: '#c9a06c', accent: '#8a6a3b', x: -4.575, z: 11.5, rot: Math.PI / 2, len: 9.6, h: 3.1 },
+    { name: 'STORAGE-DIA-02', brand: 'Diadora (rak kanan 1, muka lorong kanan)', color: '#bd945e', accent: '#7d5f33', x: 4.575, z: 11.5, rot: Math.PI / 2, len: 9.6, h: 3.1 },
+    { name: 'STORAGE-AIW-01', brand: 'Airwalk (rak tengah nyatu, muka lorong kiri)', color: '#2b2b30', accent: '#dc2626', x: -0.425, z: 11.5, rot: Math.PI / 2, len: 9.6, h: 3.1, spine: 0 },
+    { name: 'STORAGE-PUM-01', brand: 'Puma (rak tengah nyatu, muka lorong kanan)', color: '#d63a2f', accent: '#7f1d1d', x: 0.425, z: 11.5, rot: Math.PI / 2, len: 9.6, h: 3.3, spine: 0 },
+    { name: 'STORAGE-TRI-01', brand: 'Triset (rak kiri 1, lorong oranye)', color: '#c93b2a', accent: '#7c2d12', x: -4.575, z: 0.3, rot: Math.PI / 2, len: 12.3, h: 3.2 },
+    { name: 'STORAGE-WAT-01', brand: 'Watchout (rak tengah nyatu, muka lorong kiri)', color: '#e86a17', accent: '#9a3412', x: -2.925, z: 0.3, rot: Math.PI / 2, len: 12.3, h: 3.2, spine: -2.5 },
+    { name: 'STORAGE-APP-01', brand: 'Apparel & aksesori plastik (rak tengah nyatu, muka lorong kanan)', color: '#5f9e4d', accent: '#365314', x: -2.075, z: -1.9, rot: Math.PI / 2, len: 7.2, h: 2.6, spine: -2.5 },
+    { name: 'STORAGE-BAG-01', brand: 'Tas (rak kanan 1, lorong plastik)', color: '#8a7a5c', accent: '#57534e', x: 0.425, z: -2.4, rot: Math.PI / 2, len: 8.3, h: 2.6, spine: 0 },
+    { name: 'STORAGE-SKE-01', brand: 'Skechers biru (rak kiri 1)', color: '#4f8fc9', accent: '#1e3a5f', x: -4.575, z: -11.7, rot: Math.PI / 2, len: 9.9, h: 3.2 },
+    { name: 'STORAGE-SKE-02', brand: 'Skechers ungu (rak tengah nyatu, muka lorong kanan)', color: '#7a5fb0', accent: '#3b2a63', x: -0.425, z: -11.7, rot: Math.PI / 2, len: 9.9, h: 3.2, spine: 0 },
+    { name: 'STORAGE-LOT-01', brand: 'Lotto ungu-putih (rak tengah nyatu, muka lorong kiri)', color: '#8d7fc4', accent: '#4c1d95', x: -2.925, z: -10.9, rot: Math.PI / 2, len: 8.3, h: 3.1, spine: -2.5 },
+    { name: 'STORAGE-PUM-02', brand: 'Puma merah (rak kanan 1, belakang)', color: '#c93328', accent: '#7f1d1d', x: 4.575, z: -11.7, rot: Math.PI / 2, len: 9.9, h: 3.3 },
+    { name: 'STORAGE-LAV-01', brand: 'Laviola ungu (ujung jauh)', color: '#5b2d8e', accent: '#2e1065', x: 2.075, z: -16.5, rot: Math.PI / 2, len: 6.0, h: 2.4, spine: 2.5 },
+    { name: 'STORAGE-SKE-03', brand: 'Apparel MAP + Skechers Memory Foam (ujung jauh)', color: '#3f7fbf', accent: '#14532d', x: 2.925, z: -16.5, rot: Math.PI / 2, len: 6.0, h: 3.0, spine: 2.5 }
   ],
   mode: '2d',
   started: false,
@@ -65,6 +73,7 @@ const LiamGudang3D = {
     this.RACKS.forEach((r) => {
       const t = this.pctOf(r) / 100;
       r.x = Math.round(r.x * (this.widthAt(r.z) / this.ROOM.wBack) * 100) / 100;
+      if (r.spine != null) r.spine = Math.round(r.spine * (this.widthAt(r.z) / this.ROOM.wBack) * 100) / 100;
       if (Math.abs(r.rot) > 0.1) r.len = Math.round(r.len * (0.78 + 0.3 * t) * 10) / 10;
       r.h = Math.round(r.h * (0.86 + 0.18 * t) * 100) / 100;
     });
@@ -406,6 +415,17 @@ const LiamGudang3D = {
     shelves.receiveShadow = true;
     scene.add(shelves);
 
+    // Punggung unit ganda nyatu: pelat baja di pusat tiap pasangan rak
+    // tengah (depan 1 pasangan, belakang 3 pasangan), tanpa celah lorong.
+    const spineSeen = new Set();
+    this.RACKS.filter((r) => r.spine != null && Math.abs(r.rot) > 0.1).forEach((r) => {
+      const key = r.spine.toFixed(2) + '@' + Math.round(r.z);
+      if (spineSeen.has(key)) return; spineSeen.add(key);
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(r.len, r.h, 0.06), steelMat);
+      spine.position.set(r.spine, r.h / 2, r.z);
+      spine.rotation.y = r.rot;
+      scene.add(spine);
+    });
     // Partikel debu halus di cahaya lorong
     let dust = null;
     if (!reduced) {
