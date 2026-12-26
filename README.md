@@ -98,7 +98,7 @@ Promo/showcase: https://xliamvr.github.io/liamvscan/promo.html
   per-lokasi (nomor lokasi, pemeriksa, no document, tanggal), import
   master stok & kamus barcode, export CSV ICC + audit Excel + backup
   kamus, kelola kamus, dan reset data.
-- **Lokasi** — toggle Denah 2D / Gudang 3D sementara (model prosedural dari foto gudang 25 Des 2026, rak bernama STORAGE-DIA/AIW/PUM/SKE/LOT-01 dst, ukuran perkiraan menunggu map arsitek); denah toko skematik dari atas: blok-blok rak dari daftar
+- **Lokasi** — toggle Denah 2D / Gudang 3D (model prosedural dikoreksi dari video gudang 26 Des 2026 mengikuti rute lorong: Diadora/Airwalk/Puma, Triset/Watchout, apparel/tas, Skechers/Lotto, Laviola; rak bernama STORAGE-DIA/AIW/PUM/TRI/WAT/APP/BAG/SKE/LOT/LAV-01 dst, ukuran perkiraan menunggu map arsitek); denah toko skematik dari atas: blok-blok rak dari daftar
   lokasi yang ada (nama + jumlah artikel/pcs terhitung), ketuk blok untuk
   detail isi dan menjadikannya lokasi aktif scan. Kolom pencarian artikel
   (nama, kode, atau barcode lewat kamus) menandai posisi artikel dengan
@@ -213,10 +213,10 @@ Kamera hanya aktif di `localhost` atau HTTPS.
 ## Rilis
 
 Situs diterbitkan dari branch `main` lewat GitHub Pages. Setiap rilis:
-naikkan query versi aset (`?v=3110`) di HTML dan `CACHE_NAME` di `sw.js`
+naikkan query versi aset (`?v=3111`) di HTML dan `CACHE_NAME` di `sw.js`
 agar perangkat mengambil file terbaru.
 
 ## Lisensi & pemilik
 
 © 2026 xliamvr (Ilham Maulana Nur Al Rasyid). All Rights Reserved.
-Project ID: `com.xliamvr.scan` · Versi 3.11.0
+Project ID: `com.xliamvr.scan` · Versi 3.11.1

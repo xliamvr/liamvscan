@@ -374,7 +374,7 @@ const LiamLokasi = {
     box.innerHTML = `
       <div class="loc-detail-head"><div>
         <b>${liamEscapeHtml(rack.name)}</b>
-        <small>Isi zona: ${liamEscapeHtml(rack.brand)} · posisi sementara dari foto</small>
+        <small>Isi zona: ${liamEscapeHtml(rack.brand)} · posisi dari rute video, ukuran perkiraan</small>
         <small>${n ? 'Hasil scan sesi bernama sama: ' + n.artikel + ' artikel · ' + n.pcs + ' pcs' : 'Belum ada sesi scan bernama ' + liamEscapeHtml(rack.name) + ' — buat sesi scan dengan nama ini agar hitungannya masuk STORAGE di Final.'}</small>
       </div></div>
       ${loc ? `<button class="btn btn-accent btn-full" onclick="LiamLokasi.activateAndScan(${liamJsArg(loc.id)})">Jadikan lokasi aktif &amp; scan di sini</button>` : ''}`;

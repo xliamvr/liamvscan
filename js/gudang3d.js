@@ -1,26 +1,33 @@
 // ============================================================================
-// LIAMVSCAN — GUDANG 3D SEMENTARA (prosedural, gaya game) dari foto Liam
-// 2026-12-25. Layout dibaca dari foto: pintu masuk, rak kecil tengah dekat
-// pintu, lorong rak besi tinggi penuh kotak sepatu per zona brand
-// (Diadora cokelat + Airwalk hitam-merah, Puma merah, Skechers biru/ungu +
-// Lotto ungu-putih). Ukuran ruangan & jumlah rak persis TIDAK diketahui:
-// model ini perkiraan sementara, menunggu map arsitek/video dari Liam.
+// LIAMVSCAN — GUDANG 3D (prosedural, gaya game) dikoreksi dari video Liam
+// 2026-12-26 (88 detik, rute jalan dibedah per frame). Rute: pintu masuk,
+// rak kecil tengah (Triset/Airwalk), lorong Diadora kiri vs Airwalk+Puma
+// kanan, ujung karton/steamer, lorong panjang Triset/Watchout oranye,
+// area karton + rak aksesori plastik, lorong sempit tas/apparel plastik,
+// Skechers biru/ungu, Puma merah, ujung rak Laviola ungu, rak apparel
+// kotak MAP hijau/merah + Skechers Memory Foam di atasnya.
+// Ukuran ruangan tetap perkiraan (video tanpa skala), menunggu map arsitek.
 // Nama rak = kunci bersama sesi scan / Final / Lokasi.
 // ============================================================================
 
 const LiamGudang3D = {
   // name, brand label, warna kotak, posisi x/z, rotasi Y, panjang rak
   RACKS: [
-    { name: 'STORAGE-MIX-01', brand: 'Campuran dekat pintu', color: 0xd8542e, x: 0, z: 4.6, rot: 0, len: 1.6, h: 1.7 },
-    { name: 'STORAGE-DIA-01', brand: 'Diadora', color: 0xc9a06c, x: -6.4, z: 1.2, rot: Math.PI / 2, len: 5.6, h: 3.1 },
-    { name: 'STORAGE-DIA-02', brand: 'Diadora', color: 0xbd945e, x: -6.4, z: -4.4, rot: Math.PI / 2, len: 4.6, h: 3.1 },
-    { name: 'STORAGE-AIW-01', brand: 'Airwalk', color: 0x2b2b30, x: -3.4, z: 0.4, rot: Math.PI / 2, len: 6.4, h: 3.1 },
-    { name: 'STORAGE-PUM-01', brand: 'Puma', color: 0xd63a2f, x: -0.6, z: -0.6, rot: Math.PI / 2, len: 7.6, h: 3.3 },
-    { name: 'STORAGE-PUM-02', brand: 'Puma', color: 0xc93328, x: 2.2, z: -0.6, rot: Math.PI / 2, len: 7.6, h: 3.3 },
-    { name: 'STORAGE-SKE-01', brand: 'Skechers', color: 0x4f8fc9, x: 5.0, z: 0.8, rot: Math.PI / 2, len: 6.0, h: 3.2 },
-    { name: 'STORAGE-SKE-02', brand: 'Skechers', color: 0x7a5fb0, x: 5.0, z: -4.6, rot: Math.PI / 2, len: 3.8, h: 3.2 },
-    { name: 'STORAGE-LOT-01', brand: 'Lotto', color: 0x8d7fc4, x: 7.6, z: -0.8, rot: Math.PI / 2, len: 7.2, h: 3.1 },
-    { name: 'STORAGE-SKE-03', brand: 'Skechers (ujung lorong)', color: 0x6a4fa3, x: 1.0, z: -6.6, rot: 0, len: 5.4, h: 3.0 }
+    { name: 'STORAGE-MIX-01', brand: 'Campuran dekat pintu (Triset/Airwalk)', color: 0xd8542e, x: -1.5, z: 5.2, rot: 0, len: 1.6, h: 1.7 },
+    { name: 'STORAGE-DIA-01', brand: 'Diadora (lorong pertama, kiri)', color: 0xc9a06c, x: -8.0, z: 2.2, rot: Math.PI / 2, len: 5.0, h: 3.1 },
+    { name: 'STORAGE-DIA-02', brand: 'Diadora (lanjutan ke ujung lorong)', color: 0xbd945e, x: -8.0, z: -3.4, rot: Math.PI / 2, len: 5.0, h: 3.1 },
+    { name: 'STORAGE-AIW-01', brand: 'Airwalk (lorong pertama, kanan)', color: 0x2b2b30, x: -5.4, z: 3.2, rot: Math.PI / 2, len: 3.6, h: 3.1 },
+    { name: 'STORAGE-PUM-01', brand: 'Puma (kanan, sesudah Airwalk)', color: 0xd63a2f, x: -5.4, z: -2.2, rot: Math.PI / 2, len: 6.0, h: 3.3 },
+    { name: 'STORAGE-TRI-01', brand: 'Triset (lorong panjang oranye)', color: 0xc93b2a, x: -2.8, z: 0.4, rot: Math.PI / 2, len: 9.0, h: 3.2 },
+    { name: 'STORAGE-WAT-01', brand: 'Watchout (lorong panjang oranye)', color: 0xe86a17, x: -0.2, z: 0.4, rot: Math.PI / 2, len: 9.0, h: 3.2 },
+    { name: 'STORAGE-APP-01', brand: 'Apparel & aksesori plastik (area karton)', color: 0x5f9e4d, x: 2.4, z: 3.4, rot: Math.PI / 2, len: 4.2, h: 2.6 },
+    { name: 'STORAGE-BAG-01', brand: 'Tas (lorong sempit plastik)', color: 0x8a7a5c, x: 2.4, z: -2.6, rot: Math.PI / 2, len: 6.0, h: 2.6 },
+    { name: 'STORAGE-SKE-01', brand: 'Skechers biru', color: 0x4f8fc9, x: 5.0, z: 2.6, rot: Math.PI / 2, len: 5.0, h: 3.2 },
+    { name: 'STORAGE-SKE-02', brand: 'Skechers ungu', color: 0x7a5fb0, x: 5.0, z: -3.0, rot: Math.PI / 2, len: 5.0, h: 3.2 },
+    { name: 'STORAGE-LOT-01', brand: 'Lotto ungu-putih', color: 0x8d7fc4, x: 7.6, z: 3.6, rot: Math.PI / 2, len: 3.6, h: 3.1 },
+    { name: 'STORAGE-PUM-02', brand: 'Puma merah (lorong belakang)', color: 0xc93328, x: 7.6, z: -1.6, rot: Math.PI / 2, len: 5.4, h: 3.3 },
+    { name: 'STORAGE-LAV-01', brand: 'Laviola ungu (ujung lorong)', color: 0x5b2d8e, x: 5.6, z: -6.7, rot: 0, len: 3.6, h: 2.4 },
+    { name: 'STORAGE-SKE-03', brand: 'Apparel MAP + Skechers Memory Foam (ujung)', color: 0x3f7fbf, x: 0.4, z: -6.7, rot: 0, len: 5.6, h: 3.0 }
   ],
   mode: '2d',
   started: false,
@@ -51,8 +58,8 @@ const LiamGudang3D = {
     try {
       const map = JSON.parse(localStorage.getItem('liamvscan_rack_map_v1') || '{}');
       this.RACKS.forEach((r) => {
-        if (!map[r.name] || map[r.name].x == null) {
-          map[r.name] = { name: r.name, zone: 'STORAGE', x: r.x, y: r.z, w: r.len, h: r.h, provisional: true, source: 'foto-2026-12-25' };
+        if (!map[r.name] || map[r.name].x == null || map[r.name].provisional) {
+          map[r.name] = { name: r.name, zone: 'STORAGE', x: r.x, y: r.z, w: r.len, h: r.h, provisional: true, source: 'video-2026-12-26' };
         }
       });
       localStorage.setItem('liamvscan_rack_map_v1', JSON.stringify(map));
@@ -113,7 +120,7 @@ const LiamGudang3D = {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
-    renderer.domElement.setAttribute('aria-label', 'Model 3D gudang sementara. Geser untuk memutar, cubit atau tombol plus minus untuk zoom, ketuk rak untuk detail.');
+    renderer.domElement.setAttribute('aria-label', 'Model 3D gudang dari video. Geser untuk memutar, cubit atau tombol plus minus untuk zoom, ketuk rak untuk detail.');
     holder.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -187,7 +194,7 @@ const LiamGudang3D = {
       for (let i = 0; i < levels; i++) {
         const y = 0.18 + (rack.h - 0.36) * (i / (levels - 1));
         box(rack.len, 0.07, depth, 0x9aa0a6, 0, y, 0, g);
-        // Kotak sepatu berderet di atas papan (warna brand dari foto)
+        // Kotak sepatu berderet di atas papan (warna brand dari video)
         const n = Math.max(3, Math.floor(rack.len / 0.62));
         for (let j = 0; j < n; j++) {
           const bx = -rack.len / 2 + 0.35 + j * ((rack.len - 0.7) / Math.max(1, n - 1));
@@ -200,7 +207,7 @@ const LiamGudang3D = {
           pickables.push(b);
         }
       }
-      // Tumpukan kotak di atas rak (seperti foto: penuh sampai plafon)
+      // Tumpukan kotak di atas rak (seperti video: penuh sampai plafon)
       const topN = Math.max(3, Math.floor(rack.len / 0.7));
       for (let j = 0; j < topN; j++) {
         const bx = -rack.len / 2 + 0.4 + j * ((rack.len - 0.8) / Math.max(1, topN - 1));
